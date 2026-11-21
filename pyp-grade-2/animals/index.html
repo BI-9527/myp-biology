@@ -447,7 +447,30 @@ const PHOTO = {};               // key -> url
 const KEYS = {};                // key -> wiki title
 A.forEach(a=>KEYS[a.id]=a.w);
 Object.entries(EXTRA).forEach(([k,v])=>KEYS[k]=v.w);
-const CACHE_KEY = "g2-animals-photos-v2";
+const CACHE_KEY = "g2-animals-photos-v3";
+/* backup Wikipedia pages, tried in order if a photo comes back empty */
+const ALT = {
+  treefrog:["Agalychnis callidryas","Tree frog","Frog"],
+  toad:["Bufo bufo","Toad"],
+  lc_froglet:["Rana temporaria","Frog","Agalychnis callidryas"],
+  lc_frogspawn:["Frog","Tadpole"],
+  axolotl:["Ambystoma mexicanum"],
+  salamander:["Salamandra salamandra","Salamander"]
+};
+async function photoFor(title){
+  try{
+    const u="https://en.wikipedia.org/w/api.php?action=query&format=json&origin=*&redirects=1&prop=pageimages&piprop=thumbnail&pithumbsize=1100&titles="+encodeURIComponent(title);
+    const j=await (await fetch(u)).json();
+    const p=Object.values((j.query||{}).pages||{})[0];
+    if(p&&p.thumbnail) return p.thumbnail.source;
+  }catch(e){}
+  try{
+    const j=await (await fetch("https://en.wikipedia.org/api/rest_v1/page/summary/"+encodeURIComponent(title.replace(/ /g,"_")))).json();
+    const src=(j.thumbnail&&j.thumbnail.source)||(j.originalimage&&j.originalimage.source);
+    if(src) return src.replace(/\/(\d+)px-/,"/1100px-");
+  }catch(e){}
+  return null;
+}
 
 function ph(key, cls="", emojiOverride){
   const em = emojiOverride || (AM[key]?AM[key].e:(EXTRA[key]?EXTRA[key].e:"🐾"));
@@ -460,7 +483,14 @@ function paint(root=document){
     const img = el.querySelector("img"); const url = PHOTO[el.dataset.k];
     if(url && img.getAttribute("src")!==url){
       img.onload=()=>{img.classList.add("ok");el.classList.add("loaded")};
-      img.onerror=()=>{img.remove()};
+      img.onerror=async()=>{
+        const k=el.dataset.k, tried=(el._tried=el._tried||new Set([img.src]));
+        for(const t of (ALT[k]||[])){
+          const u=await photoFor(t);
+          if(u&&!tried.has(u)){tried.add(u);PHOTO[k]=u;img.src=u;return}
+        }
+        img.remove();
+      };
       img.src=url;
     }
   });
@@ -487,6 +517,12 @@ async function loadPhotos(){
       paint();
     }catch(e){ /* offline: emoji fallbacks stay */ }
   }
+  /* anything still missing: try backup pages */
+  for(const k of Object.keys(KEYS)){
+    if(PHOTO[k]) continue;
+    for(const t of (ALT[k]||[KEYS[k]])){ const u=await photoFor(t); if(u){PHOTO[k]=u;break} }
+  }
+  paint();
   try{ if(Object.keys(PHOTO).length>10) localStorage.setItem(CACHE_KEY,JSON.stringify({t:Date.now(),p:PHOTO})); }catch(e){}
 }
 
