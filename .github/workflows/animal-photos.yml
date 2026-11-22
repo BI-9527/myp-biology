@@ -1,0 +1,30 @@
+name: Fetch Grade 2 animal photos
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/animal-photos.yml"
+      - "pyp-grade-2/animals/tools/**"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pillow requests
+      - run: python pyp-grade-2/animals/tools/fetch_photos.py
+      - name: Commit photos
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add pyp-grade-2/animals/img
+          git commit -m "Grade 2 animals: store photos in the site" || echo "No changes"
+          git push

@@ -1,0 +1,162 @@
+{
+ "lion": [
+  "Lion"
+ ],
+ "elephant": [
+  "African bush elephant"
+ ],
+ "dolphin": [
+  "Common bottlenose dolphin"
+ ],
+ "bat": [
+  "Egyptian fruit bat"
+ ],
+ "kangaroo": [
+  "Red kangaroo"
+ ],
+ "polarbear": [
+  "Polar bear"
+ ],
+ "giraffe": [
+  "Giraffe"
+ ],
+ "raccoon": [
+  "Raccoon"
+ ],
+ "camel": [
+  "Dromedary"
+ ],
+ "eagle": [
+  "Bald eagle"
+ ],
+ "penguin": [
+  "Emperor penguin"
+ ],
+ "macaw": [
+  "Scarlet macaw"
+ ],
+ "owl": [
+  "Barn owl"
+ ],
+ "ostrich": [
+  "Common ostrich"
+ ],
+ "hummingbird": [
+  "Ruby-throated hummingbird"
+ ],
+ "crocodile": [
+  "Nile crocodile"
+ ],
+ "chameleon": [
+  "Panther chameleon"
+ ],
+ "turtle": [
+  "Green sea turtle"
+ ],
+ "python": [
+  "Green tree python"
+ ],
+ "komodo": [
+  "Komodo dragon"
+ ],
+ "treefrog": [
+  "Red-eyed tree frog",
+  "Agalychnis callidryas",
+  "Tree frog",
+  "Frog"
+ ],
+ "axolotl": [
+  "Axolotl",
+  "Ambystoma mexicanum"
+ ],
+ "toad": [
+  "Common toad",
+  "Bufo bufo",
+  "Toad"
+ ],
+ "salamander": [
+  "Fire salamander",
+  "Salamandra salamandra",
+  "Salamander"
+ ],
+ "clownfish": [
+  "Ocellaris clownfish"
+ ],
+ "shark": [
+  "Great white shark"
+ ],
+ "seahorse": [
+  "Lined seahorse"
+ ],
+ "goldfish": [
+  "Goldfish"
+ ],
+ "butterfly": [
+  "Monarch butterfly"
+ ],
+ "bee": [
+  "Western honey bee"
+ ],
+ "ladybird": [
+  "Coccinella septempunctata"
+ ],
+ "ant": [
+  "Red wood ant"
+ ],
+ "spider": [
+  "Araneus diadematus"
+ ],
+ "octopus": [
+  "Common octopus"
+ ],
+ "starfish": [
+  "Protoreaster nodosus"
+ ],
+ "snail": [
+  "Cornu aspersum"
+ ],
+ "hab_ocean": [
+  "Coral reef"
+ ],
+ "hab_rainforest": [
+  "Tropical rainforest"
+ ],
+ "hab_desert": [
+  "Dune"
+ ],
+ "hab_polar": [
+  "Iceberg"
+ ],
+ "hab_grassland": [
+  "Savanna"
+ ],
+ "hab_fresh": [
+  "Pond"
+ ],
+ "hab_forest": [
+  "Temperate deciduous forest"
+ ],
+ "lc_frogspawn": [
+  "Frogspawn",
+  "Frog",
+  "Tadpole"
+ ],
+ "lc_tadpole": [
+  "Tadpole"
+ ],
+ "lc_froglet": [
+  "Common frog",
+  "Rana temporaria",
+  "Frog",
+  "Agalychnis callidryas"
+ ],
+ "lc_bfegg": [
+  "Egg (biology)"
+ ],
+ "lc_caterpillar": [
+  "Caterpillar"
+ ],
+ "lc_chrysalis": [
+  "Pupa"
+ ]
+}

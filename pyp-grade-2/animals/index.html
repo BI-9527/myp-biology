@@ -477,53 +477,27 @@ function ph(key, cls="", emojiOverride){
   const name = AM[key]?AM[key].name:"";
   return `<div class="ph ${cls}" data-k="${key}" style="background:linear-gradient(135deg,color-mix(in srgb,${g} 25%,#fff),color-mix(in srgb,${g} 55%,#fff))"><img alt="${name}" loading="lazy"><span class="emo">${em}</span></div>`;
 }
+/* Photos are stored in this site (img/<key>.jpg). If one is missing,
+   the page asks Wikipedia for it, trying backup pages in order. */
+async function wikiChain(k){
+  for(const t of [KEYS[k],...(ALT[k]||[])]){ const u=await photoFor(t); if(u) return u; }
+  return null;
+}
 function paint(root=document){
   root.querySelectorAll(".ph[data-k]").forEach(el=>{
-    const img = el.querySelector("img"); const url = PHOTO[el.dataset.k];
-    if(url && img.getAttribute("src")!==url){
-      img.onload=()=>{img.classList.add("ok");el.classList.add("loaded")};
-      img.onerror=async()=>{
-        const k=el.dataset.k, tried=(el._tried=el._tried||new Set([img.src]));
-        for(const t of (ALT[k]||[])){
-          const u=await photoFor(t);
-          if(u&&!tried.has(u)){tried.add(u);PHOTO[k]=u;img.src=u;return}
-        }
-        img.remove();
-      };
-      img.src=url;
-    }
+    const img=el.querySelector("img"); if(!img||img.dataset.set) return;
+    const k=el.dataset.k; img.dataset.set="1";
+    img.onload=()=>{img.classList.add("ok");el.classList.add("loaded")};
+    let stage=0;
+    img.onerror=async()=>{
+      stage++;
+      if(stage===1){ const u=PHOTO[k]||await wikiChain(k); if(u){PHOTO[k]=u;img.src=u;return} }
+      img.remove();
+    };
+    img.src="img/"+k+".jpg";
   });
 }
-async function loadPhotos(){
-  try{
-    const c = JSON.parse(localStorage.getItem(CACHE_KEY)||"null");
-    if(c && Date.now()-c.t < 7*864e5){ Object.assign(PHOTO,c.p); paint(); return; }
-  }catch(e){}
-  const entries = Object.entries(KEYS);
-  for(let i=0;i<entries.length;i+=20){
-    const chunk = entries.slice(i,i+20);
-    const titles = chunk.map(([,t])=>t).join("|");
-    const url = "https://en.wikipedia.org/w/api.php?action=query&format=json&origin=*&redirects=1&prop=pageimages&piprop=thumbnail&pithumbsize=1100&pilimit=50&titles="+encodeURIComponent(titles);
-    try{
-      const j = await (await fetch(url)).json();
-      const q = j.query||{}; const pages = Object.values(q.pages||{});
-      chunk.forEach(([k,t])=>{
-        let tt=t; const n=(q.normalized||[]).find(x=>x.from===tt); if(n) tt=n.to;
-        const r=(q.redirects||[]).find(x=>x.from===tt); if(r) tt=r.to;
-        const p=pages.find(x=>x.title===tt);
-        if(p && p.thumbnail) PHOTO[k]=p.thumbnail.source;
-      });
-      paint();
-    }catch(e){ /* offline: emoji fallbacks stay */ }
-  }
-  /* anything still missing: try backup pages */
-  for(const k of Object.keys(KEYS)){
-    if(PHOTO[k]) continue;
-    for(const t of (ALT[k]||[KEYS[k]])){ const u=await photoFor(t); if(u){PHOTO[k]=u;break} }
-  }
-  paint();
-  try{ if(Object.keys(PHOTO).length>10) localStorage.setItem(CACHE_KEY,JSON.stringify({t:Date.now(),p:PHOTO})); }catch(e){}
-}
+function loadPhotos(){ paint(); }
 
 /* ================================================================
    HELPERS
