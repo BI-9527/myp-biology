@@ -195,14 +195,13 @@ h1,h2,h3{font-family:var(--head);line-height:1.02;letter-spacing:-.01em}
 .adapt{padding:14px 16px;font-size:18px;font-weight:800;background:#E9F7FF}
 
 /* ---------- food ---------- */
-.food{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.food{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .fcol{padding:16px;display:flex;flex-direction:column;gap:12px}
 .fcol h3{font-size:34px;display:flex;align-items:center;gap:10px}
 .fcol p{font-size:17px;font-weight:800;color:var(--ink-2)}
 .ftray{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .ftray .ph{aspect-ratio:1/1;border-radius:14px;border:2.5px solid var(--line)}
 .ftray .ph{transition:filter .6s}
-.fhide .ph{filter:blur(9px) grayscale(.5)}
 .g-hero{overflow:hidden;padding:0;display:block}
 .g-hero .ph,.hab-photo .ph,.reveal .ph{position:absolute;inset:0}
 .bb-photo .ph,.q-photo .ph{height:100%;border-radius:22px}
@@ -621,18 +620,6 @@ const SLIDES = [
    else b.textContent="Show me more 🔎";
  }}},
 
-/* 3. What is an animal */
-{title:"What makes an animal?", say:"What makes something an animal? Animals move. Animals eat food. Animals breathe. Animals grow. And animals have babies. Tap each card to learn more.",
- notes:`<h4>Big idea</h4>All animals share the characteristics of living things, but unlike plants they must eat food to get energy.<br><b>Ask:</b> Is a tree an animal? Is a car? How do you know?<div class="tagline"><span>Related concept: Classification</span><span>Learner profile: Knowledgeable</span></div>`,
- html:()=>`<div class="wrap">
-   <span class="kicker">🔍 Finding out</span><h2 class="title">What makes an animal?</h2>
-   <p class="lead">All animals do these five things. Tap a card!</p>
-   <div class="grid needs">
-     ${[["🏃","Move","Swim, fly, hop, crawl or run!"],["😋","Eat","Animals must eat plants or other animals."],["🫁","Breathe","With lungs, gills or even skin!"],["📏","Grow","Babies grow bigger every day."],["🥚","Have babies","Some lay eggs, some are born live."]]
-      .map(([i,h,p])=>`<button class="card need" data-say="${h}. ${p}"><div class="ic">${i}</div><h3>${h}</h3><p>${p}</p></button>`).join("")}
-   </div></div>`,
- init:el=>$$(".need",el).forEach(b=>b.onclick=()=>speak(b.dataset.say))},
-
 /* 4. Backbone game */
 {title:"Backbone or no backbone?", say:"Some animals have a backbone, like you! They are called vertebrates. Animals with no backbone are called invertebrates. Look at the animal and tap the right button.",
  notes:`<h4>Vertebrates and invertebrates</h4>Have students feel the bumps of their own spine first. That's a backbone!<br>Vertebrates: mammals, birds, reptiles, amphibians, fish. Invertebrates: insects, spiders, octopus, sea stars, snails, worms. Most animals on Earth are invertebrates!<div class="tagline"><span>Key concept: Form</span><span>ATL: Thinking – classifying</span></div>`,
@@ -730,15 +717,15 @@ SLIDES.push(
  }},
 
 /* Food */
-{title:"What do animals eat?", say:"What do animals eat? Herbivores eat plants. Carnivores eat other animals. Omnivores eat plants and animals. Guess first, then tap reveal!",
- notes:`<h4>Herbivore · Carnivore · Omnivore</h4>Before revealing, ask students to predict which animals are hiding in each blurry group, using the clues in the heading. Then ask: <i>What are you? (Most people are omnivores!)</i><br><b>Function link:</b> sharp teeth for meat, flat teeth for plants.<div class="tagline"><span>Key concept: Function</span><span>ATL: Thinking – predicting</span></div>`,
+{title:"What do animals eat?", say:"What do animals eat? Herbivores eat plants. Carnivores eat other animals. Omnivores eat plants and animals. Tap an animal to learn more!",
+ notes:`<h4>Herbivore · Carnivore · Omnivore</h4>Ask students to name each animal and explain why it belongs in its food group. Then ask: <i>What are you? (Most people are omnivores!)</i><br><b>Function link:</b> sharp teeth for meat, flat teeth for plants.<div class="tagline"><span>Key concept: Function</span><span>ATL: Thinking – explaining</span></div>`,
  html:()=>{const pick=d=>A.filter(a=>a.d===d);const sets={herbivore:["elephant","giraffe","turtle","bee","kangaroo","snail"],carnivore:["lion","shark","owl","ladybird","crocodile","spider"],omnivore:["raccoon","ostrich","clownfish","ant","goldfish","hummingbird"]};
    sets.omnivore=[...new Set(sets.omnivore)];
-   return `<div class="wrap"><div class="row" style="justify-content:space-between"><div><span class="kicker">🍽️ Food</span><h2 class="title">What do animals eat?</h2></div><button class="btn primary" id="foodBtn">👀 Reveal!</button></div>
-   <div class="food fhide" id="food">
+   return `<div class="wrap"><div class="row" style="justify-content:space-between"><div><span class="kicker">🍽️ Food</span><h2 class="title">What do animals eat?</h2></div></div>
+   <div class="food" id="food">
    ${Object.entries(DIET).map(([k,d],i)=>`<div class="card fcol" style="border-top:12px solid ${["var(--reptile)","var(--bad)","var(--insect)"][i]}"><h3>${d.icon} ${d.name}</h3><p>${d.name}s ${d.say.replace("eats","eat")}.</p><div class="ftray">${sets[k].map(id=>`<button data-open="${id}" style="padding:0">${ph(id)}</button>`).join("")}</div></div>`).join("")}
-   </div><p class="hint">🔮 The photos are blurry! Can you guess the animals and their food group before you reveal them?</p></div>`},
- init:el=>{const f=$("#food",el),b=$("#foodBtn",el);b.onclick=()=>{f.classList.toggle("fhide");b.textContent=f.classList.contains("fhide")?"👀 Reveal!":"🙈 Hide";if(!f.classList.contains("fhide"))confetti(30)}}},
+   </div><p class="hint">👆 Tap any animal to learn more about it.</p></div>`},
+ init:el=>{}},
 
 /* Life cycles */
 {title:"Life cycles", say:"Animals grow and change. This is called a life cycle. Tap next stage to watch a frog and a butterfly grow!",
