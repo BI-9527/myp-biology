@@ -156,7 +156,7 @@ A stand-alone MYP Year 1 unit in `myp-1/energy/` on kinetic and potential energy
 | `5-lab.html` | Station 5: ramp investigation (criteria B and C) with a 3D simulation, data table, anomalies and graph. |
 | `6-challenge.html` | Station 6: myth-busters, GRASPS school energy plan (criterion D), grand battle, 3D podium. |
 | `energy-student-sheet.pdf` | 8-page student sheet; question numbers match the stations. |
-| `energy-quiz.pdf` | Formative quiz (criterion A, 25 marks), built entirely on the ethanol rocket from the class lab session. |
+| `energy-quiz.pdf` | Formative quiz (criterion A, 23 marks, six questions), built entirely on the ethanol rocket from the class lab session. |
 | `energy-exam.pdf` | Summative test (criteria A–D, 54 marks) with a student-friendly rubric. |
 | `print/` | XeLaTeX sources for the three PDFs (`hisstyle.sty`, Inter font). |
 | `assets/` | Classroom kit, 3D builders and three.js r160 stored locally. |
