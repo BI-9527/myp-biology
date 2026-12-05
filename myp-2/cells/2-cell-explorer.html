@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Station 2 · Inside the cell · Cell Hunters</title>
+<meta name="description" content="MYP 2 Sciences, Cell Hunters Station 2: fly inside realistic 3D plant and animal cells, cut them open and discover the structure and function of every organelle.">
+<link rel="icon" href="assets/his-logo.png">
+<link rel="stylesheet" href="assets/kit.css">
+<link rel="stylesheet" href="assets/cells.css">
+<script type="importmap">{"imports":{"three":"./assets/three.module.min.js"}}</script>
+<script src="assets/conf.js"></script>
+<script src="assets/kit.js" defer></script>
+</head>
+<body data-section="2">
+<main>
+<section class="hero">
+  <div>
+    <p class="eyebrow">Station 2 · Inside the cell</p>
+    <h1>Fly inside a living cell</h1>
+    <p class="lede">You have seen cells as flat shapes under the microscope. Now shrink down <b>10 000 times</b> and fly inside one. Every part, called an <b>organelle</b>, has a <b>form</b> (its structure) that fits its <b>function</b> (its job).</p>
+    <div class="crit-row"><span class="crit A">A</span> Knowing and understanding</div>
+    <div class="q"><span class="qn">Q2.1 Predict.</span> A cell is a tiny living system. Name three jobs that every cell must do to stay alive. Which part of the cell do you think does each job?</div>
+  </div>
+  <div class="launch standup" style="margin:0">
+    <span class="ico">🗣️</span>
+    <div><h3>Think, pair, share</h3><p>30 seconds to think alone, 1 minute to compare with a partner, then share one idea with the class.</p></div>
+    <button class="btn gold" data-timer="90" data-timer-label="Think · pair · share 🗣️">⏱ 90 s</button>
+  </div>
+</section>
+
+<section class="block" id="explore">
+  <div class="part-title"><span class="badge" style="background:var(--c-animal)">3D</span><h2 style="margin:0">The cell explorer</h2></div>
+  <p class="lede">Tap an organelle, or a coloured chip, to fly to it. Slide <b>Cut open</b> to slice the cell in half like a real cell section. Every new organelle goes into your <b>collection album</b> below.</p>
+  <div class="xgrid">
+    <div>
+      <div class="card flush" style="margin-top:0">
+        <div class="stage tall" id="xStage" style="aspect-ratio:16/10.5;height:auto"><span class="hint">Drag to turn · scroll to zoom · tap an organelle</span><div class="banner" id="xBanner" style="opacity:0"></div>
+          <div class="hud"><span class="chip" id="xMode">Animal cell</span></div></div>
+        <div class="ctrl">
+          <div class="seg" id="xSeg"><button data-m="animal" class="on">🐾 Animal</button><button data-m="plant">🌿 Plant</button><button data-m="both">⚖️ Compare</button></div>
+          <label style="display:flex;gap:8px;align-items:center;font-weight:800">Cut open <input type="range" id="xCut" min="0" max="100" value="0" style="width:150px"></label>
+          <label class="switch"><input type="checkbox" id="xLab"> Labels</label>
+          <button class="btn ghost" id="xTour">▶ Guided tour</button>
+          <button class="btn ghost" id="xReset">⟲ View</button>
+        </div>
+        <div class="chips" id="xChips" style="padding:0 14px 14px"></div>
+      </div>
+    </div>
+    <div>
+      <div class="ocard" id="oCard" style="--oc:var(--blue)">
+        <div class="oh"><span class="ic">🔬</span><b>Choose an organelle</b></div>
+        <div class="ob"><p>Tap any part of the cell. You will see its <b>structure</b>, its <b>function</b>, how its <b>form fits its function</b>, its real size and a surprising fact.</p></div>
+      </div>
+      <div class="card flush" style="margin-top:12px">
+        <div class="stage mini" id="cStage"><span class="hint">Close-up model · drag to turn</span></div>
+        <p class="caption" id="cCap" style="padding:0 12px 10px">Close-up: pick an organelle to see it in detail.</p>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <p class="sub">My organelle collection · <span id="albN">0</span> / 12 <span style="color:var(--ink-3);font-weight:600">(★ = explorer level)</span></p>
+    <div class="album" id="album"></div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="part-title"><span class="badge" style="background:var(--c-plant)">Think</span><h2 style="margin:0">Form fits function</h2></div>
+  <div class="grid2">
+    <div class="q teaser"><span class="qn">Q2.2</span> The inner membrane of a mitochondrion is <b>folded</b> into cristae. Explain how this form helps its function.
+      <div class="reveal"><button>Show answer</button><div class="ans">The folds give a much <b>larger surface area</b>, so more of the reactions of <b>aerobic respiration</b> can happen at once and more energy is released for the cell.</div></div></div>
+    <div class="q teaser"><span class="qn">Q2.3</span> Leaf cells are packed with chloroplasts, but cells in a carrot root have none. Suggest why.
+      <div class="reveal"><button>Show answer</button><div class="ans">Chloroplasts need <b>light</b> for photosynthesis. Roots grow underground in the dark, so chloroplasts would be useless there. Leaves are flat and face the light.</div></div></div>
+    <div class="q teaser"><span class="qn">Q2.4</span> A plant cell keeps a box shape, but an animal cell is soft and can change shape. Which two structures explain this?
+      <div class="reveal"><button>Show answer</button><div class="ans">The rigid <b>cell wall</b> holds the plant cell's shape, and the full <b>vacuole</b> pushes outward against it. Animal cells only have a flexible <b>membrane</b> and no wall.</div></div></div>
+    <div class="q realw"><span class="qn">Q2.5 Real world</span> Your leg muscle cells have many more mitochondria than your fat cells. Explain why, using the word <i>energy</i>.
+      <div class="reveal"><button>Show answer</button><div class="ans">Muscle cells contract and need lots of <b>energy</b>. Mitochondria release energy by respiration, so active cells need many more of them. Fat cells mostly store fat and use little energy.</div></div></div>
+  </div>
+  <div class="grid2">
+    <div class="q"><span class="qn">Q2.6</span> Ribosomes are in every cell, but you will never see one with the school microscope. Why not?
+      <div class="reveal"><button>Show answer</button><div class="ans">They are only about <b>25 nm</b> across, far smaller than the smallest thing a light microscope can show (about 200 nm). Scientists see them with an <b>electron microscope</b>.</div></div></div>
+    <div class="q"><span class="qn">Q2.7 Models</span> This 3D cell is a <b>model</b>. Give two ways it is different from a real cell, and one reason models are still useful.
+      <div class="reveal"><button>Show answer</button><div class="ans">Differences: real organelles are not these bright colours; sizes are not to scale (ribosomes are drawn much bigger); real cells are far more crowded; there are many more of each organelle. Useful: a model makes something too small to see <b>visible and easy to explore</b>, so we can understand how the parts fit together.</div></div></div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="part-title"><span class="badge" style="background:var(--red)">Check</span><h2 style="margin:0">Game time</h2></div>
+  <div class="launch standup"><span class="ico">🧍</span><div><h3>Stand up · Sit down</h3><p>7 statements. Stand for TRUE, sit for FALSE.</p></div><button class="btn gold" data-standup="su2">▶ Play</button></div>
+  <div class="launch battle"><span class="ico">⚔️</span><div><h3>Quiz Battle: form and function</h3><p>6 rounds · 2 🔬 per correct team · last round doubles.</p></div><button class="btn red" data-battle="b2">▶ Battle</button></div>
+  <script type="application/json" id="su2">{"title":"Inside the cell","items":[
+    ["The nucleus controls the activities of the cell.",true,"Its DNA carries the instructions for every protein the cell makes."],
+    ["Animal cells have a cell wall.",false,"Only plant cells (and fungi and bacteria) have a cell wall. Animal cells only have a membrane."],
+    ["Mitochondria are found in both plant and animal cells.",true,"Plant cells respire too, day and night."],
+    ["The cell membrane lets every substance in and out freely.",false,"It is partially permeable: it controls what passes."],
+    ["Chloroplasts are found in every plant cell.",false,"Only in green parts that get light, such as leaves. Root and onion bulb cells have none."],
+    ["Ribosomes make proteins.",true,"They join amino acids together following instructions from the DNA."],
+    ["The vacuole can take up most of the space in a plant cell.",true,"Up to 80–90% of it, keeping the cell firm."]]}</script>
+  <script type="application/json" id="b2">{"title":"Form and function","points":2,"seconds":20,"qs":[
+    {"q":"Which organelle releases energy from glucose?","o":["Mitochondrion","Chloroplast","Ribosome","Vacuole"],"a":0,"why":"Aerobic respiration happens in the mitochondria."},
+    {"q":"What is the cell wall made of?","o":["Cellulose","Fat","Chlorophyll","Protein only"],"a":0,"why":"Strong crossing fibres of cellulose."},
+    {"q":"Why is the chloroplast green?","o":["It contains chlorophyll","It contains DNA","It is full of water","It is made of cellulose"],"a":0,"why":"Chlorophyll absorbs red and blue light and reflects green."},
+    {"q":"Which feature helps a mitochondrion release a lot of energy?","o":["Folded inner membrane","A cell wall","A large vacuole","Being green"],"a":0,"why":"The folds (cristae) give a large surface area for respiration."},
+    {"q":"Which structure controls what enters and leaves the cell?","o":["Cell membrane","Cell wall","Nucleolus","Golgi apparatus"],"a":0,"why":"The partially permeable membrane. The wall is fully permeable."},
+    {"q":"A plant wilts on a hot day. Which organelle has lost water?","o":["Vacuole","Nucleus","Ribosome","Mitochondrion"],"a":0,"why":"Vacuoles lose water, cells go soft (flaccid) and the plant droops.","double":true}]}</script>
+</section>
+
+<div class="mission-end" data-section="2">
+  <h2>Station 2 complete?</h2>
+  <p>You know every organelle's form and function. Next: hunt them down against the clock.</p>
+  <div class="row" style="justify-content:center"><button class="btn gold big" data-complete>✓ Station complete</button><a class="btn big" href="3-organelle-hunt.html">Next: The organelle hunt ▶</a></div>
+  <div class="done-msg">🔬 Station 2 explored!</div>
+</div>
+<div class="footer"><img src="assets/his-logo.png" alt=""><div><b>Al-Hayat International School</b> · MYP 2 Sciences · Cell Hunters · Station 2 of 5</div></div>
+</main>
+
+<script type="module">
+import { stage, THREE, burst } from './assets/scene3d.js';
+import { animalCell, plantCell, closeup } from './assets/cell3d.js';
+const ORG = window.ORG, ORDER = window.ORG_ORDER;
+const $ = s => document.querySelector(s);
+
+/* ---------- album ---------- */
+const AK = 'his.cells.album';
+let got = []; try { got = JSON.parse(localStorage.getItem(AK)) || []; } catch (e) {}
+function paintAlbum(newKey) {
+  $('#album').innerHTML = ORDER.map(k => { const o = ORG[k], g = got.includes(k);
+    return `<div class="acard ${g ? 'got' : ''}" style="--oc:${o.col}"><span class="ic">${o.ico}</span>${g ? o.name : '?'}${o.lvl > 1 ? ' ★' : ''}</div>`; }).join('');
+  $('#albN').textContent = got.length;
+  if (newKey && got.length === ORDER.length) { setTimeout(() => { window.KIT && KIT.confetti(); window.KIT && KIT.sfx.good(); $('#xBanner').textContent = '🏆 Collection complete: all 12 organelles found! Teacher: award +3 🔬'; $('#xBanner').style.opacity = 1; }, 400); }
+}
+function collect(k) { if (got.includes(k)) return; got.push(k); try { localStorage.setItem(AK, JSON.stringify(got)); } catch (e) {} paintAlbum(k); }
+paintAlbum();
+
+/* ---------- info card ---------- */
+function showCard(k) {
+  const o = ORG[k];
+  const card = $('#oCard'); card.style.setProperty('--oc', o.col);
+  card.innerHTML = `<div class="oh"><span class="ic">${o.ico}</span><b>${o.name}</b><span class="where">${window.ORG_WHERE[o.where]}</span></div>
+  <div class="ob"><p><span class="k">Structure</span>${o.structure}</p><p><span class="k">Function</span>${o.fn}</p>
+  <p><span class="k">Form → function</span>${o.form}</p><p><span class="k">In the cell city</span>${o.city}</p>
+  <p><span class="k">Real size</span>${o.size}</p><p><span class="k">Wow!</span>${o.wow}</p></div>`;
+}
+
+/* ---------- close-up stage ---------- */
+const CS = stage($('#cStage'), { pos: [0, 2, 8.5], autoRotate: true, autoRotateSpeed: 1.4, minD: 4, maxD: 14 });
+let cModel = null;
+function showClose(k) {
+  if (!CS) return;
+  if (cModel) { CS.scene.remove(cModel.group); cModel.group.traverse(n => { n.geometry && n.geometry.dispose(); }); }
+  cModel = closeup(k); CS.scene.add(cModel.group);
+  const big = { mito: 'cut open to show the folded cristae', chloro: 'stacks of thylakoids (grana) inside', nucleus: 'pores in the envelope, nucleolus, DNA threads', membrane: 'phospholipid bilayer with protein channels (molecules passing through)', ribosome: 'two subunits reading an RNA instruction tape', cellwall: 'layers of crossing cellulose fibres', golgi: 'stacked sacs budding vesicles', rer: 'folded sheets studded with ribosomes', lyso: 'enzymes digesting worn-out parts', centriole: '9 × 3 tubes in each cylinder', vacuole: 'cell sap with dissolved sugars and salts', cytoplasm: 'a crowded jelly full of molecules' };
+  if (k === 'mito' || k === 'chloro' || k === 'nucleus') cModel.setCut(0.15); else cModel.setCut(99);
+  $('#cCap').innerHTML = `<b>Close-up: ${ORG[k].name}</b> · ${big[k] || ''}`;
+  CS.controls.autoRotate = true;
+}
+if (CS) CS.tick((dt, t) => cModel && cModel.update(dt, t));
+
+/* ---------- main stage ---------- */
+const S = stage($('#xStage'), { pos: [0, 3, 17], target: [0, 0, 0], minD: 2.5, maxD: 42 });
+if (S) {
+  const { scene, camera } = S;
+  const AN = animalCell(), PL = plantCell();
+  AN.group.position.set(-11, 0, 0); PL.group.position.set(11, 0, 0); scene.add(AN.group, PL.group);
+  const cells = { animal: AN, plant: PL };
+  const VIEWS = { animal: [[-11, 3.5, 16], [-11, 0, 0]], plant: [[11, 4, 19], [11, 0, 0]], both: [[0, 6, 38], [0, 0, 0]] };
+  let mode = 'animal', sel = null, tour = null; const bursts = [];
+  S.camera.position.set(...VIEWS.animal[0]); S.controls.target.set(...VIEWS.animal[1]);
+  const keysOf = m => m === 'both' ? ORDER : cells[m].keys;
+  function paintChips() {
+    const ks = keysOf(mode);
+    $('#xChips').innerHTML = ORDER.map(k => `<button class="ochip ${ORG[k].lvl > 1 ? 'lv2' : ''} ${sel === k ? 'on' : ''}" data-k="${k}" style="--oc:${ORG[k].col}" ${ks.includes(k) ? '' : 'disabled title="Not in this cell"'}><i></i>${ORG[k].name}</button>`).join('');
+    $('#xChips').querySelectorAll('button:not([disabled])').forEach(b => b.onclick = () => { stopTour(); select(b.dataset.k, true); });
+  }
+  function setMode(m) {
+    mode = m; $('#xSeg').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.m === m));
+    $('#xMode').textContent = { animal: 'Animal cell', plant: 'Plant cell', both: 'Compare: animal vs plant' }[m];
+    S.flyTo(...VIEWS[m], 1.4); sel = null; AN.glow(null); PL.glow(null); paintChips();
+    if (m === 'both') banner('Look for the differences: which organelles does only one cell have?');
+  }
+  $('#xSeg').querySelectorAll('button').forEach(b => b.onclick = () => { stopTour(); setMode(b.dataset.m); KIT.sfx.whoosh(); });
+  function banner(t) { const b = $('#xBanner'); b.textContent = t; b.style.opacity = 1; clearTimeout(banner.t); banner.t = setTimeout(() => b.style.opacity = 0, 5200); }
+  const SHELL = { membrane: 1, cytoplasm: 1, cellwall: 1, vacuole: 1 };
+  const DIST = { nucleus: 6.5, membrane: 11, cytoplasm: 9, cellwall: 13, vacuole: 11, chloro: 4.2, mito: 3.6, ribosome: 3.2, rer: 5.2, golgi: 4.2, lyso: 3, centriole: 2.8 };
+  // find a visible copy of the organelle (not in the part that is cut away)
+  function spot(cell, k) {
+    const cut = cell.plane.constant, wp = new THREE.Vector3(); let best = null, bz = -1e9;
+    if (!SHELL[k]) cell.group.traverse(n => { if (n.parent && n.parent.userData && n.parent.userData.org === k) return; if (n.userData.org !== k || n.isInstancedMesh || n.isPoints || n.userData.isLabel) return; if (n.parent !== cell.group) return;
+      n.getWorldPosition(wp); if (wp.z < cut - .3 && wp.z > bz) { bz = wp.z; best = wp.clone(); } });
+    if (!best) { const a = cell.anchor(k); best = cell.group.localToWorld(a.pos.clone()); }
+    return best;
+  }
+  function select(k, fly, cellName) {
+    sel = k; const which = cellName || (mode === 'both' ? (cells.animal.keys.includes(k) ? 'animal' : 'plant') : mode);
+    const cell = cells[which]; AN.glow(k, true); PL.glow(k, true);
+    showCard(k); showClose(k); collect(k); paintChips(); KIT.sfx.tick();
+    if (fly) { const p = spot(cell, k), d = DIST[k] || 5; S.flyTo([p.x + d * .25, p.y + d * .3, p.z + d], [p.x, p.y, p.z], 1.3); }
+    bursts.push(burst(scene, spot(cell, k), ORG[k].col, .9));
+  }
+  S.onPick(() => [AN.group, PL.group], (hit, e, hits) => {
+    if (!hits.length) return; stopTour();
+    const first = hits.find(h => h.object.userData.org && !h.object.userData.isLabel); if (!first) return;
+    const cell = first.point.x < 0 ? AN : PL, k = cell.pickKey(hits); if (!k) return;
+    select(k, false, first.point.x < 0 ? 'animal' : 'plant');
+  });
+  $('#xCut').oninput = e => { const v = +e.target.value / 100; const c = v === 0 ? 99 : 6.5 - v * 6.5; AN.setCut(c); PL.setCut(c); };
+  $('#xLab').onchange = e => { AN.labels.visible = PL.labels.visible = e.target.checked; };
+  $('#xReset').onclick = () => { stopTour(); S.flyTo(...VIEWS[mode], 1.2); };
+  // guided tour
+  function stopTour() { if (tour) { clearTimeout(tour.t); tour = null; $('#xTour').textContent = '▶ Guided tour'; } }
+  $('#xTour').onclick = () => {
+    if (tour) return stopTour();
+    if (mode === 'both') setMode('animal');
+    const ks = cells[mode].keys; tour = { i: 0 }; $('#xTour').textContent = '■ Stop tour';
+    $('#xCut').value = 55; $('#xCut').oninput({ target: $('#xCut') });
+    (function step() { if (!tour) return; if (tour.i >= ks.length) { stopTour(); S.flyTo(...VIEWS[mode], 1.4); banner('Tour complete. Now switch cells and explore on your own!'); return; }
+      const k = ks[tour.i++]; select(k, true); banner(ORG[k].ico + ' ' + ORG[k].name + ': ' + ORG[k].fn.replace(/<[^>]+>/g, '').split('. ')[0] + '.'); tour.t = setTimeout(step, 6500); })();
+  };
+  paintChips();
+  S.tick((dt, t) => { AN.update(dt, t); PL.update(dt, t); for (let i = bursts.length - 1; i >= 0; i--) if (!bursts[i].update(dt, camera)) bursts.splice(i, 1); });
+  window.__cells = { select, setMode, AN, PL };
+}
+</script>
+</body>
+</html>

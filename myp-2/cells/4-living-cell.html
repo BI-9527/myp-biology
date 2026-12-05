@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Station 4 · The living cell · Cell Hunters</title>
+<meta name="description" content="MYP 2 Sciences, Cell Hunters Station 4: simulations of a living cell: the protein factory, water in and out of plant and animal cells, chloroplasts and mitochondria working together, and the Cell Doctor game.">
+<link rel="icon" href="assets/his-logo.png">
+<link rel="stylesheet" href="assets/kit.css">
+<link rel="stylesheet" href="assets/cells.css">
+<script src="assets/conf.js"></script>
+<script src="assets/kit.js" defer></script>
+<style>
+#fac text{font:800 15px system-ui,sans-serif}
+.lab{fill:#10263F}
+html[data-theme="dark"] .lab{fill:#E6EEF6}
+.osm text{font:800 14px system-ui,sans-serif}
+.duo text{font:800 15px system-ui,sans-serif}
+</style>
+</head>
+<body data-section="4">
+<main>
+<section class="hero">
+  <div>
+    <p class="eyebrow">Station 4 · The living cell</p>
+    <h1>A cell is never still</h1>
+    <p class="lede">Organelles do not work alone. They pass materials along like a team, the cell takes in and loses water, and chloroplasts and mitochondria keep energy flowing. In this station you will <b>run</b> a living cell, then become a <b>Cell Doctor</b>.</p>
+    <div class="crit-row"><span class="crit A">A</span> Knowing and understanding <span class="crit D">D</span> Real-world impact</div>
+    <div class="q"><span class="qn">Q4.1 Think.</span> Insulin is a protein made in cells of your pancreas and sent out into your blood. Which organelles do you think it passes through on its way out?</div>
+  </div>
+  <div class="launch role" style="margin:0">
+    <span class="ico">📦</span>
+    <div><h3>Everybody up: the protein relay</h3><p>Six students form the factory line and pass a “protein” (a scrunched paper ball) from the nucleus to the outside of the cell.</p></div>
+    <button class="btn" data-roles="rolesP">▶ Show roles</button>
+  </div>
+  <script type="application/json" id="rolesP">{"title":"The protein relay","intro":"The paper ball is the protein. Say your line as you pass it on.",
+   "roles":[["Nucleus","Holds the plan: “Here is the instruction to make insulin!” (passes a paper strip)","#7B5EA7"],["Ribosome","Scrunches the strip into a ball: “I build the protein!”","#2B3A67"],["Rough ER","Carries it along: “I fold it and transport it!”","#3E8EDE"],["Golgi","Puts it in a cup: “I package it in a vesicle!”","#E0A526"],["Vesicle","Walks it to the edge: “I carry it to the membrane!”","#F4C95D"],["Cell membrane","Opens arms and lets it out: “Out it goes into the blood!”","#E0679A"]],
+   "steps":["Line up in the order above.","Pass the protein along. Each student says their line.","Speed round: can you get 3 proteins through in 30 seconds without dropping any?"],"seconds":60}</script>
+</section>
+
+<section class="block">
+  <div class="part-title"><span class="badge" style="background:var(--blue)">Sim 1</span><h2 style="margin:0">The protein factory</h2></div>
+  <p class="lede">Watch one protein (insulin) being made and sent out of a pancreas cell. Press <b>Run</b>, or step through it.</p>
+  <div class="card">
+    <svg id="fac" viewBox="0 0 960 430" style="width:100%;height:auto;display:block" role="img" aria-label="Protein factory animation"></svg>
+    <div class="row"><button class="btn gold" id="fRun">▶ Run</button><button class="btn ghost" id="fStep">⏭ Step</button><button class="btn ghost" id="fRe">⟲ Reset</button><span class="chip" id="fCount" style="font-weight:800">Proteins exported: 0</span></div>
+    <div class="infopanel" id="fInfo">The nucleus holds the DNA plan for insulin.</div>
+  </div>
+  <div class="card">
+    <div class="q" style="margin-top:0"><span class="qn">Q4.2</span> Tap the steps in the right order.</div>
+    <ol class="order" data-src="ord4"></ol>
+    <script type="application/json" id="ord4">["The nucleus copies the instruction from the DNA","The instruction leaves through a nuclear pore","A ribosome on the rough ER builds the protein","The rough ER folds and carries the protein","The Golgi apparatus packages it into a vesicle","The vesicle joins the membrane and releases the protein"]</script>
+  </div>
+</section>
+
+<section class="block">
+  <div class="part-title"><span class="badge" style="background:var(--c-plant)">Sim 2</span><h2 style="margin:0">Water in, water out</h2></div>
+  <p class="lede">Water moves in and out of cells through the membrane by <b>osmosis</b>: from where there is <b>more water</b> (less salt) to where there is <b>less water</b> (more salt). Change the liquid around the cells and watch.</p>
+  <div class="card">
+    <div class="seg" id="oSeg"><button data-o="0">💧 Pure water</button><button data-o="1" class="on">⚖️ Same as inside</button><button data-o="2">🧂 Very salty water</button></div>
+    <div class="simrow" style="margin-top:12px">
+      <div class="simbox"><svg class="osm" id="oP" viewBox="0 0 420 300"></svg><p class="caption" id="oPc" style="margin:.3em 0 0"></p></div>
+      <div class="simbox"><svg class="osm" id="oA" viewBox="0 0 420 300"></svg><p class="caption" id="oAc" style="margin:.3em 0 0"></p></div>
+    </div>
+  </div>
+  <div class="grid2">
+    <div class="q teaser"><span class="qn">Q4.3</span> In pure water the red blood cell <b>bursts</b> but the plant cell does not. Which structure saves the plant cell, and how?
+      <div class="reveal"><button>Show answer</button><div class="ans">The strong <b>cell wall</b>. Water enters by osmosis and the vacuole swells, but the cellulose wall pushes back, so the cell becomes firm (<b>turgid</b>) instead of bursting. Red blood cells have no wall.</div></div></div>
+    <div class="q realw"><span class="qn">Q4.4 Real world</span> In hospital, a drip put into a patient's vein contains <b>salt water</b> (saline) at the same concentration as blood, never pure water. Use the simulation to explain why.
+      <div class="reveal"><button>Show answer</button><div class="ans">Pure water would move <b>into</b> the red blood cells by osmosis until they <b>burst</b>. Saline has the same concentration as the inside of the cells, so there is no overall water movement and the cells stay healthy.</div></div></div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="part-title"><span class="badge" style="background:var(--cC)">Sim 3</span><h2 style="margin:0">The energy duo: chloroplast and mitochondrion</h2></div>
+  <p class="lede">In a leaf cell, the <b>chloroplast</b> uses light to make glucose and oxygen. The <b>mitochondrion</b> uses glucose and oxygen to release energy. Turn the light up and down, or switch to night.</p>
+  <div class="card">
+    <div class="row"><label style="display:flex;gap:8px;align-items:center;font-weight:800">☀️ Light <input type="range" id="dL" min="0" max="100" value="70" style="width:200px"></label><button class="btn ghost" id="dNight">🌙 Night</button>
+      <span class="chip" id="dG" style="font-weight:800">Glucose store: 20</span><span class="chip" id="dE" style="font-weight:800">Energy released: 0</span></div>
+    <svg class="duo" id="duo" viewBox="0 0 960 340" style="width:100%;height:auto;display:block;margin-top:8px"></svg>
+    <div class="infopanel" id="dInfo"></div>
+  </div>
+  <div class="q"><span class="qn">Q4.5</span> At night the chloroplast stops, but the mitochondrion keeps going. Where does it get glucose from? What would happen after many dark days?
+    <div class="reveal"><button>Show answer</button><div class="ans">From glucose made in the day and <b>stored as starch</b>. After many dark days the store runs out, respiration slows and the plant can no longer release enough energy: it starts to die.</div></div></div>
+</section>
+
+<section class="block" id="doctor">
+  <div class="part-title"><span class="badge" style="background:var(--c-animal)">Game</span><h2 style="margin:0">Cell Doctor</h2></div>
+  <p class="lede">Sick cells are arriving at the clinic! Read the symptoms and diagnose <b>which organelle is not working</b>. Teams vote, then the doctor taps the answer. Correct diagnosis: <b>+2 🔬</b>.</p>
+  <div class="card">
+    <div class="row" style="justify-content:space-between"><span class="chip" id="dcN" style="font-weight:900">Patient 1 / 10</span><span class="chip" id="dcS" style="font-weight:900">Cured: 0</span></div>
+    <div class="patient" id="dcP"></div>
+    <div class="doc" id="dcO"></div>
+    <div class="infopanel" id="dcInfo" style="margin-top:12px">Choose the faulty organelle.</div>
+    <div class="row" id="dcAw" style="margin-top:10px"></div>
+    <div class="row"><button class="btn" id="dcNext">⏭ Next patient</button></div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="part-title"><span class="badge" style="background:var(--red)">Check</span><h2 style="margin:0">Game time</h2></div>
+  <div class="launch standup"><span class="ico">🧍</span><div><h3>Stand up · Sit down</h3><p>6 statements. Stand for TRUE, sit for FALSE.</p></div><button class="btn gold" data-standup="su4">▶ Play</button></div>
+  <div class="launch battle"><span class="ico">⚔️</span><div><h3>Quiz Battle: the living cell</h3><p>6 rounds · 2 🔬 per correct team · last round doubles.</p></div><button class="btn red" data-battle="b4">▶ Battle</button></div>
+  <script type="application/json" id="su4">{"title":"The living cell","items":[
+    ["Proteins are made by ribosomes.",true,"Following instructions that come from the DNA in the nucleus."],
+    ["The Golgi apparatus packages proteins into vesicles.",true,"Then the vesicles carry them to where they are needed."],
+    ["A red blood cell placed in pure water will shrink.",false,"Water moves IN by osmosis and it swells and bursts."],
+    ["A plant cell in salty water loses water from its vacuole.",true,"The membrane can even pull away from the wall (plasmolysis)."],
+    ["Mitochondria in plant cells only work at night.",false,"They respire all the time, day and night."],
+    ["Chloroplasts make glucose and release oxygen.",true,"Using light energy, carbon dioxide and water."]]}</script>
+  <script type="application/json" id="b4">{"title":"The living cell","points":2,"seconds":20,"qs":[
+    {"q":"Where does the instruction to make a protein come from?","o":["The DNA in the nucleus","The cell wall","The vacuole","The Golgi apparatus"],"a":0,"why":"DNA holds the plans; a copy goes out through a nuclear pore."},
+    {"q":"Osmosis is the movement of …","o":["water through a membrane","glucose into the chloroplast","proteins out of the cell","light into the leaf"],"a":0,"why":"Water moves from more water (less salt) to less water (more salt)."},
+    {"q":"A wilted lettuce is put in a bowl of pure water. What happens?","o":["It becomes crisp again","It wilts more","Its cells burst","Nothing"],"a":0,"why":"Water enters by osmosis, the vacuoles fill and the cells become turgid."},
+    {"q":"Which gas do mitochondria use?","o":["Oxygen","Carbon dioxide","Nitrogen","Hydrogen"],"a":0,"why":"Aerobic respiration uses oxygen and releases carbon dioxide."},
+    {"q":"Which organelle sends proteins out in vesicles?","o":["Golgi apparatus","Mitochondrion","Nucleolus","Centriole"],"a":0,"why":"The post office of the cell."},
+    {"q":"Why doesn't a plant cell burst in pure water?","o":["The cell wall resists the pressure","The membrane is stronger","Plant cells have no vacuole","Plant cells cannot take in water"],"a":0,"why":"The cellulose wall pushes back: the cell becomes turgid.","double":true}]}</script>
+</section>
+
+<div class="mission-end" data-section="4">
+  <h2>Station 4 complete?</h2>
+  <p>You ran a living cell and diagnosed sick ones. Last stop: the real lab.</p>
+  <div class="row" style="justify-content:center"><button class="btn gold big" data-complete>✓ Station complete</button><a class="btn big" href="5-lab.html">Next: The lab ▶</a></div>
+  <div class="done-msg">🔬 Cell doctors qualified!</div>
+</div>
+<div class="footer"><img src="assets/his-logo.png" alt=""><div><b>Al-Hayat International School</b> · MYP 2 Sciences · Cell Hunters · Station 4 of 5</div></div>
+</main>
+
+<script>
+(function () {
+var NS = 'http://www.w3.org/2000/svg', $ = function (s) { return document.querySelector(s); };
+var K = function () { return window.KIT || { sfx: { good: function () {}, bad: function () {}, tick: function () {}, whoosh: function () {} }, confetti: function () {} }; };
+var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function el(t, a, p) { var e = document.createElementNS(NS, t); for (var k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; }
+
+/* ================= Sim 1: protein factory ================= */
+var f = $('#fac');
+f.innerHTML = '<defs><radialGradient id="cy" cx=".45" cy=".45" r=".7"><stop offset="0" stop-color="#FFF4E6"/><stop offset="1" stop-color="#FDE2C4"/></radialGradient></defs>' +
+  '<path d="M40 210 C 40 60, 220 18, 470 22 C 720 26, 900 60, 905 210 C 910 360, 730 410, 470 408 C 210 406, 40 360, 40 210 Z" fill="url(#cy)" stroke="#E0679A" stroke-width="7"/>' +
+  '<circle cx="175" cy="210" r="95" fill="#E7DCF6" stroke="#7B5EA7" stroke-width="7"/><circle cx="160" cy="225" r="28" fill="#4C2A7A"/>' +
+  '<path d="M120 170 q 20 -30 40 0 t 40 0 M110 250 q 25 25 50 0 t 50 0" stroke="#9A6FD0" stroke-width="5" fill="none"/>' +
+  [0, 1, 2, 3, 4, 5, 6, 7].map(function (i) { var a = -1.2 + i * .35; return '<circle cx="' + (175 + Math.cos(a) * 95) + '" cy="' + (210 + Math.sin(a) * 95) + '" r="7" fill="#4E2F86"/>'; }).join('') +
+  [0, 1, 2].map(function (k) { var r = 125 + k * 26; return '<path d="M ' + (175 + Math.cos(-1.1) * r) + ' ' + (210 + Math.sin(-1.1) * r) + ' A ' + r + ' ' + r + ' 0 0 1 ' + (175 + Math.cos(1.1) * r) + ' ' + (210 + Math.sin(1.1) * r) + '" stroke="#5BA8EE" stroke-width="13" fill="none" stroke-linecap="round"/>'; }).join('') +
+  [0, 1, 2].map(function (k) { var r = 125 + k * 26, s = ''; for (var a = -1.05; a < 1.06; a += .09) s += '<circle cx="' + (175 + Math.cos(a) * (r + 8)) + '" cy="' + (210 + Math.sin(a) * (r + 8)) + '" r="3.2" fill="#26335E"/>'; return s; }).join('') +
+  [0, 1, 2, 3, 4].map(function (k) { return '<path d="M ' + (545 + k * 18) + ' ' + (130 + k * 3) + ' Q ' + (585 + k * 18) + ' 210 ' + (545 + k * 18) + ' ' + (290 - k * 3) + '" stroke="' + ['#F5C24D', '#F0B53A', '#E9A62B', '#E0981F', '#D68A17'][k] + '" stroke-width="12" fill="none" stroke-linecap="round"/>'; }).join('') +
+  '<g id="vesT"></g><circle id="tok" r="11" fill="#F2361C" stroke="#fff" stroke-width="3" opacity="0"/>' +
+  '<text class="lab" x="130" y="330">Nucleus (DNA)</text><text class="lab" x="300" y="60">Rough ER + ribosomes</text><text class="lab" x="520" y="110">Golgi apparatus</text><text class="lab" x="740" y="140">Vesicle</text><text class="lab" x="790" y="390">Cell membrane</text><text class="lab" x="845" y="225" style="font-size:13px">→ blood</text>';
+var path = el('path', { d: 'M175 210 L 265 175 C 290 165, 300 150, 304 140 C 330 120, 380 150, 395 190 C 410 230, 400 250, 470 230 C 520 215, 545 210, 600 212 C 680 214, 760 210, 850 212 L 925 215', fill: 'none', stroke: 'transparent' }, f);
+var tok = $('#tok'), L = path.getTotalLength();
+var ST = [[0, .1, 'The <b>nucleus</b> copies the instruction for insulin from the DNA (as messenger RNA).'], [.1, .2, 'The instruction leaves through a <b>nuclear pore</b>.'], [.2, .34, 'A <b>ribosome</b> on the rough ER reads the instruction and joins amino acids into a protein chain.'], [.34, .52, 'The <b>rough ER</b> folds the protein and carries it inside its channels. A small vesicle buds off.'], [.52, .7, 'The <b>Golgi apparatus</b> modifies the protein and packages it into a new <b>vesicle</b>.'], [.7, .9, 'The <b>vesicle</b> travels across the cytoplasm to the cell membrane.'], [.9, 1, 'The vesicle fuses with the <b>cell membrane</b> and releases insulin into the blood. 🎉']];
+var u = 0, run = false, count = 0, last = 0, stepTo = null;
+function place() { var p = path.getPointAtLength(Math.min(1, u) * L); tok.setAttribute('cx', p.x); tok.setAttribute('cy', p.y); tok.setAttribute('opacity', u > 0 && u < 1 ? 1 : 0);
+  tok.setAttribute('r', u > .34 && u < .52 || u > .7 ? 15 : 11); tok.setAttribute('fill', u > .34 && u < .52 || u > .7 ? '#F4C95D' : u > .2 ? '#F2361C' : '#E36A2E');
+  var s = ST.find(function (x) { return u >= x[0] && u < x[1]; }) || ST[ST.length - 1]; $('#fInfo').innerHTML = s[2]; }
+function frame(t) { requestAnimationFrame(frame); var dt = Math.min(.05, (t - last) / 1000); last = t; if (!run) return;
+  u += dt * (reduce ? .2 : .085); if (stepTo != null && u >= stepTo) { u = stepTo; run = false; stepTo = null; }
+  if (u >= 1) { count++; $('#fCount').textContent = 'Proteins exported: ' + count; K().sfx.good(); u = 0; if (count % 3 === 0) K().confetti(innerWidth * .7, innerHeight * .4, 30); }
+  place(); }
+requestAnimationFrame(frame);
+$('#fRun').onclick = function () { run = !run; stepTo = null; $('#fRun').textContent = run ? '⏸ Pause' : '▶ Run'; if (run && u === 0) u = .001; };
+$('#fStep').onclick = function () { var nx = ST.find(function (x) { return x[1] > u + .001; }); stepTo = nx ? Math.min(.999, nx[1]) : null; if (u === 0) u = .001; run = true; $('#fRun').textContent = '▶ Run'; K().sfx.tick(); };
+$('#fRe').onclick = function () { run = false; u = 0; place(); $('#fRun').textContent = '▶ Run'; $('#fInfo').innerHTML = 'The nucleus holds the DNA plan for insulin.'; };
+
+/* ================= Sim 2: osmosis ================= */
+var oMode = 1, oCur = { p: 1, a: 1 }, oTgt = { p: 1, a: 1 }, burstT = 0;
+var CAP = {
+  p: ['<b>Turgid</b>: water moves in by osmosis, the vacuole swells and presses the membrane against the wall. The wall stops it bursting. The cell is firm.', '<b>Normal</b>: no overall water movement. The cell is neither firm nor floppy.', '<b>Plasmolysed</b>: water leaves the vacuole by osmosis. The membrane pulls away from the wall. The plant wilts.'],
+  a: ['<b>Bursts</b>: water moves in by osmosis. With no cell wall to push back, the red blood cell swells and bursts (lysis).', '<b>Normal</b>: no overall water movement. The red blood cell keeps its disc shape.', '<b>Shrivelled</b>: water leaves by osmosis and the cell shrinks into a spiky shape (crenated).'] };
+function drawOsm() {
+  var P = $('#oP'), A = $('#oA'), sP = oCur.p, sA = oCur.a; // 0.6 … 1.25 scale for vacuole/cell
+  var bg = ['#DFF3FF', '#EAF4FA', '#F5EFE0'][oMode], salt = ['', '', ''], arrows = '';
+  for (var i = 0; i < [0, 8, 40][oMode]; i++) salt[0] += '<circle cx="' + (12 + (Math.sin(i * 12.9898) * 43758.5453 % 1 + 1) % 1 * 396) + '" cy="' + (12 + (Math.sin(i * 78.233) * 12543.123 % 1 + 1) % 1 * 270) + '" r="3" fill="#94A3B8"/>';
+  var dir = oMode === 0 ? 1 : oMode === 2 ? -1 : 0;
+  function arr(x, y, ang) { if (!dir) return ''; var a = ang + (dir < 0 ? Math.PI : 0), dx = Math.cos(a) * 26, dy = Math.sin(a) * 26; return '<line x1="' + (x - dx / 2) + '" y1="' + (y - dy / 2) + '" x2="' + (x + dx / 2) + '" y2="' + (y + dy / 2) + '" stroke="#0284C7" stroke-width="4" marker-end="url(#ah)"/>'; }
+  var defs = '<defs><marker id="ah" markerWidth="8" markerHeight="8" refX="5" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#0284C7"/></marker></defs>';
+  // plant: wall fixed, membrane/vacuole scale with sP
+  var mw = Math.min(1, sP), vac = sP;
+  var pw = 150 * mw, ph = 95 * mw, vw = 120 * vac, vh = 70 * vac;
+  arrows = [[210, 22, Math.PI / 2], [210, 278, -Math.PI / 2], [22, 150, 0], [398, 150, Math.PI]].map(function (q) { return arr(q[0], q[1], q[2]); }).join('');
+  P.innerHTML = defs + '<rect width="420" height="300" fill="' + bg + '"/>' + salt[0] + arrows +
+    '<rect x="40" y="38" width="340" height="224" rx="18" fill="#C7D99A" stroke="#7F9A3C" stroke-width="10"/>' +
+    '<rect x="' + (210 - pw - 6) + '" y="' + (150 - ph - 6) + '" width="' + (2 * pw + 12) + '" height="' + (2 * ph + 12) + '" rx="16" fill="#FFF1E0" stroke="#E0679A" stroke-width="4"/>' +
+    '<rect x="' + (210 - vw) + '" y="' + (150 - vh) + '" width="' + (2 * vw) + '" height="' + (2 * vh) + '" rx="' + 22 * vac + '" fill="#9ED4F2" stroke="#3E9AD6" stroke-width="3" opacity=".9"/>' +
+    '<ellipse cx="' + (210 - pw + 26) + '" cy="' + (150 - ph + 26) + '" rx="16" ry="13" fill="#8C6BBF"/>' +
+    [0, 1, 2, 3, 4, 5].map(function (i) { var a = i * 1.05 + .3; return '<ellipse cx="' + (210 + Math.cos(a) * (pw - 8)) + '" cy="' + (150 + Math.sin(a) * (ph - 8)) + '" rx="10" ry="6" fill="#3FA34D"/>'; }).join('') +
+    '<text x="12" y="294" fill="#10263F">Plant cell</text>';
+  // animal: red blood cell
+  var r = 70 * sA, spikes = oMode === 2 && sA < .85, d = '';
+  if (burstT > 0) { d = ''; for (var k = 0; k < 10; k++) { var a = k / 10 * 6.283; d += '<path d="M' + (210 + Math.cos(a) * 60) + ' ' + (150 + Math.sin(a) * 60) + ' l ' + Math.cos(a) * 30 * burstT + ' ' + Math.sin(a) * 30 * burstT + '" stroke="#C0392B" stroke-width="10" stroke-linecap="round" opacity="' + (1 - burstT * .7) + '"/>'; } }
+  else if (spikes) { var pts = []; for (var k2 = 0; k2 < 28; k2++) { var a2 = k2 / 28 * 6.283, rr = r * (k2 % 2 ? .82 : 1.05); pts.push((210 + Math.cos(a2) * rr) + ',' + (150 + Math.sin(a2) * rr * .9)); } d = '<polygon points="' + pts.join(' ') + '" fill="#D95B6A" stroke="#A33244" stroke-width="3"/>'; }
+  else d = '<ellipse cx="210" cy="150" rx="' + r + '" ry="' + r * .9 + '" fill="#D95B6A" stroke="#A33244" stroke-width="3"/><ellipse cx="210" cy="150" rx="' + r * .42 * (sA > 1.1 ? .4 : 1) + '" ry="' + r * .38 * (sA > 1.1 ? .4 : 1) + '" fill="#EFA3AE"/>';
+  A.innerHTML = defs + '<rect width="420" height="300" fill="' + bg + '"/>' + salt[0] + [[210, 30, Math.PI / 2], [210, 270, -Math.PI / 2], [60, 150, 0], [360, 150, Math.PI]].map(function (q) { return burstT > 0 ? '' : arr(q[0], q[1], q[2]); }).join('') + d + '<text x="12" y="294" fill="#10263F">Red blood cell (animal)</text>' + (burstT > .3 ? '<text x="150" y="155" fill="#A33244" style="font-size:26px">BURST!</text>' : '');
+  $('#oPc').innerHTML = CAP.p[oMode]; $('#oAc').innerHTML = CAP.a[oMode];
+}
+function oSet(m) { oMode = m; oTgt = { p: [1.15, 1, .62][m], a: [1.28, 1, .75][m] }; burstT = 0; document.querySelectorAll('#oSeg button').forEach(function (b) { b.classList.toggle('on', +b.dataset.o === m); }); K().sfx.whoosh(); }
+document.querySelectorAll('#oSeg button').forEach(function (b) { b.onclick = function () { oSet(+b.dataset.o); }; });
+var ol = 0; (function oLoop(t) { requestAnimationFrame(oLoop); var dt = Math.min(.05, (t - ol) / 1000); ol = t; var ch = false;
+  ['p', 'a'].forEach(function (k) { var d = oTgt[k] - oCur[k]; if (Math.abs(d) > .002) { oCur[k] += d * Math.min(1, dt * (reduce ? 8 : 1.2)); ch = true; } });
+  if (oMode === 0 && oCur.a > 1.25 && burstT < 1) { burstT = Math.min(1, burstT + dt * 1.5); ch = true; if (burstT === dt * 1.5) K().sfx.bad(); }
+  if (ch) drawOsm(); })(0);
+drawOsm();
+
+/* ================= Sim 3: energy duo ================= */
+var D = $('#duo'), night = false, glu = 20, en = 0, parts = [], dl = 0, spawnC = 0, spawnM = 0;
+D.innerHTML = '<rect width="960" height="340" rx="20" fill="#F1F8EC"/><g id="dSun"><circle cx="70" cy="60" r="34" fill="#FACC15"/></g>' +
+  '<ellipse cx="270" cy="185" rx="170" ry="90" fill="#7CC48C" stroke="#2E8B47" stroke-width="7"/>' +
+  [0, 1, 2, 3, 4].map(function (i) { var s = ''; for (var k = 0; k < 6; k++) s += '<rect x="' + (160 + i * 48) + '" y="' + (150 + k * 11 + (i % 2) * 12) + '" width="32" height="8" rx="4" fill="#17752C"/>'; return s; }).join('') +
+  '<text x="190" y="300" fill="#15803D">Chloroplast</text>' +
+  '<rect x="590" y="110" width="300" height="150" rx="75" fill="#F9B47A" stroke="#C9471E" stroke-width="7"/>' +
+  [0, 1, 2, 3, 4, 5].map(function (i) { return '<path d="M ' + (640 + i * 40) + ' ' + (i % 2 ? 252 : 118) + ' L ' + (640 + i * 40) + ' ' + (i % 2 ? 175 : 195) + '" stroke="#C9471E" stroke-width="9" stroke-linecap="round"/>'; }).join('') +
+  '<text x="660" y="300" fill="#C2410C">Mitochondrion</text><g id="dP"></g><g id="dBolt"></g>' +
+  '<text x="20" y="335" fill="#5E7186" style="font:700 13px system-ui">● glucose  ● oxygen  ● carbon dioxide  ● water  ⚡ energy for the cell</text>';
+var CC = { glu: '#2E8B47', o2: '#1F9E97', co2: '#5B6B7C', h2o: '#0FA3D8' };
+function sp(kind, x, y, tx, ty) { parts.push({ kind: kind, x: x, y: y, tx: tx, ty: ty, t: 0 }); }
+(function dLoop(t) { requestAnimationFrame(dLoop); var dt = Math.min(.05, (t - dl) / 1000); dl = t; if (document.hidden) return;
+  var light = night ? 0 : +$('#dL').value / 100;
+  spawnC += dt * light * 2.4; spawnM += dt * 1.1;
+  while (spawnC > 1) { spawnC--; sp('glu', 400, 165, 600, 175); sp('o2', 400, 205, 600, 215); glu += 0; }
+  while (spawnM > 1) { spawnM--; if (glu > 0) { glu = Math.max(0, glu - .3); en++; sp('co2', 610, 230, 420, 235); sp('h2o', 610, 140, 420, 140); bolt = 1; } }
+  if (!night) glu = Math.min(99, glu + dt * light * .9);
+  parts = parts.filter(function (p) { p.t += dt * .55; return p.t < 1; });
+  $('#dP').innerHTML = parts.map(function (p) { var x = p.x + (p.tx - p.x) * p.t, y = p.y + (p.ty - p.y) * p.t + Math.sin(p.t * 6 + p.x) * 10; return '<circle cx="' + x + '" cy="' + y + '" r="9" fill="' + CC[p.kind] + '" stroke="#fff" stroke-width="2"/>'; }).join('');
+  bolt = Math.max(0, (typeof bolt === 'number' ? bolt : 0) - dt * 2);
+  $('#dBolt').innerHTML = bolt > 0 ? '<text x="740" y="80" style="font-size:' + (40 + bolt * 20) + 'px">⚡</text>' : '';
+  $('#dSun').setAttribute('opacity', light); D.firstChild.setAttribute('fill', night ? '#1E293B' : '#F1F8EC');
+  $('#dG').textContent = 'Glucose store: ' + Math.round(glu); $('#dE').textContent = 'Energy released: ' + en;
+  $('#dInfo').innerHTML = night ? '🌙 <b>Night:</b> no light, so no photosynthesis. The mitochondrion keeps respiring, using the <b>stored glucose</b>. Watch the store go down.' :
+    light < .15 ? '🌥 Very little light: the chloroplast makes very little glucose. The mitochondrion still needs it all the time.' :
+    '☀️ <b>Day:</b> the chloroplast uses light to make <b>glucose + oxygen</b>. The mitochondrion uses them to release <b>energy</b>, giving back <b>carbon dioxide + water</b> that the chloroplast reuses.';
+})(0);
+var bolt = 0;
+$('#dNight').onclick = function () { night = !night; $('#dNight').textContent = night ? '☀️ Day' : '🌙 Night'; K().sfx.whoosh(); };
+
+/* ================= Cell Doctor ================= */
+var CASES = [
+  ['🍂', 'Leaf cell', 'This leaf cell is pale yellow and makes no glucose, even in bright sunshine.', 'chloro', 'Without working chloroplasts there is no chlorophyll and no photosynthesis. Plants lacking nitrogen or magnesium often turn yellow like this.'],
+  ['💪', 'Muscle cell', 'This muscle cell is always exhausted. It cannot release enough energy from glucose.', 'mito', 'Real disease: <b>mitochondrial diseases</b> cause muscle weakness because cells cannot release enough energy.'],
+  ['🌊', 'Skin cell', 'Substances flood in and out of this cell with no control at all.', 'membrane', 'The membrane is partially permeable: it normally controls what enters and leaves.'],
+  ['💥', 'Plant cell', 'This plant cell burst when it was put into pure water.', 'cellwall', 'A healthy plant cell never bursts: its cellulose wall pushes back against the swelling vacuole.'],
+  ['🏭', 'Pancreas cell', 'This cell has perfect DNA instructions but cannot make any proteins at all.', 'ribosome', 'Ribosomes build every protein. Some antibiotics kill bacteria by blocking <b>bacterial</b> ribosomes.'],
+  ['🥀', 'Stem cell of a plant', 'This plant droops. Its cells are soft and floppy, and the large sac in the middle has shrunk.', 'vacuole', 'Vacuoles keep cells turgid. Lost water = flaccid cells = wilting.'],
+  ['🧬', 'Liver cell', 'This cell has lost its instructions. It cannot control its activities or divide properly.', 'nucleus', 'The nucleus holds the DNA. Damage to DNA in the nucleus can lead to uncontrolled division, as in <b>cancer</b>.'],
+  ['🗑️', 'Nerve cell', 'Worn-out parts are piling up inside this animal cell like rubbish nobody collects.', 'lyso', 'Real disease: in <b>lysosomal storage diseases</b> (such as Tay–Sachs) waste builds up because an enzyme is missing.'],
+  ['📮', 'Gland cell', 'Proteins are made, but they are never packaged and sent out of the cell.', 'golgi', 'The Golgi packages proteins into vesicles and sends them out.'],
+  ['🧊', 'Any cell', 'Reactions in this cell have almost stopped: there is no liquid for substances to move and meet in.', 'cytoplasm', 'Most reactions happen in the watery cytoplasm.']];
+var CHO = ['nucleus', 'membrane', 'cytoplasm', 'mito', 'ribosome', 'cellwall', 'chloro', 'vacuole', 'golgi', 'lyso'];
+var ci = 0, cured = 0, answered = false;
+function showCase() { var c = CASES[ci]; answered = false; $('#dcN').textContent = 'Patient ' + (ci + 1) + ' / ' + CASES.length;
+  $('#dcP').innerHTML = '<span class="em">' + c[0] + '</span><div><b style="font:700 1.3em var(--serif)">' + c[1] + '</b><p style="margin:.3em 0 0;font-size:1.1em">' + c[2] + '</p></div>';
+  $('#dcO').innerHTML = CHO.map(function (k) { var o = window.ORG[k]; return '<button data-k="' + k + '"><span>' + o.ico + '</span>' + o.name + '</button>'; }).join('');
+  $('#dcO').querySelectorAll('button').forEach(function (b) { b.onclick = function () { if (answered) return; var ok = b.dataset.k === c[3];
+    if (ok) { answered = true; b.classList.add('right'); cured++; $('#dcS').textContent = 'Cured: ' + cured; $('#dcInfo').innerHTML = '✓ <b>Correct diagnosis!</b> ' + c[4]; K().sfx.good(); K().confetti(innerWidth / 2, innerHeight / 2, 40); award(); }
+    else { b.classList.add('wrong'); $('#dcInfo').innerHTML = '✗ Not the ' + window.ORG[b.dataset.k].name.toLowerCase() + '. Its job is: ' + window.ORG[b.dataset.k].fn; K().sfx.bad(); } }; });
+  $('#dcInfo').textContent = 'Choose the faulty organelle.'; $('#dcAw').innerHTML = ''; }
+function award() { if (!window.KIT) return; var aw = $('#dcAw'); aw.innerHTML = '<span style="font-weight:800">Award +2 🔬 to the teams that were right:</span>'; KIT.teams().forEach(function (t, k) { var b = document.createElement('button'); b.className = 'btn ghost'; b.style.borderColor = t.color; b.textContent = t.name; b.onclick = function () { KIT.award(k, 2, b); b.disabled = true; }; aw.appendChild(b); }); }
+$('#dcNext').onclick = function () { ci = (ci + 1) % CASES.length; showCase(); K().sfx.whoosh(); };
+showCase();
+})();
+</script>
+</body>
+</html>

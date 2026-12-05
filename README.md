@@ -165,6 +165,26 @@ The quiz and the test use new contexts, so nothing repeats the student sheet. An
 
 ---
 
+## MYP 2 Sciences: Cell Hunters
+
+A stand-alone MYP Year 2 unit in `myp-2/cells/` on plant and animal cells: organelles, structure and function, and the light microscope, assessed with IB MYP Sciences criteria A–D.
+
+**Student link (hub):** https://bi-9527.github.io/myp-biology/myp-2/cells/
+
+| File | What it is |
+|---|---|
+| `index.html` | Hub: 3D plant and animal cells, statement of inquiry, concepts, objectives, criteria, team setup. |
+| `1-microscope.html` | Station 1: parts of the microscope, virtual microscope (onion, cheek, Elodea, blood), licence test, magnification maths, mystery slides. |
+| `2-cell-explorer.html` | Station 2: realistic 3D cells to cut open, organelle close-ups, guided tour, collection album. |
+| `3-organelle-hunt.html` | Station 3: timed 3D team hunt, Who am I? riddles, plant/animal sort, cell city, be-the-cell role play. |
+| `4-living-cell.html` | Station 4: protein factory, osmosis in plant and animal cells, chloroplast–mitochondrion energy duo, Cell Doctor. |
+| `5-lab.html` | Station 5: the practical (criteria B, C, D): hypothesis, variables, safety, method, measuring, table, graph, drawing, evaluation. |
+| `cells-lab-sheet.pdf` | 10-page student lab sheet; question numbers match the stations. |
+| `print/` | XeLaTeX source for the lab sheet. |
+| `assets/` | Classroom kit, `cell3d.js` (3D cells), `microscope.js` (virtual microscope), three.js r160 stored locally. |
+
+---
+
 ## Student research: Biodegradation & Sustainable Development staff interview
 
 A stand-alone online interview for staff, with a live Google Sheets backend and an analysis dashboard. Folder: `sustainability-interview/` (not part of the MYP 2 tabs or locks). Full setup guide: `sustainability-interview/README.md`.

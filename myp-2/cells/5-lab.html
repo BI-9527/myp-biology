@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Station 5 · The lab · Cell Hunters</title>
+<meta name="description" content="MYP 2 Sciences, Cell Hunters Station 5: the practical. Prepare onion and cheek cell slides, measure cells, draw them, and compare plant and animal cells. Criteria B and C.">
+<link rel="icon" href="assets/his-logo.png">
+<link rel="stylesheet" href="assets/kit.css">
+<link rel="stylesheet" href="assets/cells.css">
+<script src="assets/conf.js"></script>
+<script src="assets/kit.js" defer></script>
+</head>
+<body data-section="5">
+<main>
+<section class="hero">
+  <div>
+    <p class="eyebrow">Station 5 · The lab</p>
+    <h1>Lab: plant cell vs animal cell</h1>
+    <p class="lede">Time for the real thing. You will prepare <b>onion</b> and <b>cheek cell</b> slides, hunt for organelles, <b>measure</b> cells, make a <b>scientific drawing</b> and answer a real question with your own data.</p>
+    <div class="crit-row"><span class="crit B">B</span> Inquiring and designing <span class="crit C">C</span> Processing and evaluating <span class="crit D">D</span> Reflecting</div>
+    <div class="q"><span class="qn">Q5.1 Research question.</span> <b>How does the length of an onion epidermis cell (plant) compare with the length of a human cheek cell (animal)?</b> Write the question in your sheet and explain why it can be tested in our lab.</div>
+  </div>
+  <div class="launch standup" style="margin:0">
+    <span class="ico">🥽</span>
+    <div><h3>Safety first</h3><p>Before anyone touches a slide: every team reads the safety cards aloud and agrees on one rule they will check for each other.</p></div>
+    <button class="btn gold" data-timer="120" data-timer-label="Safety briefing 🥽">⏱ 2 min</button>
+  </div>
+</section>
+
+<section class="block">
+  <div class="part-title"><span class="badge" style="background:var(--cB)">B</span><h2 style="margin:0">Plan the investigation</h2></div>
+  <div class="grid2">
+    <div class="card" style="margin-top:0">
+      <p class="sub">Q5.2 Hypothesis builder</p>
+      <div class="builder" id="hyp" style="font-size:1.08em;line-height:2.2">If we measure onion epidermis cells and cheek cells at 400×, then the
+        <select data-ans="onion"><option value="">…</option><option value="onion">onion</option><option value="cheek">cheek</option></select> cells will be
+        <select data-ans="longer"><option value="">…</option><option value="longer">longer</option><option value="shorter">shorter</option><option value="the same length">the same length</option></select>, because plant cells have a
+        <select data-ans="wall"><option value="">…</option><option value="wall">rigid cell wall and a large vacuole</option><option value="nucleus">bigger nucleus</option><option value="mito">more mitochondria</option></select> that let them grow large and keep a long, box-like shape.</div>
+      <div class="row"><button class="btn" data-check-eq="hyp">Check</button><span class="fb"></span></div>
+      <p class="caption">Your own hypothesis may be different. What matters is a <b>prediction</b> with a <b>scientific reason</b>.</p>
+    </div>
+    <div class="card" style="margin-top:0">
+      <p class="sub">Q5.3 Variables</p>
+      <table class="rubric">
+        <tr><th style="width:36%">Independent (I change)</th><td>the <b>type of cell</b>: onion epidermis (plant) or cheek (animal)</td></tr>
+        <tr><th>Dependent (I measure)</th><td>the <b>length of each cell</b> in µm, measured at 400×</td></tr>
+        <tr><th>Controlled (I keep the same)</th><td>
+          <div class="checklist" id="cv">
+            <label><input type="checkbox" data-ok="1"> the same microscope and magnification (400×)</label>
+            <label><input type="checkbox" data-ok="1"> the same way of measuring (longest length, end to end)</label>
+            <label><input type="checkbox" data-ok="1"> cells chosen at random, not only the biggest</label>
+            <label><input type="checkbox" data-ok="0"> the colour of the stain</label>
+            <label><input type="checkbox" data-ok="1"> the same number of cells measured (5 of each)</label>
+            <label><input type="checkbox" data-ok="0"> the temperature of the room outside</label>
+          </div>
+          <div class="row"><button class="btn ghost" id="cvC">Check my controls</button><span class="fb" id="cvF"></span></div></td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="card">
+    <p class="sub">Safety</p>
+    <div class="safety">
+      <div><b>🧪 Iodine</b>Stains skin and clothes and irritates eyes. Wear goggles; use a dropper; wash off spills.</div>
+      <div><b>💙 Methylene blue</b>Stains everything blue. Use only one drop; wear gloves if you have them.</div>
+      <div><b>🦠 Cheek swabs</b>Use your <b>own</b> swab once only, then put it straight into the disinfectant beaker.</div>
+      <div><b>🔪 Glass</b>Slides and cover slips break and cut. Hold them by the edges; report broken glass, never pick it up.</div>
+      <div><b>🔬 Microscope</b>Carry with two hands (arm and base). Never use the coarse focus at 400×.</div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="q" style="margin-top:0"><span class="qn">Q5.4 Method</span> Tap the steps to prepare the <b>onion</b> slide in the right order.</div>
+    <ol class="order" data-src="ord5"></ol>
+    <script type="application/json" id="ord5">["Cut a small piece of onion and peel the thin skin from the inside of one layer with forceps","Lay the skin flat in a drop of water on a clean slide, without folds","Add one drop of iodine solution","Lower a cover slip slowly at an angle with a mounted needle to avoid air bubbles","Blot away extra liquid with a paper towel","Start on the lowest power, focus with the coarse knob, then move to 400× and use the fine knob"]</script>
+    <p class="caption">Cheek cells: gently scrape the inside of your cheek with a clean cotton swab, smear it on a slide, add one drop of methylene blue, then add the cover slip the same way.</p>
+  </div>
+</section>
+
+<section class="block" id="run">
+  <div class="part-title"><span class="badge" style="background:var(--cC)">C</span><h2 style="margin:0">Collect your data</h2></div>
+  <p class="lede">Use the real microscope, or this virtual one. Switch on <b>📏 Measure</b>, drag across <b>one whole cell</b> from end to end, then press <b>Record</b>. Measure <b>5 cells of each type</b>, chosen at random. You can also type real measurements into the table.</p>
+  <div class="card">
+    <div class="scope">
+      <div><div id="eye"></div></div>
+      <div class="knobs">
+        <div class="seg" id="lSeg"><button data-s="onion" class="on">🧅 Onion (iodine)</button><button data-s="cheek">👄 Cheek (methylene blue)</button></div>
+        <div class="objs" id="lObj"><button data-o="10">10×<small>100× total</small></button><button data-o="40" class="on">40×<small>400× total</small></button></div>
+        <div class="knob"><span>Fine focus</span><input type="range" id="lFine" min="-5" max="5" step=".02" value="0"><output id="lFo"></output></div>
+        <div class="row"><button class="btn gold" id="lMeas">📏 Measure</button><button class="btn green" id="lRec" disabled>📥 Record</button><span class="chip" id="lLast" style="font-weight:800">Last: –</span></div>
+        <div class="infopanel" id="lMsg">Sharpen the image with the fine focus first. Then measure.</div>
+      </div>
+    </div>
+  </div>
+  <div class="grid2">
+    <div class="card" style="margin-top:0">
+      <p class="sub">Q5.5 Results table: cell length (µm) at 400×</p>
+      <table class="data labtable" id="tab"><tr><th>Cell</th><th>Onion (plant)</th><th>Cheek (animal)</th></tr></table>
+      <div class="row" style="margin-top:8px"><button class="btn ghost" id="tClr">Clear table</button><span class="fb" id="tF"></span></div>
+    </div>
+    <div class="card" style="margin-top:0">
+      <p class="sub">Q5.6 Graph: mean cell length (bars show the mean, lines show the range)</p>
+      <svg id="chart" viewBox="0 0 460 300" style="width:100%;height:auto"></svg>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="part-title"><span class="badge" style="background:var(--c-plant)">Draw</span><h2 style="margin:0">Scientific drawing</h2></div>
+  <div class="grid2">
+    <div class="card" style="margin-top:0">
+      <canvas class="draw" id="pad" width="900" height="900"></canvas>
+      <div class="row" style="justify-content:center;margin-top:10px"><button class="btn ghost" id="pPen">✏️ Pencil</button><button class="btn ghost" id="pEr">🧽 Eraser</button><button class="btn ghost" id="pClr">🗑 Clear</button></div>
+    </div>
+    <div class="card" style="margin-top:0">
+      <p class="sub">Q5.7 Draw one onion cell and one cheek cell. Tick each rule you followed.</p>
+      <div class="checklist">
+        <label><input type="checkbox"> Sharp pencil, clear single lines (no sketchy lines)</label>
+        <label><input type="checkbox"> No shading or colouring</label>
+        <label><input type="checkbox"> Large: the drawing fills at least half the space</label>
+        <label><input type="checkbox"> Only what you can actually <b>see</b> (no ribosomes or mitochondria!)</label>
+        <label><input type="checkbox"> Label lines drawn with a ruler, not crossing, ending on the part</label>
+        <label><input type="checkbox"> Labels: cell wall, cell membrane, cytoplasm, nucleus (and vacuole for onion)</label>
+        <label><input type="checkbox"> A title and the magnification, e.g. “Onion epidermis cell × 400”</label>
+      </div>
+      <div class="q teaser"><span class="qn">Q5.8</span> Why can you see the nucleus and the cell wall in your onion cells, but not the mitochondria?
+        <div class="reveal"><button>Show answer</button><div class="ans">Mitochondria are only 1–2 µm long and are not stained by iodine, so with a school light microscope they are too small and too see-through to show clearly. The nucleus is larger and is stained dark.</div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="part-title"><span class="badge" style="background:var(--cC)">C</span><h2 style="margin:0">Process and evaluate</h2></div>
+  <div class="grid2">
+    <div class="q"><span class="qn">Q5.9 Conclusion.</span> Use your <b>means</b> to answer the research question. By how many times is one type of cell longer than the other?
+      <div class="reveal"><button>Show answer</button><div class="ans">Typical results: onion cells about <b>200–300 µm</b> long, cheek cells about <b>50–70 µm</b> across. So onion epidermis cells are roughly <b>4 times longer</b> (e.g. 250 ÷ 60 ≈ 4.2). Always quote <b>your</b> numbers.</div></div></div>
+    <div class="q"><span class="qn">Q5.10 Hypothesis.</span> Do your results support your hypothesis? Use data to explain.
+      <div class="reveal"><button>Show answer</button><div class="ans">If you predicted onion cells are longer: <b>supported</b>, because the mean onion length (e.g. 250 µm) is much greater than the mean cheek length (e.g. 60 µm), and even the shortest onion cell was longer than the longest cheek cell.</div></div></div>
+    <div class="q teaser"><span class="qn">Q5.11 Evaluate.</span> Give two reasons why the measurements may not be fully reliable, and an improvement for each.
+      <div class="reveal"><button>Show answer</button><div class="ans">① Cheek cells are <b>folded or overlapping</b>, so lengths are hard to measure → only measure flat, separate cells. ② Only <b>5 cells</b> each → measure more (e.g. 20) or combine class data. ③ Choosing the <b>biggest</b> cells → pick cells at random (e.g. the cell under the pointer). ④ Estimating with the field of view is rough → use an eyepiece graticule calibrated with a stage micrometer.</div></div></div>
+    <div class="q realw"><span class="qn">Q5.12 Impact (D).</span> Doctors look at blood smears and cell samples under the microscope to diagnose diseases such as malaria, anaemia and some cancers. Describe one <b>benefit</b> and one <b>limitation</b> of using light microscopes in hospitals.
+      <div class="reveal"><button>Show answer</button><div class="ans">Benefit: cheap, fast and available in most hospitals and clinics, including in Lebanon, so diagnosis can start the same day. Limitation: cannot show very small things such as viruses or ribosomes (they need an electron microscope), and results depend on the skill of the person looking.</div></div></div>
+  </div>
+  <div class="card">
+    <p class="sub">How your lab report is assessed (task-specific clarification)</p>
+    <table class="rubric">
+      <tr><th style="width:14%">Level</th><th><span class="crit B">B</span> Inquiring and designing</th><th><span class="crit C">C</span> Processing and evaluating</th></tr>
+      <tr><td><b>1–2</b></td><td>I state the question or a prediction, and name a variable.</td><td>I collect some measurements and state what I found.</td></tr>
+      <tr><td><b>3–4</b></td><td>I write a testable question and a prediction, and list the independent and dependent variables.</td><td>I complete the table with units, draw a bar graph and state which cells are longer.</td></tr>
+      <tr><td><b>5–6</b></td><td>I explain my hypothesis using cell structure, describe how I control variables and follow a safe, clear method.</td><td>I calculate means correctly, describe the pattern with numbers, and say whether my hypothesis was supported.</td></tr>
+      <tr><td><b>7–8</b></td><td>I explain my hypothesis in detail, justify my controlled variables and design a complete, safe and repeatable method.</td><td>I interpret the data in detail (ranges, how many times longer), evaluate the reliability of the method and suggest realistic improvements.</td></tr>
+    </table>
+  </div>
+</section>
+
+<section class="block">
+  <div class="part-title"><span class="badge" style="background:var(--red)">Check</span><h2 style="margin:0">Lab boss battle</h2></div>
+  <div class="launch battle"><span class="ico">⚔️</span><div><h3>Quiz Battle: lab skills</h3><p>6 rounds · 2 🔬 per correct team · last round doubles.</p></div><button class="btn red" data-battle="b5">▶ Battle</button></div>
+  <script type="application/json" id="b5">{"title":"Lab skills","points":2,"seconds":25,"qs":[
+    {"q":"In this lab, what is the independent variable?","o":["The type of cell","The cell length","The magnification","The stain"],"a":0,"why":"We change the cell type (onion or cheek) and measure the length."},
+    {"q":"Why do we add a cover slip slowly at an angle?","o":["To avoid air bubbles","To stain the cells","To make cells bigger","To warm the slide"],"a":0,"why":"Air bubbles look like round black-edged shapes and hide the cells."},
+    {"q":"Five onion cells measure 240, 260, 250, 230, 270 µm. What is the mean?","o":["250 µm","240 µm","1250 µm","260 µm"],"a":0,"why":"(240+260+250+230+270) ÷ 5 = 1250 ÷ 5 = 250 µm."},
+    {"q":"What should you do with a used cheek swab?","o":["Put it in disinfectant","Put it back in the packet","Give it to a partner","Leave it on the bench"],"a":0,"why":"It may carry microbes: disinfect it straight away."},
+    {"q":"Which improvement makes the results more reliable?","o":["Measure more cells, chosen at random","Measure only the biggest cells","Use a different stain each time","Measure at different magnifications"],"a":0,"why":"More cells, picked at random, gives a fairer mean."},
+    {"q":"A cheek cell is 60 µm and an onion cell is 240 µm. How many times longer is the onion cell?","o":["4 times","180 times","2 times","40 times"],"a":0,"why":"240 ÷ 60 = 4.","double":true}]}</script>
+</section>
+
+<div class="mission-end" data-section="5">
+  <h2>Lab complete?</h2>
+  <p>You planned, prepared, measured, drew and evaluated like a real cell biologist. Return to the hub to see your team's final score.</p>
+  <div class="row" style="justify-content:center"><button class="btn gold big" data-complete>✓ Lab complete</button><a class="btn big" href="index.html">Back to the hub ⌂</a></div>
+  <div class="done-msg">🏆 Cell Hunters: mission accomplished!</div>
+</div>
+<div class="footer"><img src="assets/his-logo.png" alt=""><div><b>Al-Hayat International School</b> · MYP 2 Sciences · Cell Hunters · Station 5 of 5</div></div>
+</main>
+
+<script>
+/* controls checklist */
+document.getElementById('cvC').onclick = function () { var ok = 0, bad = 0, n = 0; document.querySelectorAll('#cv input').forEach(function (i) { var good = i.dataset.ok === '1'; if (good) n++; if (i.checked && good) ok++; if (i.checked && !good) bad++; });
+  var f = document.getElementById('cvF'); f.textContent = bad ? bad + ' of your ticks do not affect cell length: remove them.' : ok === n ? 'All 4 controls found!' : ok + ' / ' + n + ' controls found.'; f.style.color = (!bad && ok === n) ? 'var(--good)' : 'var(--bad)'; };
+</script>
+<script type="module">
+import { createScope } from './assets/microscope.js';
+const $ = s => document.querySelector(s), K = () => window.KIT || { sfx: { good() {}, bad() {}, tick() {}, whoosh() {} }, confetti() {} };
+const DK = 'his.cells.labdata';
+let data = { onion: ['', '', '', '', ''], cheek: ['', '', '', '', ''] }; try { data = JSON.parse(localStorage.getItem(DK)) || data; } catch (e) {}
+const save = () => { try { localStorage.setItem(DK, JSON.stringify(data)); } catch (e) {} };
+function table() {
+  const t = $('#tab'); t.innerHTML = '<tr><th>Cell</th><th>Onion (plant)</th><th>Cheek (animal)</th></tr>' +
+    [0, 1, 2, 3, 4].map(i => `<tr><td>${i + 1}</td><td><input data-s="onion" data-i="${i}" value="${data.onion[i]}" inputmode="decimal"></td><td><input data-s="cheek" data-i="${i}" value="${data.cheek[i]}" inputmode="decimal"></td></tr>`).join('') +
+    `<tr><th>Mean</th><th id="mO">–</th><th id="mC">–</th></tr>`;
+  t.querySelectorAll('input').forEach(i => i.oninput = () => { data[i.dataset.s][+i.dataset.i] = i.value; save(); stats(); });
+  stats();
+}
+function nums(k) { return data[k].map(v => parseFloat(String(v).replace(',', '.'))).filter(v => !isNaN(v)); }
+function stats() {
+  const o = nums('onion'), c = nums('cheek'), mean = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : null;
+  const mo = mean(o), mc = mean(c);
+  $('#mO').textContent = mo == null ? '–' : mo.toFixed(0) + ' µm'; $('#mC').textContent = mc == null ? '–' : mc.toFixed(0) + ' µm';
+  const max = Math.max(50, ...o, ...c) * 1.15, H = 230, y = v => 260 - v / max * H;
+  let s = `<line x1="60" y1="260" x2="440" y2="260" stroke="currentColor"/><line x1="60" y1="20" x2="60" y2="260" stroke="currentColor"/>`;
+  for (let k = 0; k <= 4; k++) { const v = max / 4 * k; s += `<line x1="56" x2="440" y1="${y(v)}" y2="${y(v)}" stroke="currentColor" opacity=".12"/><text x="52" y="${y(v) + 5}" text-anchor="end" font-size="14" fill="currentColor">${Math.round(v)}</text>`; }
+  [['onion', mo, o, '#C08A2E', 150, 'Onion (plant)'], ['cheek', mc, c, '#4C7FB5', 330, 'Cheek (animal)']].forEach(([k, m, a, colr, x, lab]) => {
+    if (m != null) { s += `<rect x="${x - 50}" y="${y(m)}" width="100" height="${260 - y(m)}" rx="6" fill="${colr}"/><text x="${x}" y="${y(m) - 10}" text-anchor="middle" font-weight="800" font-size="16" fill="currentColor">${m.toFixed(0)} µm</text>`;
+      if (a.length > 1) { const lo = Math.min(...a), hi = Math.max(...a); s += `<line x1="${x}" x2="${x}" y1="${y(lo)}" y2="${y(hi)}" stroke="#10263F" stroke-width="3"/><line x1="${x - 12}" x2="${x + 12}" y1="${y(lo)}" y2="${y(lo)}" stroke="#10263F" stroke-width="3"/><line x1="${x - 12}" x2="${x + 12}" y1="${y(hi)}" y2="${y(hi)}" stroke="#10263F" stroke-width="3"/>`; } }
+    s += `<text x="${x}" y="284" text-anchor="middle" font-weight="800" font-size="15" fill="currentColor">${lab}</text>`; });
+  s += `<text x="18" y="150" transform="rotate(-90 18 150)" text-anchor="middle" font-size="14" font-weight="800" fill="currentColor">Mean length (µm)</text>`;
+  $('#chart').innerHTML = s;
+  if (o.length === 5 && c.length === 5 && !stats.done) { stats.done = 1; $('#tF').textContent = 'All 10 cells measured! Now answer Q5.9–Q5.11.'; $('#tF').style.color = 'var(--good)'; K().confetti(); K().sfx.good(); }
+}
+table();
+$('#tClr').onclick = () => { data = { onion: ['', '', '', '', ''], cheek: ['', '', '', '', ''] }; stats.done = 0; save(); table(); $('#tF').textContent = ''; };
+
+/* scope */
+let last = null, slide = 'onion';
+const sc = createScope($('#eye'), { slide: 'onion', onEvent: e => {
+  $('#lFo').textContent = (+$('#lFine').value).toFixed(2);
+  if (e.type === 'measure') { last = e.um; $('#lLast').textContent = 'Last: ' + Math.round(e.um) + ' µm'; $('#lRec').disabled = !(e.sharp && e.um > 5);
+    $('#lMsg').innerHTML = e.sharp ? `Measured <b>${Math.round(e.um)} µm</b>. Did your line go across <b>one whole cell</b>, end to end? If yes, press <b>Record</b>.` : 'The image is blurry: sharpen it with the fine focus before you measure.'; }
+  if (e.type === 'focus') $('#lMsg').innerHTML = e.sharp ? '✓ Sharp. Switch on 📏 Measure and drag across one cell.' : 'Turn the fine focus until the cells are sharp.';
+} });
+sc.setObj(40); sc.S.coarse = sc.specimen.focus + .7 - 2.2; sc.S.stain = 1; sc.fine(0);
+$('#lSeg').querySelectorAll('button').forEach(b => b.onclick = () => { slide = b.dataset.s; $('#lSeg').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); sc.setSlide(slide); sc.S.stain = 1; sc.S.coarse = sc.specimen.focus + .7 - 2.2; $('#lFine').value = 0; sc.fine(0); K().sfx.whoosh(); });
+$('#lObj').querySelectorAll('button').forEach(b => b.onclick = () => { $('#lObj').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); sc.setObj(+b.dataset.o); });
+$('#lFine').oninput = e => sc.fine(+e.target.value);
+let mOn = false; $('#lMeas').onclick = () => { mOn = !mOn; sc.measure(mOn); $('#lMeas').textContent = mOn ? '✋ Move slide' : '📏 Measure'; };
+$('#lRec').onclick = () => { if (last == null) return; const i = data[slide].findIndex(v => v === '' || v == null);
+  if (i < 0) { $('#lMsg').textContent = 'You already have 5 ' + slide + ' measurements. Clear one in the table to replace it.'; return; }
+  data[slide][i] = String(Math.round(last)); save(); table(); $('#lRec').disabled = true; K().sfx.good(); $('#lMsg').innerHTML = `Recorded in row ${i + 1}. Move to a <b>different</b> cell for the next one.`; };
+
+/* drawing pad */
+const pad = $('#pad'), g = pad.getContext('2d'); let er = false, down = false;
+function bg() { g.fillStyle = '#fff'; g.fillRect(0, 0, 900, 900); }
+bg();
+pad.addEventListener('pointerdown', e => { down = true; pad.setPointerCapture(e.pointerId); const r = pad.getBoundingClientRect(); g.beginPath(); g.moveTo((e.clientX - r.left) / r.width * 900, (e.clientY - r.top) / r.height * 900); });
+pad.addEventListener('pointermove', e => { if (!down) return; const r = pad.getBoundingClientRect(); g.lineTo((e.clientX - r.left) / r.width * 900, (e.clientY - r.top) / r.height * 900);
+  g.strokeStyle = er ? '#fff' : '#1f2937'; g.lineWidth = er ? 28 : 3.5; g.lineCap = g.lineJoin = 'round'; g.stroke(); });
+pad.addEventListener('pointerup', () => { down = false; });
+$('#pPen').onclick = () => { er = false; }; $('#pEr').onclick = () => { er = true; }; $('#pClr').onclick = bg;
+window.__lab = sc;
+</script>
+</body>
+</html>

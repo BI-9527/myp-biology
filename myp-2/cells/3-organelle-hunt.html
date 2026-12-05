@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Station 3 · The organelle hunt · Cell Hunters</title>
+<meta name="description" content="MYP 2 Sciences, Cell Hunters Station 3: a timed 3D organelle hunt for teams, Who am I? riddles, plant vs animal sorting and the cell city.">
+<link rel="icon" href="assets/his-logo.png">
+<link rel="stylesheet" href="assets/kit.css">
+<link rel="stylesheet" href="assets/cells.css">
+<script type="importmap">{"imports":{"three":"./assets/three.module.min.js"}}</script>
+<script src="assets/conf.js"></script>
+<script src="assets/kit.js" defer></script>
+</head>
+<body data-section="3">
+<main>
+<section class="hero">
+  <div>
+    <p class="eyebrow">Station 3 · The organelle hunt</p>
+    <h1>Hunt them down!</h1>
+    <p class="lede">You know the organelles. Now prove it: <b>find them fast</b> inside a 3D cell, crack the riddles, sort plant from animal and run the cell city. Every round earns your team <b>🔬 points</b>.</p>
+    <div class="crit-row"><span class="crit A">A</span> Knowing and understanding</div>
+    <div class="q"><span class="qn">Q3.1 Warm-up.</span> Without looking back: list <b>three</b> organelles found only in plant cells and <b>two</b> found in both plant and animal cells.</div>
+  </div>
+  <div class="launch role" style="margin:0">
+    <span class="ico">🎭</span>
+    <div><h3>Everybody up: be the cell!</h3><p>The whole class becomes a giant plant cell in the room. Everyone gets a role and a place to stand.</p></div>
+    <button class="btn" data-roles="rolesCell">▶ Show roles</button>
+  </div>
+  <script type="application/json" id="rolesCell">{"title":"Become a plant cell","intro":"Make a giant plant cell with your bodies. Each organelle says its job when the teacher points at it.",
+   "roles":[["Cell wall (4–6 students)","Stand in a big rectangle, arms linked and stiff: “We keep the shape and stop the cell bursting!”","#8DA34A"],["Cell membrane (4–6)","Stand just inside the wall, holding hands loosely: “We decide what gets in and out!”","#E0679A"],["Vacuole (2–3)","Stand in the middle, arms wide and puffed up: “We are full of sap and keep the cell firm!”","#4FA3D1"],["Nucleus (1)","Stand near the edge with a folded paper ‘DNA plan’: “I control the cell!”","#7B5EA7"],["Chloroplasts (3–4)","Walk slowly round the edge, hands up to the light: “We make glucose using light!”","#3FA34D"],["Mitochondria (2–3)","Jog on the spot: “We release energy from glucose!”","#E8743B"],["Ribosomes (rest)","Crouch and click fingers like builders: “We make proteins!”","#2B3A67"]],
+   "steps":["Build the cell in 60 seconds.","The teacher points: each organelle says its job.","Water challenge: the teacher shouts ‘drought!’: the vacuole shrinks and the membrane pulls away from the wall. What happens to the plant?","Switch to an animal cell: who must sit down? (Wall, chloroplasts, big vacuole.) Centrioles join!"],"seconds":120}</script>
+</section>
+
+<section class="block" id="hunt">
+  <div class="part-title"><span class="badge" style="background:var(--c-animal)">3D</span><h2 style="margin:0">The speed hunt</h2></div>
+  <p class="lede">Each round, one team sends a hunter to the board. Find the organelle in the 3D cell <b>as fast as you can</b>. Under 6 s: <b>3 🔬</b> · under 12 s: <b>2 🔬</b> · under 25 s: <b>1 🔬</b>. Points go straight onto the scoreboard.</p>
+  <div class="card flush">
+    <div class="stage tall" id="hStage" style="aspect-ratio:16/9;height:auto"><span class="hint">Drag to turn · scroll to zoom · tap to hunt</span><div class="banner" id="hBan" style="opacity:0"></div>
+      <div class="hud" style="top:auto;bottom:12px"><span class="chip" id="hRound">Round 0 / 12</span><span class="chip" id="hTeam">–</span></div></div>
+    <div style="padding:0 14px"><div class="timerbar"><i id="hBar" style="transform:scaleX(0)"></i></div></div>
+    <div class="ctrl">
+      <button class="btn gold" id="hGo">▶ Start the hunt</button>
+      <button class="btn ghost" id="hNext" disabled>⏭ Next round</button>
+      <button class="btn ghost" id="hHint" disabled>💡 Hint (−1)</button>
+      <label class="switch"><input type="checkbox" id="hExp"> Explorer level ★ (Golgi, ER, lysosome…)</label>
+    </div>
+    <div class="infopanel" id="hInfo" style="margin:0 14px 14px">Press <b>Start</b>. Teams take turns in order: Red, Gold, Sky, Blue.</div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="part-title"><span class="badge" style="background:var(--cD)">Riddle</span><h2 style="margin:0">Who am I?</h2></div>
+  <p class="lede">Clues are revealed one at a time, from hardest to easiest. Teams write their guess on a mini whiteboard. Guess right on clue 1: <b>4 🔬</b>, clue 2: <b>3</b>, clue 3: <b>2</b>, clue 4: <b>1</b>.</p>
+  <div class="card">
+    <div class="row" style="justify-content:space-between"><span class="chip" id="rN" style="font-weight:900">Riddle 1 / 10</span><span class="chip" id="rP" style="font-weight:900">Worth 4 🔬</span></div>
+    <div id="rClues" style="min-height:120px"></div>
+    <div class="bigq" id="rAns"></div>
+    <div class="row"><button class="btn" id="rClue">➕ Next clue</button><button class="btn gold" id="rShow">👁 Reveal</button><button class="btn ghost" id="rNext">⏭ Next riddle</button></div>
+    <div class="row" id="rAward" style="margin-top:10px"></div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="part-title"><span class="badge" style="background:var(--c-plant)">Sort</span><h2 style="margin:0">Plant, animal or both?</h2></div>
+  <div class="card">
+    <div class="q" style="margin-top:0"><span class="qn">Q3.2</span> Drag each feature into the right box (or tap it, then tap a box).</div>
+    <div class="io" data-src="io3"></div>
+    <script type="application/json" id="io3">{"bins":[["p","🌿 Plant cells only"],["b","🌿🐾 Both"],["a","🐾 Animal cells only"]],
+      "items":[["nucleus","","b"],["cell membrane","","b"],["cytoplasm","","b"],["mitochondria","","b"],["ribosomes","","b"],["cell wall","","p"],["chloroplasts","","p"],["large permanent vacuole","","p"],["regular, box-like shape","","p"],["stores starch","","p"],["centrioles","","a"],["irregular, flexible shape","","a"],["stores glycogen","","a"]]}</script>
+  </div>
+  <div class="grid2">
+    <div class="q teaser"><span class="qn">Q3.3</span> A cell has a nucleus, mitochondria, a cell wall and a large vacuole, but <b>no chloroplasts</b>. Can it be a plant cell? Explain.
+      <div class="reveal"><button>Show answer</button><div class="ans"><b>Yes.</b> The cell wall and large vacuole show it is a plant cell. Cells that are not in the light (roots, onion bulb) have <b>no chloroplasts</b>.</div></div></div>
+    <div class="q teaser"><span class="qn">Q3.4</span> Why do plant cells need mitochondria if they already have chloroplasts?
+      <div class="reveal"><button>Show answer</button><div class="ans">Chloroplasts <b>make</b> glucose. Mitochondria <b>release energy</b> from glucose by respiration. Plants need energy all the time, day and night, in every cell, including roots with no chloroplasts.</div></div></div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="part-title"><span class="badge" style="background:var(--cC)">Model</span><h2 style="margin:0">The cell city</h2></div>
+  <p class="lede">A cell works like a city: every part has a job. Match each organelle to its job in the city.</p>
+  <div class="card">
+    <table class="rubric" id="city"></table>
+    <div class="row" style="margin-top:10px"><button class="btn" id="cityC">Check</button><span class="fb" id="cityF"></span></div>
+  </div>
+  <div class="q"><span class="qn">Q3.5 Models</span> Choose one organelle. Explain one way the city analogy <b>fits</b> it well and one way it <b>does not fit</b>.
+    <div class="reveal"><button>Show answer</button><div class="ans">Example: mitochondria are like a <b>power station</b> because they release energy for the cell. It does not fit perfectly because a city has one power station, but a cell has hundreds of mitochondria, and they do not make electricity: they release energy from glucose.</div></div></div>
+</section>
+
+<section class="block">
+  <div class="part-title"><span class="badge" style="background:var(--red)">Check</span><h2 style="margin:0">Game time</h2></div>
+  <div class="launch standup"><span class="ico">🧍</span><div><h3>Stand up · Sit down</h3><p>6 statements. Stand for TRUE, sit for FALSE.</p></div><button class="btn gold" data-standup="su3">▶ Play</button></div>
+  <div class="launch battle"><span class="ico">⚔️</span><div><h3>Quiz Battle: plant vs animal</h3><p>6 rounds · 2 🔬 per correct team · last round doubles.</p></div><button class="btn red" data-battle="b3">▶ Battle</button></div>
+  <script type="application/json" id="su3">{"title":"Plant vs animal","items":[
+    ["Both plant and animal cells have a nucleus.",true,"Almost every plant and animal cell has one (red blood cells lose theirs)."],
+    ["Onion bulb cells have chloroplasts.",false,"The bulb grows underground in the dark: no chloroplasts."],
+    ["Animal cells have a large permanent vacuole.",false,"Only small, temporary vacuoles."],
+    ["The cell wall is outside the cell membrane.",true,"Wall on the outside, membrane just inside it."],
+    ["Centrioles are found in animal cells.",true,"They help organise cell division."],
+    ["Plant cells store glycogen.",false,"Plants store starch. Animals store glycogen."]]}</script>
+  <script type="application/json" id="b3">{"title":"Plant vs animal","points":2,"seconds":20,"qs":[
+    {"q":"Which structure is found in plant cells but NOT animal cells?","o":["Cell wall","Nucleus","Mitochondria","Ribosomes"],"a":0,"why":"Cell wall, chloroplasts and a large vacuole are plant-only."},
+    {"q":"Which organelle is the 'power station' in the cell city?","o":["Mitochondrion","Nucleus","Vacuole","Cell wall"],"a":0,"why":"It releases energy from glucose by respiration."},
+    {"q":"Which is the 'post office' of the cell?","o":["Golgi apparatus","Ribosome","Lysosome","Centriole"],"a":0,"why":"It packages proteins into vesicles and sends them out."},
+    {"q":"A cell has no wall and an irregular shape. It is most likely …","o":["an animal cell","a plant cell","an onion cell","a leaf cell"],"a":0,"why":"No wall means a flexible, irregular shape: animal."},
+    {"q":"Which organelle would you find in a root cell?","o":["Mitochondria","Chloroplasts","Centrioles","Lysosomes only"],"a":0,"why":"Roots respire but have no light, so no chloroplasts."},
+    {"q":"Which structure stops a plant cell from bursting when it takes in water?","o":["Cell wall","Cell membrane","Nucleus","Ribosome"],"a":0,"why":"The strong cellulose wall resists the push of the full vacuole.","double":true}]}</script>
+</section>
+
+<div class="mission-end" data-section="3">
+  <h2>Station 3 complete?</h2>
+  <p>You hunted down every organelle. Next: watch a cell come alive in the simulations.</p>
+  <div class="row" style="justify-content:center"><button class="btn gold big" data-complete>✓ Station complete</button><a class="btn big" href="4-living-cell.html">Next: The living cell ▶</a></div>
+  <div class="done-msg">🔬 Master hunters!</div>
+</div>
+<div class="footer"><img src="assets/his-logo.png" alt=""><div><b>Al-Hayat International School</b> · MYP 2 Sciences · Cell Hunters · Station 3 of 5</div></div>
+</main>
+
+<script>
+/* ---------- riddles ---------- */
+(function () {
+  var R = [
+    ['mito', ['I have two membranes, and the inner one is folded.', 'You have thousands of me in your heart muscle.', 'I use oxygen and glucose.', 'I am the power station: I release energy by respiration.']],
+    ['cellwall', ['I am made of crossing fibres.', 'Your cotton T-shirt is made of the same material as me.', 'I am fully permeable and very strong.', 'I am outside the membrane of plant cells and keep their shape.']],
+    ['ribosome', ['I have no membrane at all.', 'There can be millions of me in one cell.', 'You need an electron microscope to see me.', 'I build proteins.']],
+    ['nucleus', ['I have pores in my double wall.', 'I contain a dark spot called the nucleolus.', 'Iodine and methylene blue stain me darkly.', 'I hold the DNA and control the cell.']],
+    ['chloro', ['I have stacks of discs called grana.', 'I can move to avoid very bright light.', 'Roots and onion bulbs do not have me.', 'I am green and do photosynthesis.']],
+    ['vacuole', ['My membrane is called the tonoplast.', 'I can take up 90% of the space in my cell.', 'When I lose water the plant wilts.', 'I am the big sac of cell sap in plant cells.']],
+    ['membrane', ['I am about 7 nm thick.', 'I am made of two layers of fat molecules with proteins.', 'I am partially permeable.', 'I control what enters and leaves the cell.']],
+    ['golgi', ['I look like a stack of pitta breads.', 'I was named after an Italian scientist in 1898.', 'Bubbles called vesicles bud off my edges.', 'I am the post office that packages proteins.']],
+    ['cytoplasm', ['I am mostly water.', 'In Elodea I flow in circles.', 'All the organelles float in me.', 'Most chemical reactions in the cell happen in me.']],
+    ['lyso', ['I work best in acid.', 'I am full of enzymes.', 'I destroy invading bacteria and old organelles.', 'I am the recycling centre of animal cells.']]];
+  var i = 0, n = 1, shown = false, $ = function (s) { return document.querySelector(s); };
+  function paint() {
+    var r = R[i]; $('#rN').textContent = 'Riddle ' + (i + 1) + ' / ' + R.length; $('#rP').textContent = shown ? 'Answer revealed' : 'Worth ' + (5 - n) + ' 🔬';
+    $('#rClues').innerHTML = r[1].slice(0, n).map(function (c, k) { return '<div class="clue"><b>Clue ' + (k + 1) + ':</b> ' + c + '</div>'; }).join('');
+    $('#rAns').innerHTML = shown ? window.ORG[r[0]].ico + ' I am the <b>' + window.ORG[r[0]].name + '</b>!' : '';
+    $('#rClue').disabled = n >= 4 || shown;
+    var aw = $('#rAward'); aw.innerHTML = '';
+    if (shown && window.KIT) { aw.innerHTML = '<span style="font-weight:800">Award ' + (5 - n) + ' 🔬 to:</span>'; KIT.teams().forEach(function (t, k) { var b = document.createElement('button'); b.className = 'btn ghost'; b.style.borderColor = t.color; b.textContent = t.name; b.onclick = function () { KIT.award(k, 5 - n, b); b.disabled = true; }; aw.appendChild(b); }); }
+  }
+  $('#rClue').onclick = function () { if (n < 4) { n++; paint(); window.KIT && KIT.sfx.tick(); } };
+  $('#rShow').onclick = function () { shown = true; paint(); window.KIT && KIT.sfx.good(); };
+  $('#rNext').onclick = function () { i = (i + 1) % R.length; n = 1; shown = false; paint(); window.KIT && KIT.sfx.whoosh(); };
+  document.addEventListener('DOMContentLoaded', paint); paint();
+})();
+/* ---------- cell city ---------- */
+(function () {
+  var rows = [['nucleus', 'City hall with the plans for the whole city'], ['membrane', 'Border control with security gates'], ['mito', 'Power station'], ['chloro', 'Solar farm and food factory'], ['ribosome', 'Workshops where builders make things'], ['vacuole', 'Water tower and warehouse'], ['cellwall', 'Strong outer city wall'], ['rer', 'Conveyor belts and roads from the workshops'], ['golgi', 'Post office that packs and sends parcels'], ['lyso', 'Recycling centre'], ['cytoplasm', 'Streets and open spaces where the work happens']];
+  var jobs = rows.map(function (r) { return r[1]; }).sort();
+  var t = document.getElementById('city');
+  t.innerHTML = '<tr><th style="width:34%">Organelle</th><th>Job in the city</th></tr>' + rows.map(function (r) { var o = window.ORG[r[0]]; return '<tr><td><b>' + o.ico + ' ' + o.name + '</b></td><td><select data-ans="' + r[1] + '" style="font:600 16px var(--sans);padding:6px;border-radius:8px;max-width:100%"><option value="">choose…</option>' + jobs.map(function (j) { return '<option>' + j + '</option>'; }).join('') + '</select></td></tr>'; }).join('');
+  document.getElementById('cityC').onclick = function () { var s = t.querySelectorAll('select'), c = 0; s.forEach(function (x) { var ok = x.value === x.getAttribute('data-ans'); x.style.outline = '3px solid ' + (ok ? 'var(--good)' : 'var(--bad)'); if (ok) c++; });
+    var f = document.getElementById('cityF'); f.textContent = c === s.length ? 'Perfect city! Every job matched.' : c + ' / ' + s.length + ' correct'; f.style.color = c === s.length ? 'var(--good)' : 'var(--bad)';
+    if (window.KIT) { (c === s.length ? KIT.sfx.good : KIT.sfx.bad)(); if (c === s.length) KIT.confetti(); } };
+})();
+</script>
+<script type="module">
+import { stage, THREE, burst } from './assets/scene3d.js';
+import { animalCell, plantCell } from './assets/cell3d.js';
+const ORG = window.ORG, $ = s => document.querySelector(s);
+const S = stage($('#hStage'), { pos: [0, 3, 16], minD: 4, maxD: 30 });
+if (S) {
+  const { scene, camera } = S;
+  const AN = animalCell({ seed: 5 }), PL = plantCell({ seed: 8 });
+  scene.add(AN.group, PL.group); PL.group.visible = false;
+  [AN, PL].forEach(c => c.setCut(1.2));
+  const CORE = ['nucleus', 'membrane', 'cytoplasm', 'mito', 'cellwall', 'chloro', 'vacuole'], EXP = ['rer', 'golgi', 'lyso', 'centriole'];
+  let game = null, cur = null; const bursts = [];
+  const ban = t => { $('#hBan').innerHTML = t; $('#hBan').style.opacity = 1; };
+  function teams() { return window.KIT ? KIT.teams() : [{ name: 'Team 1', color: '#F2361C' }, { name: 'Team 2' }, { name: 'Team 3' }, { name: 'Team 4' }]; }
+  function round() {
+    if (game.r >= game.total) return finish();
+    const pool = CORE.concat($('#hExp').checked ? EXP : []).filter(k => k !== game.last);
+    const k = pool[Math.floor(Math.random() * pool.length)]; game.last = k;
+    const plant = ORG[k].where === 'plant' || (ORG[k].where === 'both' && Math.random() < .5);
+    AN.group.visible = !plant; PL.group.visible = plant; cur = plant ? PL : AN; AN.glow(null); PL.glow(null);
+    const a = Math.random() * Math.PI * .9 - Math.PI * .45, d = plant ? 19 : 16;
+    S.flyTo([Math.sin(a) * d, 2 + Math.random() * 4, Math.cos(a) * d], [0, 0, 0], .8);
+    [AN, PL].forEach(c => { c.plane.normal.set(-Math.sin(a), 0, -Math.cos(a)); c.setCut(1.2); });
+    game.r++; game.k = k; game.t0 = performance.now(); game.done = false; game.hint = 0;
+    const tm = teams()[game.team];
+    $('#hRound').textContent = 'Round ' + game.r + ' / ' + game.total; $('#hTeam').textContent = tm.name; $('#hTeam').style.background = tm.color; $('#hTeam').style.color = '#fff';
+    ban(`${tm.name}: find the <b>${ORG[k].name.toUpperCase()}</b>! ${ORG[k].ico}`);
+    $('#hInfo').innerHTML = `<b>${tm.name}</b> is hunting in a <b>${plant ? 'plant' : 'animal'} cell</b>. Tap the ${ORG[k].name.toLowerCase()}.`;
+    $('#hNext').disabled = true; $('#hHint').disabled = false; window.KIT && KIT.sfx.whoosh();
+  }
+  function end(pts, why) {
+    game.done = true; $('#hHint').disabled = true; $('#hNext').disabled = false; cur.glow(game.k, true);
+    const tm = teams()[game.team]; pts = Math.max(0, pts - game.hint);
+    if (pts > 0 && window.KIT) KIT.award(game.team, pts);
+    game.score[game.team] = (game.score[game.team] || 0) + pts;
+    ban(why + (pts ? ` · <b>+${pts} 🔬</b> for ${tm.name}` : ' · no points'));
+    $('#hInfo').innerHTML = `<b>${ORG[game.k].name}:</b> ${ORG[game.k].fn}`;
+    game.team = (game.team + 1) % 4;
+  }
+  function finish() {
+    game.on = false; const tm = teams(); const best = game.score.map((s, i) => [s || 0, i]).sort((a, b) => b[0] - a[0]);
+    ban(`🏆 Hunt over! Top hunters: <b>${tm[best[0][1]].name}</b> with ${best[0][0]} 🔬`); window.KIT && KIT.confetti(); $('#hGo').textContent = '▶ Play again'; $('#hNext').disabled = true; $('#hHint').disabled = true;
+  }
+  S.onPick(() => [AN.group, PL.group], (hit, e, hits) => {
+    if (!game || !game.on || game.done || !cur) return;
+    const ks = cur.hitKeys(hits.filter(h => { let o = h.object; while (o && o !== cur.group) o = o.parent; return !!o; })); if (!ks.length) return;
+    const sec = (performance.now() - game.t0) / 1000;
+    if (ks.slice(0, 3).includes(game.k)) { window.KIT && KIT.sfx.good(); window.KIT && KIT.confetti(e.clientX, e.clientY, 40); bursts.push(burst(scene, hits[0].point, ORG[game.k].col, 1));
+      end(sec < 6 ? 3 : sec < 12 ? 2 : 1, `✓ Found in ${sec.toFixed(1)} s!`); }
+    else { window.KIT && KIT.sfx.bad(); $('#hInfo').innerHTML = `✗ That is the <b>${ORG[ks[0]].name}</b>. Keep hunting for the <b>${ORG[game.k].name}</b>!`; }
+  });
+  $('#hGo').onclick = () => { game = { on: true, r: 0, total: 12, team: 0, score: [], last: null }; $('#hGo').textContent = '⟲ Restart'; round(); };
+  $('#hNext').onclick = () => game && game.on && round();
+  $('#hHint').onclick = () => { if (!game || game.done) return; game.hint = 1; cur.glow(game.k, true); $('#hHint').disabled = true; $('#hInfo').innerHTML += ' 💡 It is glowing now (−1 point).'; };
+  S.tick((dt, t) => {
+    AN.update(dt, t); PL.update(dt, t); for (let i = bursts.length - 1; i >= 0; i--) if (!bursts[i].update(dt, camera)) bursts.splice(i, 1);
+    if (game && game.on && !game.done) { const sec = (performance.now() - game.t0) / 1000; $('#hBar').style.transform = `scaleX(${Math.min(1, sec / 25)})`; if (sec > 25) end(0, `⏰ Time! The ${ORG[game.k].name} is glowing now.`); }
+  });
+  window.__hunt = { round: () => { if (!game) $('#hGo').click(); else round(); }, AN, PL };
+}
+</script>
+</body>
+</html>

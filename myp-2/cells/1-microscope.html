@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Station 1 · The microscope · Cell Hunters</title>
+<meta name="description" content="MYP 2 Sciences, Cell Hunters Station 1: parts of the light microscope, a realistic virtual microscope with onion, cheek, Elodea and blood slides, magnification maths and a microscope licence challenge.">
+<link rel="icon" href="assets/his-logo.png">
+<link rel="stylesheet" href="assets/kit.css">
+<link rel="stylesheet" href="assets/cells.css">
+<script src="assets/conf.js"></script>
+<script src="assets/kit.js" defer></script>
+</head>
+<body data-section="1">
+<main>
+<section class="hero">
+  <div>
+    <p class="eyebrow">Station 1 · The microscope</p>
+    <h1>Become a microscope pilot</h1>
+    <p class="lede">In <b>1665</b>, Robert Hooke looked at a thin slice of cork through his home-made microscope. He saw tiny empty boxes and called them <b>"cells"</b>, like the small rooms monks lived in. Today you will pilot a microscope and see living cells that Hooke never could.</p>
+    <div class="crit-row"><span class="crit A">A</span> Knowing and understanding <span class="crit C">C</span> Processing data</div>
+    <div class="q"><span class="qn">Q1.1 Wonder.</span> Your body is made of about <b>30 trillion</b> cells, yet you cannot see a single one with your eyes. What does that tell you about the size of a cell?</div>
+  </div>
+  <div class="launch standup" style="margin:0">
+    <span class="ico">🏃</span>
+    <div><h3>Everybody up: human scale</h3><p>Line up from the <b>biggest</b> to the <b>smallest</b>: you hold cards for <i>a hen's egg yolk · onion cell · cheek cell · red blood cell · chloroplast · ribosome</i>. Then check on the board.</p></div>
+    <button class="btn gold" data-timer="60" data-timer-label="Size line-up! 🏃">⏱ 60 s</button>
+  </div>
+</section>
+
+<section class="block">
+  <div class="part-title"><span class="badge" style="background:var(--blue)">Learn</span><h2 style="margin:0">Parts of the light microscope</h2></div>
+  <div class="card">
+    <div class="parts">
+      <svg id="mscope" viewBox="0 0 420 540" role="img" aria-label="Labelled light microscope">
+        <defs><linearGradient id="metal" x1="0" x2="1"><stop offset="0" stop-color="#334155"/><stop offset=".5" stop-color="#64748B"/><stop offset="1" stop-color="#1E293B"/></linearGradient>
+          <linearGradient id="cream" x1="0" x2="1"><stop offset="0" stop-color="#E2E8F0"/><stop offset=".6" stop-color="#F8FAFC"/><stop offset="1" stop-color="#CBD5E1"/></linearGradient></defs>
+        <rect x="70" y="480" width="270" height="34" rx="14" fill="url(#cream)" stroke="#94A3B8" stroke-width="2"/>
+        <path d="M120 482 C 90 420, 92 300, 130 230 L 175 170 L 205 190 L 165 245 C 140 300, 142 400, 165 482 Z" fill="url(#cream)" stroke="#94A3B8" stroke-width="2"/>
+        <rect x="175" y="418" width="70" height="18" rx="6" fill="#FDE68A" stroke="#B45309" stroke-width="2"/><circle cx="210" cy="420" r="14" fill="#FEF3C7" stroke="#B45309" stroke-width="2"/>
+        <path d="M195 405 L 225 405 L 222 392 L 198 392 Z" fill="#FFF7D6" opacity=".9"/>
+        <rect x="150" y="360" width="200" height="16" rx="5" fill="url(#metal)"/>
+        <rect x="185" y="376" width="50" height="10" rx="3" fill="#475569"/>
+        <rect x="170" y="351" width="120" height="8" rx="2" fill="#BFDBFE" stroke="#60A5FA"/>
+        <path d="M160 352 L 205 348 M 300 352 L 255 348" stroke="#1E293B" stroke-width="5" stroke-linecap="round"/>
+        <rect x="203" y="250" width="24" height="60" rx="4" fill="url(#metal)" transform="rotate(8 215 250)"/>
+        <rect x="222" y="252" width="18" height="78" rx="4" fill="url(#metal)"/><rect x="222" y="318" width="18" height="10" fill="#DC2626"/>
+        <rect x="240" y="246" width="18" height="52" rx="4" fill="url(#metal)" transform="rotate(-14 249 246)"/>
+        <ellipse cx="228" cy="246" rx="44" ry="14" fill="#334155"/>
+        <path d="M200 238 L 158 92 L 196 82 L 240 232 Z" fill="url(#cream)" stroke="#94A3B8" stroke-width="2"/>
+        <rect x="140" y="50" width="44" height="46" rx="8" fill="url(#metal)" transform="rotate(-16 162 73)"/>
+        <ellipse cx="156" cy="46" rx="22" ry="7" fill="#0F172A" transform="rotate(-16 156 46)"/>
+        <circle cx="122" cy="320" r="30" fill="url(#metal)" stroke="#0F172A" stroke-width="2"/><circle cx="122" cy="320" r="8" fill="#0F172A"/>
+        <circle cx="126" cy="395" r="17" fill="url(#metal)" stroke="#0F172A" stroke-width="2"/><circle cx="126" cy="395" r="5" fill="#0F172A"/>
+        <g id="hots"></g>
+      </svg>
+      <div>
+        <div class="ocard" id="partCard" style="--oc:var(--blue)"><div class="oh"><span class="ic">🔬</span><b>Tap a number</b></div><div class="ob"><p>Each part has a job. Tap the numbered dots to learn what every part does.</p></div></div>
+        <p class="caption">Microscope rule of thumb: <b>always start on the lowest power</b>, use the <b>coarse focus only at low power</b>, and finish with the <b>fine focus</b>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="scopeSec">
+  <div class="part-title"><span class="badge" style="background:var(--c-plant)">Sim</span><h2 style="margin:0">The virtual microscope</h2></div>
+  <p class="lede">A real light microscope, real slides, real sizes. <b>Drag</b> in the eyepiece to move the slide. Earn your <b>microscope licence</b> by completing the six missions.</p>
+  <div class="card">
+    <div class="scope">
+      <div>
+        <div id="eye1"></div>
+        <div class="row" style="justify-content:center;margin-top:16px;gap:16px">
+          <span class="mag" id="magOut">40×</span><span class="chip" id="fovOut" style="font-weight:800">Field of view: 4.5 mm</span><span class="chip" id="focOut" style="font-weight:800">Blurry</span>
+        </div>
+      </div>
+      <div class="knobs">
+        <div><p class="sub" style="margin:0 0 6px">1 · Slide</p><div class="slides" id="slideBtns"></div><p class="caption" id="slideNote" style="margin:.4em 0 0"></p></div>
+        <div><p class="sub" style="margin:0 0 6px">2 · Objective lens <span style="font-weight:600;color:var(--ink-3)">(eyepiece 10×)</span></p>
+          <div class="objs" id="objBtns"><button data-o="4" class="on">4×<small>40× total</small></button><button data-o="10">10×<small>100× total</small></button><button data-o="40">40×<small>400× total</small></button><button data-o="100">100×<small>oil · 1000×</small></button></div></div>
+        <div class="knob"><span>3 · Coarse focus</span><input type="range" id="coarse" min="0" max="100" step=".1"><output id="coarseO"></output></div>
+        <div class="knob"><span>4 · Fine focus</span><input type="range" id="fine" min="-5" max="5" step=".02" value="0"><output id="fineO"></output></div>
+        <div class="knob"><span>5 · Light (diaphragm)</span><input type="range" id="light" min="0" max="100" value="60"><output id="lightO">60%</output></div>
+        <div class="row"><button class="btn green" id="stainBtn">💧 Add stain</button><button class="btn ghost" id="measBtn">📏 Measure</button><label class="switch"><input type="checkbox" id="inv"> Real (upside-down) image</label><button class="btn ghost" id="newSl" hidden>🔄 New slide</button></div>
+        <div class="infopanel" id="scopeMsg" aria-live="polite">Start with the onion slide on the lowest power. Turn the coarse focus slowly until the cells are sharp.</div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <p class="sub">🪪 Microscope licence · <span id="licT">0:00</span></p>
+    <ol class="steps" id="lic"></ol>
+    <div class="row"><button class="btn gold" id="licGo">▶ Start the licence test (team turn)</button><span class="fb" id="licFb"></span></div>
+  </div>
+  <div class="grid2">
+    <div class="q teaser"><span class="qn">Q1.2</span> In the onion slide you may see big round shapes with thick black edges. They are <b>not cells</b>. What are they, and how can you avoid them?
+      <div class="reveal"><button>Show answer</button><div class="ans"><b>Air bubbles</b> trapped under the cover slip. Lower the cover slip slowly at an angle, using a mounted needle, so the air is pushed out.</div></div></div>
+    <div class="q"><span class="qn">Q1.3</span> Why must you never use the coarse focus with the 40× objective?
+      <div class="reveal"><button>Show answer</button><div class="ans">At 40× the lens is only a fraction of a millimetre above the slide. One turn of the coarse focus can push the lens into the slide and <b>crack the slide and scratch the lens</b>. Use the fine focus only.</div></div></div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="part-title"><span class="badge" style="background:var(--cC)">Maths</span><h2 style="margin:0">Magnification maths</h2></div>
+  <div class="grid3">
+    <div class="card" style="margin-top:0"><p class="sub">Total magnification</p><p style="font:800 1.3em/1.4 var(--sans)">eyepiece × objective</p><p>10× eyepiece with a 40× objective = <b>400×</b></p></div>
+    <div class="card" style="margin-top:0"><p class="sub">The magic triangle</p><p style="font:800 1.3em/1.4 var(--sans)">magnification = image size ÷ actual size</p><p>so actual size = image size ÷ magnification</p></div>
+    <div class="card" style="margin-top:0"><p class="sub">Units</p><p style="font:800 1.3em/1.4 var(--sans)">1 mm = 1000 µm</p><p>1 µm (micrometre) = one thousandth of a millimetre. Always use the <b>same units</b> before you divide.</p></div>
+  </div>
+  <div class="card">
+    <p class="sub">Worked example</p>
+    <p>A student draws a cheek cell <b>30 mm</b> wide. The real cell is <b>60 µm</b> wide. What is the magnification of the drawing?</p>
+    <p>① Same units: 30 mm = 30 × 1000 = <b>30 000 µm</b> &nbsp; ② magnification = 30 000 ÷ 60 = <b>500×</b></p>
+  </div>
+  <div class="card">
+    <p class="sub">🧮 The magnification machine · streak <span id="mmS">0</span> 🔥</p>
+    <div class="bigq" id="mmQ"></div>
+    <div class="row" style="justify-content:center"><input id="mmA" inputmode="decimal" style="font:800 22px var(--sans);width:9em;padding:10px;border-radius:12px;border:2px solid var(--line)" placeholder="answer"><span id="mmU" style="font-weight:800"></span><button class="btn" id="mmC">Check</button><button class="btn ghost" id="mmN">New problem</button></div>
+    <p class="fb" id="mmF" style="text-align:center"></p>
+  </div>
+  <div class="grid2">
+    <div class="q"><span class="qn">Q1.4</span> An onion cell is 0.25 mm long. How many micrometres is that?
+      <div class="reveal"><button>Show answer</button><div class="ans">0.25 × 1000 = <b>250 µm</b>.</div></div></div>
+    <div class="q"><span class="qn">Q1.5</span> At 400× the field of view is 0.45 mm wide. About 9 cheek cells fit across it in a line. Estimate the width of one cheek cell in µm.
+      <div class="reveal"><button>Show answer</button><div class="ans">0.45 mm = 450 µm. 450 ÷ 9 = <b>50 µm</b> per cell.</div></div></div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="part-title"><span class="badge" style="background:var(--c-animal)">Game</span><h2 style="margin:0">Mystery slides: plant or animal?</h2></div>
+  <p class="lede">The label has fallen off the slide! Look closely, then each team votes <b>plant</b> or <b>animal</b> and gives one piece of <b>evidence</b>. Correct answer with evidence: <b>+2 🔬</b>.</p>
+  <div class="card">
+    <div class="scope">
+      <div><div id="eye2"></div></div>
+      <div>
+        <div class="row"><button class="btn" id="myNew">🎲 New mystery slide</button><button class="btn ghost" data-o2="10">100×</button><button class="btn ghost" data-o2="40">400×</button></div>
+        <div class="bigq" id="myQ">Mystery slide ?</div>
+        <div class="row" style="justify-content:center"><button class="btn green big" id="myP">🌿 Plant</button><button class="btn red big" id="myA">🐾 Animal</button></div>
+        <div class="infopanel" id="myInfo">Tap 🎲 to load a mystery slide. Look for a <b>cell wall</b>, a <b>regular shape</b>, <b>chloroplasts</b> or a <b>nucleus</b>.</div>
+        <div class="reveal" style="margin-top:10px"><button>Show the answer</button><div class="ans" id="myAns">Load a slide first.</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="q realw"><span class="qn">Q1.6 Real world</span> In the blood slide, most cells have <b>no nucleus</b>. Red blood cells lose their nucleus as they develop. Suggest one advantage of this for carrying oxygen.
+    <div class="reveal"><button>Show answer</button><div class="ans">Without a nucleus there is <b>more space for haemoglobin</b>, the red protein that carries oxygen, so each red blood cell can carry more oxygen. It also makes the cell thin and flexible to squeeze through capillaries.</div></div></div>
+</section>
+
+<section class="block">
+  <div class="part-title"><span class="badge" style="background:var(--red)">Check</span><h2 style="margin:0">Game time</h2></div>
+  <div class="launch standup"><span class="ico">🧍</span><div><h3>Stand up · Sit down</h3><p>6 statements about microscopes. Stand for TRUE, sit for FALSE.</p></div><button class="btn gold" data-standup="su1">▶ Play</button></div>
+  <div class="launch battle"><span class="ico">⚔️</span><div><h3>Quiz Battle: microscope pilots</h3><p>6 rounds · 2 🔬 per correct team · last round doubles.</p></div><button class="btn red" data-battle="b1">▶ Battle</button></div>
+  <script type="application/json" id="su1">{"title":"Microscopes","items":[
+    ["You should always start with the lowest power objective.",true,"It has the widest field of view, so it is easier to find the specimen."],
+    ["Total magnification = eyepiece × objective.",true,"10 × 40 = 400×."],
+    ["Stains are used to make cells move faster.",false,"Stains add colour and contrast so we can see parts such as the nucleus."],
+    ["1 mm = 100 µm.",false,"1 mm = 1000 µm."],
+    ["The field of view gets smaller when the magnification gets bigger.",true,"You see a smaller area, but in more detail."],
+    ["A light microscope can show ribosomes clearly.",false,"Ribosomes are about 25 nm: you need an electron microscope."]]}</script>
+  <script type="application/json" id="b1">{"title":"Microscope pilots","points":2,"seconds":20,"qs":[
+    {"q":"Which part do you look through?","o":["Eyepiece","Stage","Diaphragm","Base"],"a":0,"why":"The eyepiece (ocular lens), usually 10×."},
+    {"q":"Which knob should you use at 400×?","o":["Fine focus","Coarse focus","Both, fast","Neither"],"a":0,"why":"Only the fine focus at high power, to protect the slide and lens."},
+    {"q":"What does the diaphragm control?","o":["How much light reaches the slide","The magnification","The focus","The stage height"],"a":0,"why":"Less light gives more contrast for clear, unstained cells."},
+    {"q":"Which stain is used for onion cells?","o":["Iodine","Methylene blue","Food colouring","Ink"],"a":0,"why":"Iodine stains onion nuclei yellow-brown. Methylene blue is for animal cells."},
+    {"q":"A 10× eyepiece and a 4× objective give …","o":["40×","14×","400×","4×"],"a":0,"why":"10 × 4 = 40× total magnification."},
+    {"q":"An image is 20 mm long and the magnification is 400×. How long is the real cell?","o":["50 µm","8000 µm","20 µm","0.5 µm"],"a":0,"why":"20 mm = 20 000 µm; 20 000 ÷ 400 = 50 µm.","double":true}]}</script>
+</section>
+
+<div class="mission-end" data-section="1">
+  <h2>Station 1 complete?</h2>
+  <p>You can pilot a microscope and calculate magnification. Next: fly inside a 3D cell.</p>
+  <div class="row" style="justify-content:center"><button class="btn gold big" data-complete>✓ Station complete</button><a class="btn big" href="2-cell-explorer.html">Next: Inside the cell ▶</a></div>
+  <div class="done-msg">🔬 Microscope pilot licensed!</div>
+</div>
+<div class="footer"><img src="assets/his-logo.png" alt=""><div><b>Al-Hayat International School</b> · MYP 2 Sciences · Cell Hunters · Station 1 of 5</div></div>
+</main>
+
+<script type="module">
+import { createScope, SLIDES, FOV } from './assets/microscope.js';
+const $ = s => document.querySelector(s);
+const KITW = () => window.KIT || { sfx: { good() {}, bad() {}, tick() {}, whoosh() {} }, confetti() {} };
+
+/* ---------- parts diagram ---------- */
+const PARTS = [
+  [156, 40, 'Eyepiece (ocular lens)', 'The lens you look through. It usually magnifies <b>10×</b>.'],
+  [200, 150, 'Body tube', 'Holds the eyepiece and the objective lenses the right distance apart.'],
+  [272, 240, 'Revolving nosepiece', 'Turns to click a different objective lens into place.'],
+  [266, 300, 'Objective lenses', 'The lenses near the slide: <b>4×, 10×, 40×</b> (and sometimes 100× oil). The longest one magnifies most.'],
+  [330, 356, 'Stage', 'The flat platform where the slide sits. Light comes up through the hole in the middle.'],
+  [300, 336, 'Stage clips', 'Hold the slide still so it does not slide around.'],
+  [250, 384, 'Diaphragm', 'Controls <b>how much light</b> reaches the slide. Less light = more contrast for see-through cells.'],
+  [262, 424, 'Light source', 'A lamp (or a mirror on old microscopes) that shines light <b>up through</b> the specimen.'],
+  [84, 300, 'Coarse focus', 'Big knob: moves the stage a lot. Use it <b>only at low power</b> to find the specimen.'],
+  [92, 404, 'Fine focus', 'Small knob: tiny movements to make the image <b>sharp</b>. Use it at every power, and only this one at high power.'],
+  [104, 220, 'Arm', 'Hold the microscope here (and under the base) when you carry it: <b>two hands</b>!'],
+  [320, 498, 'Base', 'The heavy, stable bottom that supports the microscope.']];
+$('#hots').innerHTML = PARTS.map((p, i) => `<g class="hot" data-i="${i}" tabindex="0" role="button" aria-label="${p[2]}"><circle cx="${p[0]}" cy="${p[1]}" r="14" fill="#0068B0" stroke="#fff" stroke-width="3"/><text x="${p[0]}" y="${p[1] + 5}" text-anchor="middle" font-size="14" font-weight="900" fill="#fff" pointer-events="none">${i + 1}</text></g>`).join('');
+$('#hots').querySelectorAll('.hot').forEach(g => { const f = () => { const p = PARTS[+g.dataset.i]; $('#hots').querySelectorAll('.hot').forEach(x => x.classList.toggle('on', x === g));
+  $('#partCard').innerHTML = `<div class="oh"><span class="ic">${+g.dataset.i + 1}</span><b>${p[2]}</b></div><div class="ob"><p>${p[3]}</p></div>`; KITW().sfx.tick(); };
+  g.onclick = f; g.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); f(); } }; });
+
+/* ---------- main scope ---------- */
+let licence = null;
+const msg = t => { $('#scopeMsg').innerHTML = t; };
+const co = $('#coarse'), fi = $('#fine'), li = $('#light');
+const sc = createScope($('#eye1'), { slide: 'onion', onEvent: ev });
+$('#slideBtns').innerHTML = Object.entries(SLIDES).map(([k, s]) => `<button class="slidebtn ${k === 'onion' ? 'on' : ''}" data-s="${k}">${s.name}<small>${s.kind === 'plant' ? '🌿 plant' : '🐾 animal'}${s.stainName ? ' · stain: ' + s.stainName : ''}</small></button>`).join('');
+$('#slideBtns').querySelectorAll('button').forEach(b => b.onclick = () => { $('#slideBtns').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); sc.setSlide(b.dataset.s); KITW().sfx.whoosh(); });
+$('#objBtns').querySelectorAll('button').forEach(b => b.onclick = () => { $('#objBtns').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); sc.setObj(+b.dataset.o); KITW().sfx.tick(); });
+co.value = sc.S.coarse; co.oninput = () => sc.coarse(+co.value); fi.oninput = () => sc.fine(+fi.value); li.oninput = () => { sc.light(+li.value); $('#lightO').textContent = li.value + '%'; };
+$('#stainBtn').onclick = () => { if (sc.stain()) { msg('💧 A drop of <b>' + SLIDES[sc.S.slide].stainName + '</b> soaks under the cover slip…'); KITW().sfx.whoosh(); } else msg(SLIDES[sc.S.slide].stainName ? 'This slide is already stained.' : 'This slide needs no stain: ' + SLIDES[sc.S.slide].note); };
+let meas = false; $('#measBtn').onclick = () => { meas = !meas; sc.measure(meas); $('#measBtn').classList.toggle('gold', meas); msg(meas ? '📏 Drag across a cell to measure it. The length appears in µm.' : 'Measuring off: drag to move the slide.'); };
+$('#inv').onchange = e => { sc.invert(e.target.checked); msg(e.target.checked ? '🙃 Real microscopes flip the image: move the slide left and the cells move right! Try it.' : 'Image shown the right way round.'); };
+$('#newSl').onclick = () => { sc.newSlide(); $('#newSl').hidden = true; msg('A fresh slide is on the stage. Use the fine focus only at high power!'); };
+function paint(s) {
+  $('#magOut').textContent = s.mag + '×'; $('#fovOut').textContent = 'Field of view: ' + (s.fov >= 1000 ? s.fov / 1000 + ' mm' : s.fov + ' µm');
+  $('#focOut').textContent = s.sharp ? '✓ In focus' : s.blur < 6 ? 'Nearly sharp…' : 'Blurry'; $('#focOut').style.color = s.sharp ? 'var(--good)' : 'var(--ink-2)';
+  $('#coarseO').textContent = (+co.value).toFixed(0); $('#fineO').textContent = (+fi.value).toFixed(2);
+  $('#slideNote').textContent = SLIDES[s.slide].note;
+}
+function ev(e) {
+  paint(e);
+  if (e.type === 'crack') { msg('💥 <b>Crack!</b> You used the coarse focus at high power and the lens hit the slide. In a real lab this breaks slides and scratches lenses. Click <b>New slide</b>.'); KITW().sfx.bad(); $('#newSl').hidden = false; if (licence) licence.cracks++; }
+  if (e.type === 'stained') msg('✓ Stained! Now the <b>nuclei</b> stand out. Can you see a darker dot inside some nuclei? That is the <b>nucleolus</b>.');
+  if (e.type === 'measure') msg(`📏 That line is <b>${Math.round(e.um)} µm</b> = ${(e.um / 1000).toFixed(3)} mm long.`);
+  if (e.type === 'obj' && e.obj >= 40) msg('High power! Use the <b>fine focus only</b>. The field of view is now just ' + e.fov + ' µm wide.');
+  checkLic(e);
+}
+paint(sc.state());
+
+/* ---------- licence test ---------- */
+const STEPS = [
+  ['Place the <b>onion</b> slide and start on the <b>lowest power (4×)</b>', s => s.slide === 'onion' && s.obj === 4],
+  ['Focus with the <b>coarse</b> knob until the cells are sharp', s => s.slide === 'onion' && s.obj === 4 && s.sharp],
+  ['Add the <b>iodine</b> stain', s => s.slide === 'onion' && s.stained],
+  ['Put a <b>nucleus</b> under the pointer, then switch to <b>10×</b>', s => s.obj === 10 && s.nucleusCentred],
+  ['Switch to <b>40×</b> and make it sharp with the <b>fine focus only</b>', s => s.obj === 40 && s.sharp && !s.cracked],
+  ['<b>Measure</b> the length of one whole onion cell', (s, e) => e.type === 'measure' && e.um > 120 && e.um < 420]];
+function paintLic() { $('#lic').innerHTML = STEPS.map((st, i) => `<li class="${licence && i === licence.i ? 'now' : ''}" style="${licence && i < licence.i ? 'opacity:.6;text-decoration:line-through' : ''}"><b>${licence && i < licence.i ? '✓' : i + 1}</b> ${st[0]}</li>`).join(''); }
+paintLic();
+function checkLic(e) {
+  if (!licence) return; const s = sc.state();
+  while (licence.i < STEPS.length && STEPS[licence.i][1](s, e)) { licence.i++; KITW().sfx.good(); if (e.type === 'measure') break; }
+  paintLic();
+  if (licence.i >= STEPS.length) { const t = ((performance.now() - licence.t0) / 1000) | 0; clearInterval(licence.iv);
+    $('#licFb').innerHTML = `🪪 <b>Licence earned in ${Math.floor(t / 60)}:${('0' + t % 60).slice(-2)}</b>${licence.cracks ? ' · ' + licence.cracks + ' cracked slide(s)' : ' · no cracked slides!'} · Teacher: award <b>+${licence.cracks ? 2 : 3} 🔬</b>`; KITW().confetti(); licence = null; }
+}
+$('#licGo').onclick = () => { if (licence) clearInterval(licence.iv);
+  sc.setSlide('onion'); $('#slideBtns').querySelectorAll('button').forEach(x => x.classList.toggle('on', x.dataset.s === 'onion'));
+  $('#objBtns').querySelectorAll('button').forEach(x => x.classList.toggle('on', x.dataset.o === '10')); sc.setObj(10); co.value = 15 + Math.random() * 20; sc.coarse(+co.value); fi.value = 0; sc.fine(0);
+  if (meas) $('#measBtn').click();
+  licence = { i: 0, t0: performance.now(), cracks: 0 }; licence.iv = setInterval(() => { if (!licence) return; const t = ((performance.now() - licence.t0) / 1000) | 0; $('#licT').textContent = Math.floor(t / 60) + ':' + ('0' + t % 60).slice(-2); }, 500);
+  $('#licFb').textContent = 'Go! One pilot at the board, the team gives directions.'; paintLic(); KITW().sfx.whoosh(); document.getElementById('scopeSec').scrollIntoView({ behavior: 'smooth' }); };
+
+/* ---------- magnification machine ---------- */
+let mm = null, streak = 0;
+function newMM() {
+  const t = Math.floor(Math.random() * 4), r = a => a[Math.floor(Math.random() * a.length)];
+  if (t === 0) { const e = r([10, 15]), o = r([4, 10, 40, 100]); mm = { q: `Eyepiece ${e}×, objective ${o}×. Total magnification?`, a: e * o, u: '×' }; }
+  if (t === 1) { const act = r([20, 25, 40, 50, 60, 80]), m = r([100, 200, 400, 500]); mm = { q: `A drawing of a cell is ${act * m / 1000} mm long at ${m}× magnification. How long is the real cell in µm?`, a: act, u: 'µm' }; }
+  if (t === 2) { const act = r([5, 8, 10, 20, 50]), m = r([500, 1000, 2000]); mm = { q: `A chloroplast or cell part is ${act} µm long. Its image is ${act * m / 1000} mm long. What is the magnification?`, a: m, u: '×' }; }
+  if (t === 3) { const mmv = r([0.05, 0.1, 0.25, 0.4, 1.5, 2]); mm = { q: `Convert ${mmv} mm into micrometres (µm).`, a: Math.round(mmv * 1000), u: 'µm' }; }
+  $('#mmQ').textContent = mm.q; $('#mmU').textContent = mm.u; $('#mmA').value = ''; $('#mmF').textContent = '';
+}
+$('#mmN').onclick = newMM; $('#mmC').onclick = () => { const v = parseFloat($('#mmA').value.replace(',', '.')); if (isNaN(v)) return;
+  const ok = Math.abs(v - mm.a) <= mm.a * .01; streak = ok ? streak + 1 : 0; $('#mmS').textContent = streak;
+  $('#mmF').innerHTML = ok ? `✓ Correct: <b>${mm.a} ${mm.u}</b>${streak >= 5 ? ' · 5 in a row: +1 🔬!' : ''}` : `✗ Not quite. The answer is <b>${mm.a} ${mm.u}</b>. Check your units!`; $('#mmF').style.color = ok ? 'var(--good)' : 'var(--bad)';
+  (ok ? KITW().sfx.good : KITW().sfx.bad)(); if (ok && streak % 5 === 0) KITW().confetti(); setTimeout(newMM, ok ? 1600 : 3200); };
+$('#mmA').onkeydown = e => { if (e.key === 'Enter') $('#mmC').click(); };
+newMM();
+
+/* ---------- mystery slides ---------- */
+const my = createScope($('#eye2'), { slide: 'cheek' });
+let myK = null, myN = 0; const KEYS = Object.keys(SLIDES);
+const EVID = { onion: 'PLANT (onion epidermis). Evidence: a <b>cell wall</b> gives regular, brick-shaped cells in rows; a nucleus in each cell; no chloroplasts because onion bulbs grow underground.',
+  cheek: 'ANIMAL (human cheek cells). Evidence: <b>irregular, rounded shapes</b>, no cell wall, a small central nucleus, no chloroplasts and no large vacuole.',
+  elodea: 'PLANT (Elodea leaf). Evidence: <b>chloroplasts</b> (green discs), a <b>cell wall</b> with regular rectangular cells, and the chloroplasts move round the edge (cytoplasmic streaming).',
+  blood: 'ANIMAL (human blood). Evidence: small round cells with <b>no cell wall</b>; red blood cells have no nucleus at all, and the few white blood cells have a purple, lobed nucleus.' };
+$('#myNew').onclick = () => { let k; do { k = KEYS[Math.floor(Math.random() * KEYS.length)]; } while (k === myK); myK = k; myN++;
+  my.setSlide(k); my.S.stain = 1; my.setObj(Math.random() < .5 ? 10 : 40); my.autofocus(); my.move(my.specimen.W * (.35 + Math.random() * .3), my.specimen.H * (.35 + Math.random() * .3));
+  $('#myQ').textContent = 'Mystery slide #' + myN; $('#myAns').innerHTML = EVID[k]; document.querySelector('#myAns').parentNode.classList.remove('open');
+  $('#myInfo').innerHTML = 'Drag to explore. Switch power with the buttons. Plant or animal? What is your <b>evidence</b>?'; KITW().sfx.whoosh(); };
+document.querySelectorAll('[data-o2]').forEach(b => b.onclick = () => { my.setObj(+b.dataset.o2); my.autofocus(); });
+function vote(p) { if (!myK) return; const ok = (SLIDES[myK].kind === 'plant') === p; $('#myInfo').innerHTML = (ok ? '✓ <b>Correct!</b> ' : '✗ <b>Not this time.</b> ') + EVID[myK]; (ok ? KITW().sfx.good : KITW().sfx.bad)(); if (ok) KITW().confetti(innerWidth / 2, innerHeight / 2, 40); }
+$('#myP').onclick = () => vote(true); $('#myA').onclick = () => vote(false);
+window.__scope = sc; window.__my = my;
+</script>
+</body>
+</html>
