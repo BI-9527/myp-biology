@@ -12,17 +12,17 @@
   \node[right=6pt of t,font=\bfseries,text=muted] {[#3 marks]};\end{tikzpicture}\par\vspace{1pt}{\color{muted}#4}\par\vspace{2pt}}
 \begin{document}
 \thispagestyle{first}
-\titleblock{Sunshine for Our School}{GRASPS summative assessment · Solar energy · Criteria A, C and D · 45 minutes · 32 marks}
+\titleblock{Sunshine for Our School}{GRASPS summative assessment · Solar energy · Criteria A, C and D · 45 minutes · 34 marks}
 \namerow
 
 \begin{tcolorbox}[enhanced,colback=goldsoft,colframe=hisgold!90!black,arc=8pt,boxrule=0pt,leftrule=6pt,left=10pt,right=10pt,top=6pt,bottom=6pt,title={\large\bfseries Your GRASPS task},coltitle=golddark,colbacktitle=goldsoft,attach boxed title to top left={yshift=-2pt},boxed title style={boxrule=0pt}]
 \renewcommand{\arraystretch}{1.3}
 \begin{tabular}{@{}L{2.9cm}L{13.6cm}@{}}
-\textbf{G}oal & Help our school decide if \textbf{solar panels} on the roof can keep the classroom lights on during \textbf{power cuts}.\\
+\textbf{G}oal & Show whether \textbf{solar panels} (helped by a small \textbf{wind turbine}) can keep school lights on during \textbf{power cuts}, in a healthy and clean way.\\
 \textbf{R}ole & You are a young \textbf{solar engineer}.\\
-\textbf{A}udience & Our school principal and the parents' committee.\\
+\textbf{A}udience & The \textbf{Lebanese government} (Ministry of Energy and Water) and the \textbf{World Health Organization} (WHO).\\
 \textbf{S}ituation & When the power cuts, the classrooms go dark. Many homes in Lebanon now use solar panels with batteries. Our class tested a small solar panel on the playground for one week.\\
-\textbf{P}roduct & This booklet: Part A (what you know), Part C (our class test) and Part D (your letter to the principal).\\
+\textbf{P}roduct & This booklet: Part A (what you know), Part C (our class test) and Part D (your letter to the government and the WHO).\\
 \textbf{S}tandards & IB MYP Sciences criteria A, C and D (see the last page).\\
 \end{tabular}
 \end{tcolorbox}
@@ -49,6 +49,7 @@ Cost to buy & high & low\\\hline
 Cost every month & almost nothing & high (fuel)\\\hline
 Works at night & yes, from the batteries & yes\\\hline
 Smoke and noise & none & smoke and loud noise\\\hline
+Health & cleaner air & smoke can cause breathing problems\\\hline
 \end{tabular}\par\vspace{2pt}
 {\color{muted}Fact sheet written by the HIS Science Department (2026) for this assessment.}
 \end{center}
@@ -57,15 +58,15 @@ Smoke and noise & none & smoke and loud noise\\\hline
 \renewcommand{\arraystretch}{1.25}
 \begin{tabular}{|L{6.4cm}|C{1.6cm}|C{2.3cm}|C{2.3cm}|C{2.4cm}|}\hline
 \rowcolor{panel}\textbf{Part} & \textbf{Marks} & \textbf{My score} & \textbf{Level} & \textbf{Strands}\\\hline
-\crit{A}\ Knowing and understanding & 12 & & & i, ii, iii\\\hline
+\crit{A}\ Knowing and understanding & 14 & & & i, ii, iii\\\hline
 \crit{C}\ Processing and evaluating & 12 & & & i, ii, iii, iv, v\\\hline
 \crit{D}\ Reflecting on the impacts & 8 & & & i, ii, iii, iv\\\hline
 \end{tabular}
 \end{center}
 
 % ===================================================================== A
-\epart{A}{Knowing and understanding}{12}{Q1–Q5: what you know · Q6–Q8: use what you know · Q9–Q10: choose and explain.}
-Tick \textbf{one} box for each question. Q9 and Q10 also need a short reason (1 mark for the answer, 1 mark for the reason).\par
+\epart{A}{Knowing and understanding}{14}{Q1–Q5: what you know · Q6–Q8: use what you know · Q9–Q11: choose and explain.}
+Tick \textbf{one} box for Q1–Q10. Q9 and Q10 also need a short reason (1 mark for the answer, 1 mark for the reason). Q11 asks you to complete an energy chain.\par
 
 \qs\Q{1} The Sun gives us energy mainly as …\mk{1}
 \four{light and thermal energy}{sound energy}{elastic energy}{chemical energy}
@@ -98,6 +99,16 @@ Tick \textbf{one} box for each question. Q9 and Q10 also need a short reason (1 
 \qs\Q{10} At night, during a power cut, how can the solar system still light the room?\mk{2}
 \four{the panels work in the dark}{the batteries give the energy stored in the day}{the Moon charges the panels}{it cannot light the room}
 \textbf{Reason:}\lines{1}
+
+
+\qs\needspace{12\baselineskip}\Q{11} On a \textbf{cloudy but windy} day, the solar panels make less electricity. A small \textbf{wind turbine} on the roof helps them charge the batteries.\mk{2}\par
+\textbf{a)} Complete the energy chain for the wind turbine. Write one energy in each empty box.\par
+\begin{center}\begin{tikzpicture}[node distance=6mm]
+\node[ebox,minimum width=3.4cm] (a) {kinetic energy\\(moving air)}; \node[ebox,minimum width=3.4cm,right=of a] (b) {}; \node[ebox,minimum width=3.4cm,right=of b] (c) {}; \node[ebox,minimum width=3.4cm,right=of c] (d) {chemical energy\\(battery)};
+\draw[arr,muted] (a)--(b); \draw[arr,muted] (b)--(c); \draw[arr,muted] (c)--(d);
+\node[below=1pt of b,text=muted] {blades turning}; \node[below=1pt of c,text=muted] {in the wires};
+\end{tikzpicture}\end{center}
+\textbf{b)} What makes the blades of the turbine start to turn?\lines{1}
 
 % ===================================================================== C
 \epart{C}{Processing and evaluating}{12}{Strand i: show the data · strand ii: explain the results · strand iii: check a prediction · strand iv: was the test fair? · strand v: improve the test.}
@@ -144,30 +155,30 @@ Friday & sunny, but the panel was put in the shade of a tree & 1\\\hline
 
 % ===================================================================== D
 \epart{D}{Reflecting on the impacts of science}{8}{Strand i: how science helps · strand ii: good and bad effects · strand iii: science words · strand iv: say where your information came from.}
-\Q{D1} \textbf{Your product: a short letter to the principal.} Should our school put solar panels on the roof? Give your opinion.\mk{8}\par\vspace{3pt}
+\Q{D1} \textbf{Your product: a letter to the Lebanese government and the World Health Organization (WHO).} Should schools in Lebanon use solar panels (with small wind turbines) instead of diesel generators? Give your opinion.\mk{8}\par\vspace{3pt}
 In your letter:
 \begin{itemize}[leftmargin=1.4em,itemsep=1pt]
-\item explain \textbf{how solar panels and batteries} keep the lights on (use the energy chain on page 1);
-\item give \textbf{good effects} and at least \textbf{one problem} for the environment, for money, and for students and teachers;
+\item explain \textbf{how solar panels, wind turbines and batteries} keep the lights on (use the energy chains in this booklet);
+\item give \textbf{good effects} and at least \textbf{one problem} for \textbf{people's health}, for the \textbf{environment} and for \textbf{money};
 \item use science words from the word box;
 \item say where your information came from (the fact sheet, our class test).
 \end{itemize}
 \begin{tcolorbox}[enhanced,colback=panel,colframe=muted!40,arc=6pt,boxrule=.6pt,left=8pt,right=8pt,top=3pt,bottom=3pt]
-\textbf{Word box:}\ \ light energy · electrical energy · chemical energy · renewable · non-renewable · battery · transform · pollution
+\textbf{Word box:}\ \ light energy · kinetic energy · electrical energy · chemical energy · renewable · non-renewable · battery · wind turbine · transform · pollution · health
 \end{tcolorbox}
-\textit{Dear Principal,}
+\textit{To the Minister of Energy and Water of Lebanon and the World Health Organization,}
 \lines{12}
 \textit{From,} \blank[5cm]
 
 % ===================================================================== rubric
-\par\needspace{20\baselineskip}\sect{How this assessment is marked}
+\newpage\sect{How this assessment is marked}
 Your teacher gives you a level from 0 to 8 for each criterion (IB MYP Sciences, Year 1).\par\vspace{4pt}
 \renewcommand{\arraystretch}{1.3}
 \begin{tabularx}{\linewidth}{|>{\bfseries\raggedright}p{2.6cm}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|}\hline
 \rowcolor{panel} & \textbf{1–2} & \textbf{3–4} & \textbf{5–6} & \textbf{7–8}\\\hline
-\crit{A}\ Knowing & I know a few facts about solar energy. & I know how solar panels and batteries work (Q1–Q5). & I use what I know in new situations (Q6–Q8). & I also choose the best answer and \textbf{explain my reason} (Q9–Q10).\\\hline
+\crit{A}\ Knowing & I know a few facts about solar energy. & I know how solar panels and batteries work (Q1–Q5). & I use what I know in new situations (Q6–Q8). & I also choose the best answer and \textbf{explain my reason} (Q9–Q11).\\\hline
 \crit{C}\ Processing & I complete the bar chart. & I say what the results show. & I explain the results with science and check Rami's prediction. & I also explain if the test was \textbf{fair} and suggest good \textbf{improvements}.\\\hline
-\crit{D}\ Reflecting & I say how solar panels are used. & I explain how they help and give one effect. & I give good effects and a problem, using science words. & I explain clearly, give effects for the \textbf{environment, money and people}, use science words well and \textbf{say where my information came from}.\\\hline
+\crit{D}\ Reflecting & I say how solar panels are used. & I explain how they help and give one effect. & I give good effects and a problem, using science words. & I explain clearly, give effects for \textbf{health, the environment and money}, use science words well and \textbf{say where my information came from}.\\\hline
 \end{tabularx}
 
 \vspace{8pt}
@@ -176,7 +187,7 @@ Your teacher gives you a level from 0 to 8 for each criterion (IB MYP Sciences, 
 \renewcommand{\arraystretch}{1.3}
 \begin{tabular}{|l|C{1.5cm}|C{1.5cm}|C{1.5cm}|C{1.5cm}|C{1.5cm}|}\hline
 \rowcolor{panel}\textbf{Level} & 0 & 1–2 & 3–4 & 5–6 & 7–8\\\hline
-\crit{A}\ marks out of 12 & 0 & 1–3 & 4–6 & 7–9 & 10–12\\\hline
+\crit{A}\ marks out of 14 & 0 & 1–3 & 4–7 & 8–10 & 11–14\\\hline
 \crit{C}\ marks out of 12 & 0 & 1–3 & 4–6 & 7–9 & 10–12\\\hline
 \crit{D}\ marked with the rubric & 0 & 1–2 & 3–4 & 5–6 & 7–8\\\hline
 \end{tabular}
