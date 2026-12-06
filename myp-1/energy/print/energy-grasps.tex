@@ -1,214 +1,184 @@
-% Energy Quest · GRASPS summative assessment (criteria A–D) · MYP 1 Sciences · Al-Hayat International School
-% XeLaTeX twice. New context (floodlights for the school pitch); no repeats from the sheet, quiz or first test.
+% Energy Quest · GRASPS summative assessment (criteria A, C, D) · MYP 1 Sciences · Al-Hayat International School
+% XeLaTeX twice. Theme: solar energy for our school. No calculations, no graph drawing.
 \documentclass[12pt,a4paper]{article}
 \usepackage{hisstyle}
 \renewcommand{\doctitle}{GRASPS summative}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
 \newcommand{\four}[4]{\par\vspace{1pt}\noindent\hspace*{4mm}\begin{tabular}{@{}L{8.1cm}L{8.1cm}@{}}\cb\ \textbf{A}\ \ #1 & \cb\ \textbf{B}\ \ #2\\[2pt] \cb\ \textbf{C}\ \ #3 & \cb\ \textbf{D}\ \ #4\\\end{tabular}\par}
-\newcommand{\qs}{\par\vspace{9pt}\needspace{7\baselineskip}}
+\newcommand{\qs}{\par\vspace{3pt}\needspace{5\baselineskip}}
 \newcommand{\epart}[4]{\par\vspace{8pt}\needspace{8\baselineskip}\noindent\begin{tikzpicture}
   \node[fill=c#1,text=white,rounded corners=9pt,inner sep=6pt,font=\bfseries] (b) {Criterion #1};
   \node[right=8pt of b,font=\display\bfseries\Large,text=navy] (t) {#2};
   \node[right=6pt of t,font=\bfseries,text=muted] {[#3 marks]};\end{tikzpicture}\par\vspace{1pt}{\color{muted}#4}\par\vspace{2pt}}
-\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
 \begin{document}
 \thispagestyle{first}
-\titleblock{Lights on the Pitch}{GRASPS summative assessment · Energy · Criteria A, B, C and D · 70 minutes · 50 marks}
+\titleblock{Sunshine for Our School}{GRASPS summative assessment · Solar energy · Criteria A, C and D · 45 minutes · 32 marks}
 \namerow
 
 \begin{tcolorbox}[enhanced,colback=goldsoft,colframe=hisgold!90!black,arc=8pt,boxrule=0pt,leftrule=6pt,left=10pt,right=10pt,top=6pt,bottom=6pt,title={\large\bfseries Your GRASPS task},coltitle=golddark,colbacktitle=goldsoft,attach boxed title to top left={yshift=-2pt},boxed title style={boxrule=0pt}]
 \renewcommand{\arraystretch}{1.3}
 \begin{tabular}{@{}L{2.9cm}L{13.6cm}@{}}
-\textbf{G}oal & Recommend the best way to power new \textbf{LED floodlights} so that evening football matches can carry on during \textbf{power cuts}.\\
-\textbf{R}ole & You are a junior \textbf{energy engineer} working for the school.\\
-\textbf{A}udience & The school principal and the parents' committee.\\
-\textbf{S}ituation & Evening matches on the school pitch in Aramoun stop whenever the power cuts. The school can choose a \textbf{diesel generator}, \textbf{solar panels with batteries}, or a \textbf{small wind turbine with batteries}. Before choosing, your team tests a model wind turbine in the lab.\\
-\textbf{P}roduct & This engineer's booklet: Part A (knowledge), Part B (test plan), Part C (test results) and Part D (your letter of recommendation).\\
-\textbf{S}tandards & IB MYP Sciences criteria A, B, C and D (rubric on the last page).\\
+\textbf{G}oal & Help our school decide if \textbf{solar panels} on the roof can keep the classroom lights on during \textbf{power cuts}.\\
+\textbf{R}ole & You are a young \textbf{solar engineer}.\\
+\textbf{A}udience & Our school principal and the parents' committee.\\
+\textbf{S}ituation & When the power cuts, the classrooms go dark. Many homes in Lebanon now use solar panels with batteries. Our class tested a small solar panel on the playground for one week.\\
+\textbf{P}roduct & This booklet: Part A (what you know), Part C (our class test) and Part D (your letter to the principal).\\
+\textbf{S}tandards & IB MYP Sciences criteria A, C and D (see the last page).\\
 \end{tabular}
 \end{tcolorbox}
 
 \begin{center}
+\begin{tikzpicture}[node distance=5mm,
+  b/.style={rounded corners=8pt,text=white,font=\bfseries,align=center,minimum height=1.2cm,text width=3.0cm}]
+\node[b,fill=hisgold!80!black] (s) {Sun\\{\normalfont light energy}};
+\node[b,fill=hisblue,right=of s] (p) {solar panel\\{\normalfont electrical energy}};
+\node[b,fill=eche,right=of p] (bt) {battery\\{\normalfont chemical energy}};
+\node[b,fill=golddark,right=of bt] (l) {LED lamp\\{\normalfont light energy}};
+\draw[arr,muted] (s) -- (p); \draw[arr,muted] (p) -- (bt); \draw[arr,muted] (bt) -- (l);
+\end{tikzpicture}\par\vspace{2pt}
+{\color{muted}How a solar system lights a classroom at night.}
+\end{center}
+
+\begin{center}
 \renewcommand{\arraystretch}{1.35}
-\begin{tabular}{|L{4.6cm}|C{3.7cm}|C{3.7cm}|C{3.7cm}|}\hline
-\rowcolor{panel}\textbf{Fact sheet: the options} & \textbf{Diesel generator} & \textbf{Solar panels + batteries} & \textbf{Wind turbine + batteries}\\\hline
-Energy resource & diesel (from oil) & sunlight & moving air (wind)\\\hline
-Cost to build & low & high & high\\\hline
-Fuel cost every month & high & none & none\\\hline
-Works at night & yes & only from batteries & yes, if windy, or from batteries\\\hline
-Works with no wind & yes & yes & only from batteries\\\hline
-Smoke and CO$_2$ while working & a lot & none & none\\\hline
-Noise & loud & silent & low hum\\\hline
+\begin{tabular}{|L{5.6cm}|C{4.9cm}|C{4.9cm}|}\hline
+\rowcolor{panel}\textbf{Fact sheet} & \textbf{Solar panels + batteries} & \textbf{Diesel generator}\\\hline
+Where the energy comes from & the Sun (sunlight) & diesel (from oil)\\\hline
+Will it run out? & no: renewable & yes: non-renewable\\\hline
+Cost to buy & high & low\\\hline
+Cost every month & almost nothing & high (fuel)\\\hline
+Works at night & yes, from the batteries & yes\\\hline
+Smoke and noise & none & smoke and loud noise\\\hline
 \end{tabular}\par\vspace{2pt}
-{\color{muted}Fact sheet written by the HIS Science Department (2026) for this assessment. It compares the options in general terms; it does not give official figures.}
+{\color{muted}Fact sheet written by the HIS Science Department (2026) for this assessment.}
 \end{center}
 
 \begin{center}
 \renewcommand{\arraystretch}{1.25}
-\begin{tabular}{|L{5.6cm}|C{1.5cm}|C{2.2cm}|C{2.2cm}|C{2.6cm}|}\hline
+\begin{tabular}{|L{6.4cm}|C{1.6cm}|C{2.3cm}|C{2.3cm}|C{2.4cm}|}\hline
 \rowcolor{panel}\textbf{Part} & \textbf{Marks} & \textbf{My score} & \textbf{Level} & \textbf{Strands}\\\hline
-\crit{A}\ Knowing and understanding & 14 & & & i, ii, iii\\\hline
-\crit{B}\ Inquiring and designing & 12 & & & i, ii, iii, iv\\\hline
-\crit{C}\ Processing and evaluating & 16 & & & i, ii, iii, iv, v\\\hline
+\crit{A}\ Knowing and understanding & 12 & & & i, ii, iii\\\hline
+\crit{C}\ Processing and evaluating & 12 & & & i, ii, iii, iv, v\\\hline
 \crit{D}\ Reflecting on the impacts & 8 & & & i, ii, iii, iv\\\hline
 \end{tabular}
 \end{center}
 
 % ===================================================================== A
-\epart{A}{Knowing and understanding}{14}{Strand i: outline knowledge (Q1–Q5) · strand ii: apply knowledge in new situations (Q6–Q8) · strand iii: interpret information to make judgements (Q9–Q10).}
-Tick \textbf{one} box for each question. Q9 and Q10 also need a short justification.\par
+\epart{A}{Knowing and understanding}{12}{Q1–Q5: what you know · Q6–Q8: use what you know · Q9–Q10: choose and explain.}
+Tick \textbf{one} box for each question. Q9 and Q10 also need a short reason (1 mark for the answer, 1 mark for the reason).\par
 
-\qs\Q{1} The LED floodlights are switched on. Their \textbf{useful} energy output is …\mk{1}
-\four{sound energy}{light energy}{chemical energy}{kinetic energy}
+\qs\Q{1} The Sun gives us energy mainly as …\mk{1}
+\four{light and thermal energy}{sound energy}{elastic energy}{chemical energy}
 
-\qs\Q{2} A goalkeeper kicks the ball high into the air. When does the ball have the \textbf{most gravitational potential} energy?\mk{1}
-\four{as it leaves the goalkeeper's foot}{at its highest point}{just before it lands}{when it rests on the grass}
+\qs\Q{2} A solar panel changes …\mk{1}
+\four{electrical energy into light}{light energy into electrical energy}{sound into light}{thermal energy into sound}
 
-\qs\Q{3} The batteries are charged in the day and used at night. Inside a charged battery, energy is stored as …\mk{1}
-\four{chemical energy}{light energy}{thermal energy}{elastic potential energy}
+\qs\Q{3} In the battery, the energy is stored as …\mk{1}
+\four{kinetic energy}{sound energy}{chemical energy}{light energy}
 
-\qs\Q{4} The solar panels on the roof of the changing rooms transform …\mk{1}
-\four{electrical energy into light}{thermal energy into chemical}{light energy into electrical}{kinetic energy into sound}
+\qs\Q{4} Solar energy is \textbf{renewable} because …\mk{1}
+\four{solar panels are cheap}{the Sun will not run out}{it only works at night}{it comes from oil}
 
-\qs\Q{5} Which pair of energy resources are \textbf{both renewable}?\mk{1}
-\four{diesel and wind}{solar and diesel}{wind and solar}{coal and solar}
+\qs\Q{5} The \textbf{useful} energy from an LED lamp in the classroom is …\mk{1}
+\four{light}{sound}{chemical}{kinetic}
 
-\qs\Q{6} After a pass, the football rolls across the grass and stops. What happened to its kinetic energy?\mk{1}
-\four{it was destroyed by friction}{it was used up and disappeared}{it was transferred to thermal energy in the grass, ball and air}{it turned back into chemical energy}
+\qs\Q{6} Many roofs in Lebanon have a \textbf{solar water heater}. It changes …\mk{1}
+\four{light energy into sound}{electrical energy into light}{light energy into thermal energy}{chemical energy into light}
 
-\qs\Q{7} One floodlight takes in \textbf{500 J} of electrical energy every second and gives out \textbf{200 J} of light. The rest is thermal energy. How much thermal energy does it give out each second?\mk{1}
-\four{200 J}{300 J}{500 J}{700 J}
+\qs\Q{7} After a few hours, the LED lamp feels a little warm. This is because …\mk{1}
+\four{energy was destroyed}{some energy changed into thermal energy}{the lamp made new energy}{the battery got colder}
 
-\qs\Q{8} Two floodlights each take in 1000 J. Light P gives out 150 J of light; light Q gives out 450 J of light. Which statement is correct?\mk{1}
-\four{P wastes less energy, so P is better}{Q wastes less energy, so Q is better}{both waste the same energy}{Q creates extra energy}
+\qs\Q{8} On a very cloudy day, the solar panel makes …\mk{1}
+\four{more electricity}{less electricity}{the same electricity}{electricity from the clouds}
 
-\qs\Q{9} Which energy chain is correct for the \textbf{wind turbine} lighting the pitch?\mk{1 + 2}
-\four{kinetic (wind) → kinetic (blades) → electrical → light}{light → kinetic (blades) → electrical → sound}{chemical (wind) → electrical → kinetic → light}{electrical → kinetic (blades) → kinetic (wind) → light}\par
-\textbf{Justify:} name the \textbf{change-maker} that makes the blades turn, and explain why the chain you chose is correct.\lines{2}
+\qs\Q{9} Where is the best place to put the school's solar panels?\mk{2}
+\four{on the sunny roof}{in the basement}{under a big tree}{inside a classroom}
+\textbf{Reason:}\lines{1}
 
-\qs\Q{10} It is 9 pm on a still December evening: there is \textbf{no wind} and the power has cut. Using the \textbf{fact sheet}, which option would light the pitch \textbf{without burning any fuel}?\mk{1 + 2}
-\four{diesel generator}{wind turbine with flat (empty) batteries}{solar panels with batteries charged during the day}{none of them can}\par
-\textbf{Justify:} use information from the fact sheet and your knowledge of energy stores.\lines{2}
-
-% ===================================================================== B
-\epart{B}{Inquiring and designing}{12}{Strand i: problem or question · strand ii: testable prediction with scientific reasoning · strand iii: variables and data collection · strand iv: design a safe, complete method.}
-\begin{real}[Before choosing, test it!]
-Your team builds a model wind turbine. A desk fan acts as the wind. The turbine is joined to a \textbf{voltmeter} that shows the voltage it makes (in volts, V). Turbines can have different numbers of blades. Your team wants to know if the \textbf{number of blades} changes the voltage.
-\end{real}
-\begin{center}
-\begin{tikzpicture}[x=1cm,y=1cm]
-  \fill[panel] (-0.3,-0.25) rectangle (13.2,0);
-  \draw[muted,line width=1.2pt,fill=muted!20] (0.6,0) rectangle (1.4,0.4); \draw[muted,line width=2pt] (1,0.4) -- (1,1.6);
-  \draw[muted,line width=1.2pt,fill=white] (1,2.1) circle (0.75); \foreach \a in {0,120,240} \fill[muted] (1,2.1) -- ++(\a:0.65) arc (\a:\a+40:0.65) -- cycle;
-  \node[font=\bfseries] at (1,3.1) {fan};
-  \foreach \y in {1.7,2.1,2.5} \draw[-{Latex},hissky,line width=1.2pt,decorate,decoration={snake,amplitude=1.5pt,segment length=8pt}] (2,\y) -- (5.2,\y);
-  \node[font=\normalsize,text=hissky] at (3.6,2.95) {moving air};
-  \draw[enon,line width=2pt] (6.2,0) -- (6.2,2.1); \fill[enon] (6.2,2.1) circle (0.12);
-  \foreach \a in {90,210,330} \draw[eele,line width=4pt,line cap=round] (6.2,2.1) -- ++(\a:0.95);
-  \node[font=\bfseries,align=center] at (6.2,-0.65) {turbine\\(number of blades?)};
-  \draw[line width=1pt] (6.3,0.6) -- (8.6,0.6) -- (8.6,0.9); \draw[line width=1pt] (6.3,0.4) -- (9.6,0.4) -- (9.6,0.9);
-  \draw[line width=1.2pt,fill=white,rounded corners=4pt] (8.3,0.9) rectangle (9.9,2.1); \node[font=\bfseries] at (9.1,1.5) {V};
-  \node[font=\bfseries] at (9.1,2.4) {voltmeter};
-  \draw[{Latex}-{Latex},muted] (1.9,0.25) -- node[below,font=\normalsize]{distance} (6.0,0.25);
-\end{tikzpicture}
-\end{center}
-
-\Q{B1} Write a \textbf{research question} that your team can test.\mk{2}\lines{2}
-
-\qs\Q{B2} Write a \textbf{hypothesis} (If … then … because …). Your reason must use \textbf{scientific knowledge} about energy.\mk{3}\lines{3}
-
-\qs\Q{B3} Complete the table of variables. For each controlled variable, say \textbf{how} you will keep it the same.\mk{3}\par\vspace{2pt}
-\renewcommand{\arraystretch}{1.7}
-\begin{tabular}{|L{3.1cm}|L{6.6cm}|L{6.7cm}|}\hline
-\rowcolor{panel} & \textbf{Variable} & \textbf{How I will change, measure or control it}\\\hline
-Independent & & \\\hline
-Dependent & & \\\hline
-Controlled 1 & & \\\hline
-Controlled 2 & & \\\hline
-\end{tabular}
-\renewcommand{\arraystretch}{1.25}
-
-\qs\Q{B4} Write a \textbf{method} that another student could follow. Include: the equipment, the values of the independent variable you will test (at least 5), how many times you will repeat each, how you will record the data, and \textbf{one safety} precaution.\mk{4}\lines{7}
+\qs\Q{10} At night, during a power cut, how can the solar system still light the room?\mk{2}
+\four{the panels work in the dark}{the batteries give the energy stored in the day}{the Moon charges the panels}{it cannot light the room}
+\textbf{Reason:}\lines{1}
 
 % ===================================================================== C
-\epart{C}{Processing and evaluating}{16}{Strand i: present and transform data · strand ii: interpret data with scientific reasoning · strand iii: validity of the prediction · strand iv: validity of the method · strand v: improvements and extensions.}
-\begin{real}[Test results.]
-Another team tested how the \textbf{distance between the fan and the turbine} affects the \textbf{voltage}. They used the same 3-blade turbine and the fan on its top speed, and repeated each distance three times.\\
-Their \textbf{prediction}: \textit{``If we double the distance, the voltage will halve.''}
+\epart{C}{Processing and evaluating}{12}{Strand i: show the data · strand ii: explain the results · strand iii: check a prediction · strand iv: was the test fair? · strand v: improve the test.}
+\begin{real}[Our class test.]
+Every day at break time, our class put a small solar panel on the playground and joined it to a row of \textbf{LED lights}. We counted how many LEDs lit up, and we wrote down the weather.\\
+Rami's \textbf{prediction}: \textit{``The panel will light the same number of LEDs every day.''}
 \end{real}
 \begin{center}
 \renewcommand{\arraystretch}{1.3}
-\begin{tabular}{|C{2.7cm}|C{2.2cm}|C{2.2cm}|C{2.2cm}|C{3.2cm}|}\hline
-\rowcolor{panel}\textbf{Distance (cm)} & \multicolumn{3}{c|}{\textbf{Voltage (V)}} & \textbf{Average (V)}\\\hline
-\rowcolor{panel} & \textbf{Trial 1} & \textbf{Trial 2} & \textbf{Trial 3} & \\\hline
-20 & 4.8 & 5.0 & 4.9 & 4.9\\\hline
-40 & 3.9 & 4.1 & 4.0 & \\\hline
-60 & 3.0 & 3.2 & 3.1 & 3.1\\\hline
-80 & 2.3 & 2.2 & 1.0 & \\\hline
-100 & 1.6 & 1.7 & 1.5 & 1.6\\\hline
-120 & 1.1 & 1.0 & 1.2 & \\\hline
+\begin{tabular}{|L{3cm}|L{6.4cm}|C{3.2cm}|}\hline
+\rowcolor{panel}\textbf{Day} & \textbf{Weather} & \textbf{LEDs lit}\\\hline
+Monday & sunny & 5\\\hline
+Tuesday & cloudy & 2\\\hline
+Wednesday & sunny & 5\\\hline
+Thursday & rainy & 1\\\hline
+Friday & sunny, but the panel was put in the shade of a tree & 1\\\hline
 \end{tabular}
 \end{center}
 
-\Q{C1} One result is an \textbf{anomaly}. Circle it in the table and suggest \textbf{one} cause.\mk{2}\lines{1}
-
-\qs\Q{C2} Calculate the missing averages (leave out the anomaly). Write them in the table and show one calculation here.\mk{2}\lines{1}
-
-\qs\Q{C3} Draw a \textbf{line graph} of the averages: choose a scale, label both axes with units, plot the points and draw a smooth curve of best fit.\mk{3}\par
+\Q{C1} The bar chart shows the results, but one bar is missing. \textbf{Shade in the bar for Thursday.}\mk{1}\par
 \begin{center}
-\begin{tikzpicture}\begin{axis}[width=15cm,height=9.2cm,xmin=0,xmax=10,ymin=0,ymax=12,
-  grid=both,major grid style={muted!30},minor grid style={muted!12},minor tick num=1,
-  xtick={0,1,...,10},ytick={0,1,...,12},xticklabels={},yticklabels={},
-  xlabel={\rule{4.5cm}{0.5pt}},ylabel={\rule{4cm}{0.5pt}},label style={font=\normalsize}]
-  \addplot[draw=none] coordinates {(0,0)};\end{axis}\end{tikzpicture}
+\begin{tikzpicture}\begin{axis}[ybar,width=15cm,height=6.6cm,ymin=0,ymax=6,ytick={0,1,...,6},bar width=1.1cm,
+  symbolic x coords={Monday,Tuesday,Wednesday,Thursday,Friday},xtick={Monday,Tuesday,Wednesday,Thursday,Friday},
+  ylabel={LEDs lit},ymajorgrids,major grid style={muted!35},enlarge x limits=0.15,tick label style={font=\normalsize},label style={font=\normalsize\bfseries}]
+  \addplot[fill=hisgold,draw=golddark] coordinates {(Monday,5) (Tuesday,2) (Wednesday,5) (Friday,1)};
+\end{axis}\end{tikzpicture}
 \end{center}
 
-\qs\Q{C4} Describe the \textbf{trend} in the data, using numbers. Then \textbf{explain} it using your knowledge of energy.\mk{3}\lines{4}
+\qs\Q{C2} In which \textbf{weather} did the panel light the \textbf{most} LEDs? In which weather did it light the \textbf{fewest}?\mk{2}
+\lines{2}
 
-\qs\Q{C5} Does the data support the prediction ``\textit{double the distance, half the voltage}''? Use \textbf{two pairs} of results to decide.\mk{2}\lines{3}
+\qs\Q{C3} Explain \textbf{why} the panel lit more LEDs on sunny days. Use the words \textit{light energy} and \textit{electrical energy}.\mk{2}
+\lines{3}
 
-\qs\Q{C6} Discuss the \textbf{validity of the method}: give one thing the team did that makes it a fair test, and one factor that could have made the results less reliable.\mk{2}\lines{3}
+\qs\Q{C4} Do the results support Rami's prediction? Tick one box and give a reason from the table.\mk{2}\par
+\hspace*{4mm}\cb\ Yes\qquad \cb\ No\par
+\textbf{Reason:}\lines{2}
 
-\qs\Q{C7} Describe \textbf{one improvement} to the method and \textbf{one extension} (a new question the team could investigate next).\mk{2}\lines{3}
+\qs\Q{C5} Friday was sunny, but only 1 LED lit. Why? Was Friday a \textbf{fair} test? Explain.\mk{2}
+\lines{3}
+
+\qs\Q{C6} Suggest \textbf{two} ways to make our test better next time, and \textbf{one new question} we could test with the solar panel.\mk{3}\par
+\textbf{Better test 1:}\lines{1}\textbf{Better test 2:}\lines{1}\textbf{New question:}\lines{1}
 
 % ===================================================================== D
-\epart{D}{Reflecting on the impacts of science}{8}{Strand i: summarize how science is applied · strand ii: describe the implications · strand iii: use scientific language · strand iv: reference your sources.}
-\Q{D1} \textbf{Your product: a letter to the principal and the parents' committee.} Recommend \textbf{one} option for powering the floodlights, using what you learned in this booklet.\mk{8}\par\vspace{3pt}
-In your letter you must:
+\epart{D}{Reflecting on the impacts of science}{8}{Strand i: how science helps · strand ii: good and bad effects · strand iii: science words · strand iv: say where your information came from.}
+\Q{D1} \textbf{Your product: a short letter to the principal.} Should our school put solar panels on the roof? Give your opinion.\mk{8}\par\vspace{3pt}
+In your letter:
 \begin{itemize}[leftmargin=1.4em,itemsep=1pt]
-\item \textbf{summarize} how your option uses science to solve the problem: name the energy transformations, from the resource to the light on the pitch (strand i);
-\item \textbf{describe the implications} of your choice for the \textbf{environment}, for \textbf{money} and for \textbf{people} (players, families, neighbours), including at least one \textbf{disadvantage} and how it could be reduced (strand ii);
-\item use \textbf{scientific words} correctly: for example \textit{renewable, transformation, chemical energy, wasted energy} (strand iii);
-\item \textbf{reference} the fact sheet and the test results you used (strand iv).
+\item explain \textbf{how solar panels and batteries} keep the lights on (use the energy chain on page 1);
+\item give \textbf{good effects} and at least \textbf{one problem} for the environment, for money, and for students and teachers;
+\item use science words from the word box;
+\item say where your information came from (the fact sheet, our class test).
 \end{itemize}
-\vspace{2pt}
-\textit{Dear Principal and members of the parents' committee,}
-\lines{15}
-\textit{Yours sincerely,} \blank[5cm]\par\vspace{6pt}\textbf{References:}\lines{1}
+\begin{tcolorbox}[enhanced,colback=panel,colframe=muted!40,arc=6pt,boxrule=.6pt,left=8pt,right=8pt,top=3pt,bottom=3pt]
+\textbf{Word box:}\ \ light energy · electrical energy · chemical energy · renewable · non-renewable · battery · transform · pollution
+\end{tcolorbox}
+\textit{Dear Principal,}
+\lines{12}
+\textit{From,} \blank[5cm]
 
 % ===================================================================== rubric
-\par\needspace{22\baselineskip}\sect{How this assessment is marked}
-Your teacher uses your answers to give a level from 0 to 8 for each criterion (IB MYP Sciences, Year 1 descriptors, task-specific clarifications).\par\vspace{4pt}
+\par\needspace{20\baselineskip}\sect{How this assessment is marked}
+Your teacher gives you a level from 0 to 8 for each criterion (IB MYP Sciences, Year 1).\par\vspace{4pt}
 \renewcommand{\arraystretch}{1.3}
-\begin{tabularx}{\linewidth}{|>{\bfseries\raggedright}p{2.5cm}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|}\hline
+\begin{tabularx}{\linewidth}{|>{\bfseries\raggedright}p{2.6cm}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|}\hline
 \rowcolor{panel} & \textbf{1–2} & \textbf{3–4} & \textbf{5–6} & \textbf{7–8}\\\hline
-\crit{A}\ Knowing & I recall some facts about energy. & I outline energy forms and changes and apply them in familiar situations (Q1–Q5). & I apply my knowledge to the floodlight and football questions (Q6–Q8) and make a supported choice. & I outline, apply and \textbf{interpret} information to make \textbf{fully justified} judgements (Q9–Q10).\\\hline
-\crit{B}\ Inquiring & I state a question or a variable. & I outline a testable question, a prediction and the main variables. & I outline a prediction with a scientific reason, the variables and how data will be collected. & I outline all of these clearly and \textbf{design a complete, safe, repeatable method} with a range and repeats.\\\hline
-\crit{C}\ Processing & I present some data. & I calculate averages and present the data; I state the trend. & I draw an accurate graph, describe the trend with data and discuss whether the prediction is valid. & I interpret the data with \textbf{scientific reasoning}, discuss the validity of the prediction \textbf{and} the method, and describe realistic improvements and an extension.\\\hline
-\crit{D}\ Reflecting & I state how science is used. & I outline how my option solves the problem and one effect. & I summarize the science and describe effects on the environment, money and people, using some scientific words. & I summarize the science, describe \textbf{balanced} implications, use scientific language \textbf{effectively} and \textbf{reference} my sources.\\\hline
+\crit{A}\ Knowing & I know a few facts about solar energy. & I know how solar panels and batteries work (Q1–Q5). & I use what I know in new situations (Q6–Q8). & I also choose the best answer and \textbf{explain my reason} (Q9–Q10).\\\hline
+\crit{C}\ Processing & I complete the bar chart. & I say what the results show. & I explain the results with science and check Rami's prediction. & I also explain if the test was \textbf{fair} and suggest good \textbf{improvements}.\\\hline
+\crit{D}\ Reflecting & I say how solar panels are used. & I explain how they help and give one effect. & I give good effects and a problem, using science words. & I explain clearly, give effects for the \textbf{environment, money and people}, use science words well and \textbf{say where my information came from}.\\\hline
 \end{tabularx}
 
-\vspace{4pt}
+\vspace{8pt}
 \sect{From marks to levels (guide)}
 \begin{center}
 \renewcommand{\arraystretch}{1.3}
 \begin{tabular}{|l|C{1.5cm}|C{1.5cm}|C{1.5cm}|C{1.5cm}|C{1.5cm}|}\hline
 \rowcolor{panel}\textbf{Level} & 0 & 1–2 & 3–4 & 5–6 & 7–8\\\hline
-\crit{A}\ marks out of 14 & 0 & 1–3 & 4–7 & 8–10 & 11–14\\\hline
-\crit{B}\ marks out of 12 & 0 & 1–3 & 4–6 & 7–9 & 10–12\\\hline
-\crit{C}\ marks out of 16 & 0 & 1–4 & 5–8 & 9–12 & 13–16\\\hline
+\crit{A}\ marks out of 12 & 0 & 1–3 & 4–6 & 7–9 & 10–12\\\hline
+\crit{C}\ marks out of 12 & 0 & 1–3 & 4–6 & 7–9 & 10–12\\\hline
 \crit{D}\ marked with the rubric & 0 & 1–2 & 3–4 & 5–6 & 7–8\\\hline
 \end{tabular}
 \end{center}
-{\color{muted}The marks are a guide; the final level is the teacher's best-fit judgement. To reach level 7–8 you need strong answers to the questions for every strand of that criterion.}
-
 \end{document}
