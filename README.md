@@ -158,6 +158,7 @@ A stand-alone MYP Year 1 unit in `myp-1/energy/` on kinetic and potential energy
 | `energy-student-sheet.pdf` | 8-page student sheet; question numbers match the stations. |
 | `energy-quiz.pdf` | Formative quiz (criterion A, 23 marks, six questions), built entirely on the ethanol rocket from the class lab session. |
 | `energy-exam.pdf` | Summative test (criteria A–D, 54 marks) with a student-friendly rubric. |
+| `energy-grasps.pdf` | GRASPS summative "Lights on the Pitch" (criteria A–D, 50 marks): 10 MCQs, investigation design, data analysis and a recommendation letter. |
 | `energy-review.pdf` | 7-page unit review summary for students: all key ideas, worked examples, lab skills, common mistakes, command terms and a self-check. |
 | `print/` | XeLaTeX sources for the three PDFs (`hisstyle.sty`, Inter font). |
 | `assets/` | Classroom kit, 3D builders and three.js r160 stored locally. |
