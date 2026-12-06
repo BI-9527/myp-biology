@@ -1,0 +1,289 @@
+% Energy Quest · Unit review summary for students · MYP 1 Sciences · Al-Hayat International School
+% XeLaTeX twice.
+\documentclass[12pt,a4paper]{article}
+\usepackage{hisstyle}
+\renewcommand{\doctitle}{Unit review}
+\newcommand{\chip}[2]{\tikz[baseline=-3.5pt]\node[fill=#1,text=white,font=\bfseries\small,rounded corners=4pt,inner xsep=5pt,inner ysep=2.5pt]{#2};}
+\newcommand{\key}[1]{\textbf{\color{navy}#1}}
+\newcommand{\rev}[1]{\par\vspace{6pt}\needspace{8\baselineskip}{\display\bfseries\large\color{hisblue}#1}\par\vspace{2pt}}
+\renewcommand{\station}[3]{\par\needspace{6\baselineskip}\vspace{6pt}\noindent\begin{tikzpicture}
+  \node[fill=#1,text=white,rounded corners=9pt,inner sep=6pt,font=\bfseries] (b) {#2};
+  \node[right=8pt of b,font=\display\bfseries\LARGE,text=navy] {#3};\end{tikzpicture}\par\vspace{-2pt}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newtcolorbox{law}[1][]{enhanced,colback=navy,colframe=navy,coltext=white,arc=8pt,left=12pt,right=12pt,top=7pt,bottom=7pt,fontupper=\large\bfseries,#1}
+\newtcolorbox{mistake}[1][]{base=rose,colback=rosesoft,colframe=rose,title={#1}}
+\begin{document}
+\thispagestyle{first}
+\titleblock{Energy Quest: Unit Review}{Everything you need from the stations, the lab, the quiz and the test}
+\vspace{4pt}
+\noindent Dear students,\par
+This summary brings together everything we learned in the Energy Quest unit: the six stations, the ramp lab, the ethanol rocket quiz and the summative test. Read it section by section, tick the \textbf{I can} boxes at the end, and test yourself with the quick check. Keep it in your science folder for revision.\par\vspace{4pt}
+
+\begin{info}[Statement of inquiry.]
+Energy is never lost: it changes from one form to another, and the energy sources we choose change the world we live in.
+\end{info}
+
+\begin{center}
+\begin{tikzpicture}[node distance=4mm,
+  t/.style={rounded corners=8pt,text=white,font=\bfseries,align=center,minimum height=1.25cm,text width=3.05cm,inner sep=4pt}]
+\node[t,fill=navy,text width=3.2cm,minimum height=1.6cm,font=\bfseries\large] (c) {ENERGY};
+\node[t,fill=ekin,above left=7mm and 10mm of c] (a) {1 · Energy forms\\[-1pt]{\normalfont\small 8 stores and forms}};
+\node[t,fill=egpe,above right=7mm and 10mm of c] (b) {2 · Kinetic and\\ potential};
+\node[t,fill=eela,left=12mm of c] (d) {3 · Transformations\\[-1pt]{\normalfont\small and change-makers}};
+\node[t,fill=eren,right=12mm of c] (e) {4 · Renewable and\\ non-renewable};
+\node[t,fill=cB,below left=7mm and 10mm of c] (f) {5 · Being a scientist\\[-1pt]{\normalfont\small the lab, B and C}};
+\node[t,fill=cD,below right=7mm and 10mm of c] (g) {6 · Science in society\\[-1pt]{\normalfont\small criterion D}};
+\foreach \n in {a,b,d,e,f,g} \draw[muted,line width=1.5pt] (c) -- (\n);
+\end{tikzpicture}
+\end{center}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|p{5.3cm}|p{11.6cm}|}\hline
+\rowcolor{panel}\textbf{Unit} & \textbf{Concepts and context}\\\hline
+Key concept & \textbf{Change}\\\hline
+Related concepts & Energy · Transformation · Consequences\\\hline
+Global context & Globalization and sustainability\\\hline
+Assessed with & IB MYP Sciences criteria \crit{A}\ \crit{B}\ \crit{C}\ \crit{D}\\\hline
+\end{tabular}
+\end{center}
+
+% ===================================================================== 1
+\station{ekin}{1}{Energy is everywhere: the 8 forms}
+\key{Energy} is what makes things happen: it is needed to move, heat, light up, make sound or grow. It is measured in \key{joules (J)}.\par\vspace{4pt}
+\renewcommand{\arraystretch}{1.42}
+\begin{tabular}{|L{4.4cm}|L{6.4cm}|L{5.6cm}|}\hline
+\rowcolor{panel}\textbf{Form / store} & \textbf{What it is} & \textbf{Example}\\\hline
+\chip{ekin}{Kinetic} & energy of anything that is \textbf{moving} & a car on the road, wind, a kicked football\\\hline
+\chip{egpe}{Gravitational potential} & stored because an object is \textbf{high up} & a book on a top shelf, water behind a dam\\\hline
+\chip{eela}{Elastic potential} & stored when something is \textbf{stretched or squashed} & a pulled slingshot, a wound-up spring\\\hline
+\chip{eche}{Chemical} & stored in \textbf{food, fuels and batteries} & man'oushe, diesel, ethanol, a phone battery\\\hline
+\chip{ethe}{Thermal} & energy of \textbf{hot} objects & a campfire, a kettle of water\\\hline
+\chip{elig}{Light} & energy that travels as \textbf{light} & the Sun, a street lamp\\\hline
+\chip{esou}{Sound} & energy carried by \textbf{vibrations} & a speaker, a guitar string\\\hline
+\chip{eele}{Electrical} & energy carried by an \textbf{electric current} & power lines, the wires in a phone charger\\\hline
+\end{tabular}
+\renewcommand{\arraystretch}{1.25}
+
+\begin{teaser}[Why ``potential''?]
+Potential energy is \textbf{waiting} to be used. It depends on an object's \textbf{position} (height) or \textbf{shape} (stretched or squashed). A book on a shelf does nothing until it falls, then its stored energy becomes kinetic.
+\end{teaser}
+
+% ===================================================================== 2
+\station{egpe}{2}{Kinetic and potential energy}
+\begin{minipage}[t]{0.5\linewidth}
+\textbf{What gives more energy?}\par\vspace{2pt}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{|L{3.0cm}|L{4.6cm}|}\hline
+\rowcolor{panel}\textbf{Energy} & \textbf{Bigger when …}\\\hline
+\e{ekin}{Kinetic} & more \textbf{mass}, more \textbf{speed}\\\hline
+\e{egpe}{Grav. potential} & more \textbf{mass}, more \textbf{height}\\\hline
+\e{eela}{Elastic potential} & \textbf{stretched or squashed} more\\\hline
+\end{tabular}
+\renewcommand{\arraystretch}{1.25}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\linewidth}
+\textbf{The skate park (no friction)}\par\vspace{2pt}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \draw[muted,line width=2pt,domain=-3.2:3.2,samples=40] plot (\x,{0.28*\x*\x});
+  \foreach \x/\l/\k/\p in {-3/A/0.15/2.7,0/B/2.85/0,3/C/0.15/2.7}{
+    \fill[navy] (\x,{0.28*\x*\x+0.2}) circle (0.17); \node[font=\bfseries,above=3pt] at (\x,{0.28*\x*\x+0.3}) {\l};
+    \fill[ekin] (\x-0.35,-1.4) rectangle (\x-0.05,-1.4+\k*0.32); \fill[egpe] (\x+0.05,-1.4) rectangle (\x+0.35,-1.4+\p*0.32);}
+  \draw[muted] (-3.6,-1.4) -- (3.6,-1.4);
+  \node[font=\small,anchor=north] at (0,-1.45) {\textcolor{ekin}{\rule{6pt}{6pt}} kinetic \quad \textcolor{egpe}{\rule{6pt}{6pt}} grav. potential};
+\end{tikzpicture}
+\end{minipage}
+\par\vspace{6pt}
+\begin{itemize}[leftmargin=1.2em]
+\item At the \textbf{top} (A and C): most \e{egpe}{gravitational potential}, least \e{ekin}{kinetic} (slowest).
+\item At the \textbf{bottom} (B): most \e{ekin}{kinetic} (fastest), least gravitational potential.
+\item With \textbf{no friction} the total stays the same: energy just \textbf{swaps} between the two. A 30 kg and a 70 kg skater reach the bottom at the \textbf{same speed}, but the heavier one has more energy.
+\item With \textbf{friction} the skater goes less high each time: some energy is \textbf{transferred to thermal energy} (and sound) in the wheels, the ramp and the air.
+\item The same idea explains the pendulum, the bouncing ball (each bounce is lower), the ethanol rocket climbing its string, and why a roller coaster's \textbf{first hill is always the tallest}.
+\end{itemize}
+
+% ===================================================================== 3
+\station{eela}{3}{Energy transformations and change-makers}
+\begin{law}
+Energy cannot be created or destroyed. It can only change from one form to another.\\[-2pt]{\normalfont\normalsize (the law of conservation of energy)}
+\end{law}
+\textbf{Change-makers.} Every energy change needs something to make it happen:\par\vspace{3pt}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{|L{4.4cm}|L{12.5cm}|}\hline
+\rowcolor{panel}\textbf{Change-maker} & \textbf{Example}\\\hline
+A \textbf{force} (push, pull, gravity, friction) & gravity pulls a skydiver down (GPE → kinetic); brakes rub on a wheel (kinetic → thermal)\\\hline
+\textbf{Heating} & a flame heats water in a pan (chemical → thermal)\\\hline
+An \textbf{electric current} & current flows in a kettle element (electrical → thermal) or a fan motor (electrical → kinetic)\\\hline
+A \textbf{chemical reaction} & burning ethanol in the rocket (chemical → thermal, kinetic, light, sound)\\\hline
+\textbf{Light} shining & sunlight on a solar panel (light → electrical); on a leaf (light → chemical)\\\hline
+\end{tabular}
+\renewcommand{\arraystretch}{1.25}
+
+\rev{Energy chains}
+Write each step with an arrow. Name what happens at each step.\par\vspace{3pt}
+\begin{tabular}{@{}p{4.1cm}p{13.2cm}@{}}
+\textbf{Diesel generator} & \e{eche}{chemical} (diesel) → \e{ethe}{thermal} (burning) → \e{ekin}{kinetic} (engine) → \e{eele}{electrical} → \e{elig}{light} in your room\\[3pt]
+\textbf{Qaraoun dam} & \e{egpe}{gravitational potential} (water held high) → \e{ekin}{kinetic} (falling water, turbine) → \e{eele}{electrical}\\[3pt]
+\textbf{Ethanol rocket} & \e{eche}{chemical} (ethanol + oxygen) → \e{ethe}{thermal} (hot gases) → \e{ekin}{kinetic} (bottle moves) → \e{egpe}{grav. potential} (bottle climbs)\\[3pt]
+\textbf{Hand-crank radio} & \e{eche}{chemical} (food in muscles) → \e{ekin}{kinetic} (turning) → \e{eele}{electrical} → \e{esou}{sound}\\
+\end{tabular}
+
+\rev{Useful and wasted energy: energy flow (Sankey) diagrams}
+\begin{minipage}[c]{0.56\linewidth}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \fill[eche] (0,0) rectangle (2.4,2.5); \node[white,font=\bfseries,align=center] at (1.2,1.25) {1000 J\\chemical};
+  \fill[eele] (2.4,1.75) rectangle (5.0,2.5); \node[anchor=west,font=\bfseries\small] at (5.1,2.12) {300 J electrical (useful)};
+  \fill[ethe] (2.4,0.25) rectangle (5.0,1.75); \node[anchor=west,font=\bfseries\small] at (5.1,1.0) {600 J thermal (wasted)};
+  \fill[esou] (2.4,0) rectangle (5.0,0.25); \node[anchor=west,font=\bfseries\small] at (5.1,0.12) {100 J sound (wasted)};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.42\linewidth}
+\textbf{A diesel generator.} The \textbf{width} of each arrow shows the amount of energy.\par\vspace{2pt}
+\textbf{Useful:} 300 J electrical.\\ \textbf{Wasted:} 600 + 100 = 700 J.\\
+\textbf{Check:} 300 + 600 + 100 = 1000 J. Energy in = energy out.
+\end{minipage}
+
+\begin{real}[Worked example (kettle).]
+A kettle takes in \textbf{2000 J} of electrical energy and \textbf{1600 J} heats the water.\\
+Wasted energy = energy in − useful energy = 2000 − 1600 = \textbf{400 J} (thermal energy in the kettle body and the air, and a little sound).\\
+A kettle that gives \textbf{more useful energy from the same input} is the better (more efficient) kettle.
+\end{real}
+\textbf{Bulbs compared.} From every 100 J, an old filament bulb gives about \textbf{5 J of light} and wastes 95 J as heat; an LED gives about \textbf{40 J of light}. That is why LEDs are best for solar batteries during power cuts.\par
+\textbf{Wasted energy is not destroyed.} It spreads out as thermal energy in the surroundings, where it is too spread out to use again. This is why we keep paying for fuel and electricity.
+
+% ===================================================================== 4
+\station{eren}{4}{Renewable and non-renewable energy}
+\begin{minipage}[t]{0.485\linewidth}
+\begin{real}[Renewable]
+Replaced naturally and \textbf{will not run out}.\\
+solar · wind · hydro (dams) · tides · geothermal · wood from replanted forests · biogas · ethanol made from sugar cane
+\end{real}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.485\linewidth}
+\begin{teaser}[Non-renewable]
+Took \textbf{millions of years} to form and \textbf{will run out}.\\
+coal · oil · natural gas (fossil fuels) · diesel · petrol · kerosene · cooking gas · jet fuel · ethanol made from crude oil
+\end{teaser}
+\end{minipage}
+\par\vspace{3pt}
+\textbf{Fossil fuels} formed from plants and animals that lived millions of years ago, so their energy first came from the \textbf{Sun}. Whether a fuel is renewable depends on its \textbf{source}: ethanol from sugar cane is renewable, ethanol from crude oil is not.\par\vspace{4pt}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{|L{2.9cm}|L{6.8cm}|L{6.8cm}|}\hline
+\rowcolor{panel} & \textbf{Advantages} & \textbf{Disadvantages}\\\hline
+\textbf{Solar panels} & no fuel to buy; no smoke or CO$_2$ while working; quiet; lower monthly bills & high starting cost; no power at night (needs batteries); less on cloudy days; needs roof space; old panels must be recycled\\\hline
+\textbf{Wind farm} & no fuel; no smoke; good in windy areas such as Akkar & high building cost; no power when there is no wind\\\hline
+\textbf{Diesel generator} & works any time, day or night; cheap to buy & noisy; smoke and CO$_2$; fuel costs a lot and prices change quickly; diesel will run out\\\hline
+\end{tabular}
+\renewcommand{\arraystretch}{1.25}
+
+\begin{hook}[Power town lesson.]
+A town powered only by solar goes dark at night. To fix it without fossil fuels: add \textbf{batteries}, mix in \textbf{wind} and \textbf{hydro}, and \textbf{save energy} (LEDs). Fossil-fuel plants are still used because they are \textbf{reliable}, but they pollute and will run out.
+\end{hook}
+
+% ===================================================================== 5
+\station{cB}{5}{Being a scientist: the lab skills (criteria B and C)}
+Our ramp lab asked: \textit{How does the release height of a toy car affect the distance it rolls?}\par\vspace{4pt}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{|L{3.6cm}|L{13.3cm}|}\hline
+\rowcolor{panel}\textbf{Skill} & \textbf{How to do it (with the ramp lab as the example)}\\\hline
+\crit{B}\ Research question & \textit{How does} [what I change] \textit{affect} [what I measure]? Both variables must be named and measurable.\\\hline
+\crit{B}\ Hypothesis & \textit{If} the release height is increased, \textit{then} the car will roll further, \textit{because} it has more gravitational potential energy, which becomes more kinetic energy.\\\hline
+\crit{B}\ Variables & \textbf{Independent} (I change): release height (cm). \textbf{Dependent} (I measure): distance rolled (cm). \textbf{Controlled} (I keep the same): same car, same ramp and floor, release without pushing, measure the same way.\\\hline
+\crit{B}\ Method & Numbered steps: at least \textbf{5 heights}, each repeated \textbf{3 times}; say what you measure and with what; include a \textbf{safety} point.\\\hline
+\crit{C}\ Table & Independent variable in the first column; units in the headings, not in the boxes; trials and an average column.\\\hline
+\crit{C}\ Average & Average = (trial 1 + trial 2 + trial 3) ÷ 3. Leave out anomalies.\\\hline
+\crit{C}\ Graph & Line graph when both variables are numbers (bar chart for categories). Independent on the x-axis; labels with units; even scale; best-fit line or smooth curve.\\\hline
+\crit{C}\ Trend & ``As [x] increases, [y] increases/decreases …'', and quote numbers from your data.\\\hline
+\crit{C}\ Conclusion & Answer the question, say if the hypothesis was supported, explain with science.\\\hline
+\crit{C}\ Evaluate & Name weaknesses (the car was pushed, distances hard to mark, too few repeats) and a realistic improvement for each.\\\hline
+\end{tabular}
+\renewcommand{\arraystretch}{1.25}
+
+\begin{real}[Worked example: anomalies and averages.]
+Three trials at 30 cm gave \textbf{84 cm, 88 cm, 61 cm}. The 61 cm result is far from the others: it is an \textbf{anomaly} (maybe the car hit the side). Repeat it, or leave it out:\quad average = (84 + 88) ÷ 2 = \textbf{86 cm}.
+\end{real}
+\begin{teaser}[Judging a prediction: ``steeper is always better''.]
+In the solar-panel investigation the current \textbf{rose} from 0° to about 45° and then \textbf{fell} to 90°. So the prediction is only \textbf{partly} supported: always describe the \textbf{whole} pattern, including where it changes direction, and back it up with data.
+\end{teaser}
+
+% ===================================================================== 6
+\station{cD}{6}{Science in society (criterion D)}
+When you write about how science affects the world, think about \textbf{three areas} and give both sides:\par\vspace{3pt}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{|L{3.1cm}|L{6.6cm}|L{6.6cm}|}\hline
+\rowcolor{panel}\textbf{Area} & \textbf{Positive (rooftop solar)} & \textbf{Problem or limit}\\\hline
+\textbf{Environment} & no smoke or CO$_2$ while working; cleaner air & panels and batteries need safe recycling\\\hline
+\textbf{Money} & lower monthly bills; no diesel to buy & high starting cost; not every family can afford it\\\hline
+\textbf{People and daily life} & quieter streets; lights at night with batteries & people in flats may have no roof space; less power on cloudy days\\\hline
+\end{tabular}
+\renewcommand{\arraystretch}{1.25}
+\par\vspace{4pt}
+\begin{itemize}[leftmargin=1.2em]
+\item Use \textbf{scientific words} (light → electrical, chemical energy in the battery, renewable).
+\item \textbf{Reference} your sources: author or organisation (year). \textit{Title}. Where it is published.
+\item In the GRASPS task you planned a school energy plan: \textbf{goal}, \textbf{evidence}, \textbf{costs and benefits}, \textbf{recommendation}.
+\end{itemize}
+
+% ===================================================================== tips
+\station{hisred}{★}{Watch out: common mistakes that lose marks}
+\begin{mistake}
+\begin{tabular}{@{}p{7.0cm}p{8.8cm}@{}}
+✗ ``The energy is used up.'' & ✓ It is \textbf{transferred} to other forms, mostly thermal energy.\\[2pt]
+✗ ``Friction destroys energy.'' & ✓ Friction \textbf{transfers} kinetic energy to thermal energy.\\[2pt]
+✗ ``Power stations make energy.'' & ✓ They \textbf{transform} energy from one form to another.\\[2pt]
+✗ ``Heat'' and ``temperature'' mixed up. & ✓ Say \textbf{thermal energy} for the energy.\\[2pt]
+✗ Forgetting \textbf{units} (J, cm, mA). & ✓ Every number in a table or answer needs a unit.\\[2pt]
+✗ ``Ethanol is always renewable.'' & ✓ It depends on the \textbf{source}: plants yes, crude oil no.\\
+\end{tabular}
+\end{mistake}
+
+\rev{Command terms: what the question wants}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|p{2.6cm}|p{14.3cm}|}\hline
+\textbf{State / Name} & a short answer, no reason needed (``kinetic energy'').\\\hline
+\textbf{Describe} & say what happens, in detail, with data if you have it.\\\hline
+\textbf{Explain} & say what happens \textbf{and why}: use ``because'' and science words.\\\hline
+\textbf{Calculate} & show the working, the answer and the unit.\\\hline
+\textbf{Suggest} & give a sensible idea in a new situation, with a reason.\\\hline
+\textbf{Evaluate} & give strengths and weaknesses, then a judgement.\\\hline
+\end{tabular}
+\renewcommand{\arraystretch}{1.25}
+
+% ===================================================================== check
+\station{navy}{✓}{Check yourself}
+\begin{minipage}[t]{0.56\linewidth}
+\textbf{Quick check} (answers at the bottom of the page)\par\vspace{2pt}
+\begin{enumerate}[leftmargin=1.4em,itemsep=2pt]
+\item Which store increases as a cable car climbs?
+\item A ball is dropped. Why is each bounce lower?
+\item A TV takes in 300 J and gives 90 J of light and 30 J of sound. How much is thermal?
+\item Name the change-maker when a match is struck.
+\item Is kerosene renewable? Why?
+\item Write the energy chain for a wind turbine lighting a lamp.
+\item What is the dependent variable in the ramp lab?
+\item Trials: 42, 45, 43 cm. What is the average?
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.41\linewidth}
+\textbf{I can …}\par\vspace{2pt}
+\begin{tabular}{@{}c@{\hspace{5pt}}p{6.1cm}@{}}
+\cb & name the 8 energy forms with examples\\[2pt]
+\cb & explain where KE and GPE are greatest\\[2pt]
+\cb & state the law of conservation of energy\\[2pt]
+\cb & name the change-maker of an energy change\\[2pt]
+\cb & draw energy chains and Sankey diagrams\\[2pt]
+\cb & calculate wasted energy\\[2pt]
+\cb & sort renewable and non-renewable sources\\[2pt]
+\cb & write a hypothesis and identify variables\\[2pt]
+\cb & average data, spot anomalies, describe trends\\[2pt]
+\cb & discuss effects on people, money, environment\\
+\end{tabular}
+\end{minipage}
+
+\vfill
+\begin{tcolorbox}[enhanced,colback=panel,colframe=muted!40,arc=6pt,boxrule=.6pt,left=8pt,right=8pt,top=4pt,bottom=4pt]
+\small\textbf{Answers.} 1 gravitational potential · 2 some energy is transferred to thermal energy and sound at each bounce (not destroyed) · 3 300 − 90 − 30 = 180 J · 4 friction (a force) starts the chemical reaction · 5 no: it is made from oil, which took millions of years to form and will run out · 6 kinetic (wind) → kinetic (turbine) → electrical → light · 7 the distance the car rolls (cm) · 8 (42 + 45 + 43) ÷ 3 = 43.3 cm
+\end{tcolorbox}
+\par\vspace{4pt}
+\noindent{\color{muted}Good luck with your revision! · MYP 1 Sciences Department, Al-Hayat International School}
+\end{document}
