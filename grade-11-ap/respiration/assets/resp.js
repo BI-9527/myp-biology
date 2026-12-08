@@ -65,7 +65,7 @@ function buildHeader(){
     return '<a class="'+cls+'" href="'+s[0]+'"'+(i===section?' aria-current="page"':'')+'><span class="n">'+(done.indexOf(i)>-1&&i!==section?"✓":s[2])+'</span>'+s[1]+'</a>'}).join("");
   var top=h("header",{class:"top"},
     '<div class="stripe"></div><div class="top-in">'+
-    '<a class="brand" href="index.html" title="Mission hub"><img src="'+LOGO+'" alt="Al-Hayat International School logo"><div><b>Cellular Respiration</b><span>Grade 11 AP Biology · Al-Hayat International School</span></div></a>'+
+    '<a class="brand" href="index.html" title="Mission hub"><img src="'+LOGO+'" alt="Al-Hayat International School logo"><div><b>Cellular Respiration</b><span>MYP 5 Biology · Al-Hayat International School</span></div></a>'+
     '<nav class="sessions" aria-label="Sessions">'+nav+'</nav>'+
     '<div class="tools">'+
       '<button class="ib" data-tool="teams" title="Show or hide the team scoreboard">🏆</button>'+

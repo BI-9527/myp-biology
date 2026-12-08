@@ -100,7 +100,7 @@ IB programme resource centre.
 
 ---
 
-## Grade 11 American Program: Photosynthesis
+## MYP 5 Sciences: Photosynthesis
 
 A separate, stand-alone lesson in the folder `grade-11-ap/photosynthesis/`.
 It is not part of the MYP 2 tabs or locks, so it can be shared on its own.
@@ -118,7 +118,7 @@ The teacher hub (`index.html`) has a card for it with a *Copy student link* butt
 
 ---
 
-## Grade 11 American Program: Cellular Respiration
+## MYP 5 Sciences: Cellular Respiration
 
 A stand-alone, six-session lesson in `grade-11-ap/respiration/`, built for the active board. Students follow along in a printed booklet whose question numbers match the pages.
 
