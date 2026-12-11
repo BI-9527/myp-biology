@@ -100,6 +100,25 @@ IB programme resource centre.
 
 ---
 
+## Grade 11 H.S Biology: Ecology live session
+
+An online interactive sheet in `grade-11-ap/ecology/`: cellular respiration → fermentation → the 10% rule → the carbon cycle, with 3D simulations, aligned with the Grade 11 H.S Ecology notes (same school header).
+
+**Student link:** https://bi-9527.github.io/myp-biology/grade-11-ap/ecology/
+
+- Every answer is encrypted in the student's browser with the teacher's public key (ECDH P-256 + AES-GCM) and sent through the free ntfy.sh relay. Only the teacher link (private key, never stored in this repository) can read answers or open the answer key.
+- The teacher dashboard is a hidden side drawer (tab on the right edge, or Alt + D). It shows a live student × question grid, answers by question, a live feed, lets the teacher mark open answers, reveal correct answers part by part, and export CSV/JSON. Results are saved in the teacher's browser.
+- Students keep working offline; answers are queued and sent when the connection returns.
+
+| File | What it is |
+|---|---|
+| `index.html` | The interactive sheet. |
+| `assets/live.js` | Encryption, sending, teacher drawer and reveal. |
+| `assets/config.js` | Question list, relay channel, public key and the encrypted answer key. |
+| `assets/eco3d.js` | 3D flask, energy pyramid and carbon cycle scene. |
+
+---
+
 ## MYP 5 Sciences: Photosynthesis
 
 A separate, stand-alone lesson in the folder `grade-11-ap/photosynthesis/`.

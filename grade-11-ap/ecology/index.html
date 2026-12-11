@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>Ecology: From Cells to the Carbon Cycle · Grade 11</title>
+<meta name="description" content="Al-Hayat International School · Grade 11 H.S Biology · Ecology. Live online interactive sheet: cellular respiration, fermentation, the 10% rule and the carbon cycle, with 3D simulations.">
+<link rel="icon" href="assets/his-logo.png">
+<link rel="stylesheet" href="assets/resp.css">
+<link rel="stylesheet" href="assets/eco.css">
+<script type="importmap">{"imports":{"three":"./assets/three.module.min.js"}}</script>
+<script src="assets/config.js"></script>
+<script src="assets/live.js"></script>
+</head>
+<body>
+<div class="yb" aria-hidden="true"></div>
+<main>
+<!-- ===== school header: same as the Grade 11 H.S Ecology document ===== -->
+<div class="lh"><img src="assets/his-letterhead.png" alt="Al-Hayat International School · IB World School"></div>
+<table class="doch">
+  <tr><td><span class="lbl">Grade 11 H.S</span><br><span class="lbl">Name:</span> <input id="stuName" maxlength="40" aria-label="Your name"></td><td><span class="lbl">Date:</span> <span id="stuDate"></span></td></tr>
+  <tr><td><span class="lbl">Subject Group: Biology</span></td><td><span class="lbl">Title:&nbsp; Ecology</span></td></tr>
+</table>
+
+<div class="livebar">
+  <nav class="parts-nav" aria-label="Parts">
+    <a href="#p1">1 Respiration<span data-partprog="p1"></span></a><a href="#p2">2 Fermentation<span data-partprog="p2"></span></a><a href="#p3">3 The 10% rule<span data-partprog="p3"></span></a><a href="#p4">4 Carbon cycle<span data-partprog="p4"></span></a><a href="#p5">Exit<span data-partprog="p5"></span></a>
+  </nav>
+  <div class="prog" id="progBar"></div><span id="progTxt" style="font:800 14px var(--sans)"></span>
+  <span class="net ok" id="netBadge">●</span>
+</div>
+
+<section class="hero" style="padding-top:6px">
+  <div>
+    <p class="eyebrow">Online session · interactive sheet</p>
+    <h1>Follow the carbon atom</h1>
+    <p class="lede">One carbon atom can travel from the glucose in your muscle cells, through a yeast cell, along a food chain, into the air and back into a leaf. Today you follow it, step by step, and every answer you give goes <b>live to your teacher</b>.</p>
+    <div class="flowbanner"><span style="background:var(--resp)">1 Cellular respiration</span><i>→</i><span style="background:var(--ferm)">2 Fermentation</span><i>→</i><span style="background:var(--energy)">3 The 10% rule</span><i>→</i><span style="background:var(--photo)">4 The carbon cycle</span></div>
+  </div>
+  <div class="card" style="margin:0">
+    <p class="sub">How this sheet works</p>
+    <ul style="margin:0;padding-left:1.2em">
+      <li>Explore each 3D simulation, then answer the questions under it.</li>
+      <li>Answers are <b>saved automatically</b> and sent to your teacher (look for <span style="color:#16A34A;font-weight:800">✓ sent</span>).</li>
+      <li>Your teacher will <b>unlock the correct answers</b> part by part during the session.</li>
+      <li>If your internet drops, keep working: answers are sent when you are back online.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===================================================================== PART 1 -->
+<section class="block" id="p1" data-part="p1">
+  <div class="secthead"><span class="num" style="background:var(--resp)">1</span><h2>Cellular respiration: where carbon leaves the cell</h2></div>
+  <p class="lede">Remember our respiration lab: inside the <b>mitochondrion</b>, glucose is broken down using oxygen to release energy as <b>ATP</b>. Every carbon atom in glucose leaves as <b>carbon dioxide</b>, and that CO₂ is the first step of the carbon cycle.</p>
+  <div class="card flush">
+    <div class="stage tall" id="s1" style="aspect-ratio:16/8;height:auto"><span class="hint">Drag to turn · scroll to zoom</span><div class="banner" id="s1b">Glucose and oxygen in → carbon dioxide, water and ATP out</div></div>
+    <div class="ctrl">
+      <label style="display:flex;gap:8px;align-items:center;font-weight:800">Activity <input type="range" id="s1act" min="1" max="3" step="1" value="1" style="width:160px"></label><span class="chip" id="s1lvl" style="font-weight:800">Resting</span>
+      <button class="btn ghost" id="s1reset">⟲ Reset counters</button>
+    </div>
+    <div class="readouts" style="padding:0 14px 14px"><div>Glucose used<b id="r_glu">0</b></div><div>O₂ used<b id="r_o2">0</b></div><div>CO₂ released<b id="r_co2">0</b></div><div>Carbon atoms sent to the air<b id="r_c">0</b></div><div>ATP made<b id="r_atp">0</b></div></div>
+  </div>
+
+  <div class="qx" data-q="r1"><span class="qn">1.1</span>Complete the equation for aerobic respiration.
+    <div class="eqn" style="margin-top:10px"><span class="mol">C<sub>6</sub>H<sub>12</sub>O<sub>6</sub></span><span>+</span>
+      <select aria-label="reactant"><option value="">?</option><option>6 CO₂</option><option>6 O₂</option><option>6 H₂O</option></select><span class="arrow">enzymes<b>⟶</b></span>
+      <select aria-label="product 1"><option value="">?</option><option>6 O₂</option><option>6 CO₂</option><option>glucose</option></select><span>+</span>
+      <select aria-label="product 2"><option value="">?</option><option>6 H₂O</option><option>6 O₂</option><option>lactic acid</option></select><span>+ energy (ATP)</span></div></div>
+  <div class="qx" data-q="r2"><span class="qn">1.2</span>In which organelle does aerobic respiration (Krebs cycle and electron transport chain) take place?
+    <div class="opts2"><button class="opt" data-v="nucleus">nucleus</button><button class="opt" data-v="mitochondria">mitochondria</button><button class="opt" data-v="chloroplast">chloroplast</button><button class="opt" data-v="ribosome">ribosome</button></div></div>
+  <div class="qx" data-q="r3"><span class="qn">1.3</span>Watch the counters. One glucose molecule releases how many molecules of CO₂?
+    <div style="margin-top:8px"><input inputmode="numeric" size="6" aria-label="number of CO2"><span class="unit">molecules of CO₂</span></div></div>
+  <div class="qx" data-q="r4"><span class="qn">1.4</span>Move the <b>Activity</b> slider from resting to sprinting. What happens to the amount of CO₂ released per minute?
+    <div class="opts2"><button class="opt" data-v="increases">it increases</button><button class="opt" data-v="decreases">it decreases</button><button class="opt" data-v="same">it stays the same</button></div></div>
+  <div class="qx" data-q="r5"><span class="qn">1.5</span>About how many ATP molecules does aerobic respiration release from one glucose molecule?
+    <div style="margin-top:8px"><input inputmode="numeric" size="6" aria-label="ATP"><span class="unit">ATP</span></div></div>
+  <div class="qx" data-q="r6"><span class="qn">1.6</span>Explain how cellular respiration in your body is part of the carbon cycle.
+    <textarea maxlength="800" placeholder="Use the words glucose, carbon dioxide and atmosphere."></textarea></div>
+</section>
+
+<!-- ===================================================================== PART 2 -->
+<section class="block" id="p2" data-part="p2">
+  <div class="secthead"><span class="num" style="background:var(--ferm)">2</span><h2>Fermentation: respiration without oxygen</h2></div>
+  <p class="lede">When there is <b>no oxygen</b>, cells can still release a little energy from glucose by <b>fermentation</b>, in the cytoplasm. Yeast makes bread rise and makes CO₂ that joins the carbon cycle. Your muscles do it during a sprint.</p>
+  <div class="card flush">
+    <div class="stage tall" id="s2" style="aspect-ratio:16/8;height:auto"><span class="hint">Drag to turn</span><div class="banner" id="s2b">Yeast + sugar solution in a flask, with a balloon on top</div></div>
+    <div class="ctrl">
+      <label style="display:flex;gap:8px;align-items:center;font-weight:800">Temperature <input type="range" id="s2t" min="0" max="70" step="5" value="25" style="width:180px"></label><span class="chip" id="s2tv" style="font-weight:800">25 °C</span>
+      <button class="btn gold" id="s2run">▶ Run 20 minutes</button><button class="btn ghost" id="s2clr">Clear table</button>
+    </div>
+    <div style="padding:0 14px 14px"><p class="sub" style="margin:4px 0">Your results (filled in automatically when you run the test)</p>
+      <table class="data ex-table" id="s2tab"><tr><th>Temperature (°C)</th><th>Balloon circumference after 20 min (cm)</th></tr></table></div>
+  </div>
+  <div class="qx" data-q="f1"><span class="qn">2.1</span>Yeast ferments glucose. What are the products of <b>alcoholic fermentation</b>?
+    <div class="opts2"><button class="opt" data-v="ethanol + co2">ethanol + carbon dioxide</button><button class="opt" data-v="lactic acid">lactic acid only</button><button class="opt" data-v="co2 + water">carbon dioxide + water</button><button class="opt" data-v="glucose + o2">glucose + oxygen</button></div></div>
+  <div class="qx" data-q="f2"><span class="qn">2.2</span>During a sprint your muscle cells run short of oxygen. What do they produce?
+    <div class="opts2"><button class="opt" data-v="lactic acid">lactic acid</button><button class="opt" data-v="ethanol + co2">ethanol + carbon dioxide</button><button class="opt" data-v="glucose">glucose</button></div></div>
+  <div class="qx" data-q="f3"><span class="qn">2.3</span>How many ATP (net) does fermentation release from one glucose molecule?
+    <div style="margin-top:8px"><input inputmode="numeric" size="6" aria-label="ATP"><span class="unit">ATP</span></div></div>
+  <div class="qx" data-q="f4"><span class="qn">2.4</span>Run the simulation at several temperatures (at least 5). From your table, at what temperature is yeast fermentation fastest?
+    <div style="margin-top:8px"><input inputmode="numeric" size="6" aria-label="temperature"><span class="unit">°C</span></div></div>
+  <div class="qx" data-q="f5"><span class="qn">2.5</span>Explain why the balloon hardly grows at 60–70 °C.
+    <textarea maxlength="800" placeholder="Think about the enzymes inside the yeast."></textarea></div>
+  <div class="qx" data-q="f6"><span class="qn">2.6</span>Which type of respiration adds carbon to the atmosphere?
+    <div class="opts2"><button class="opt" data-v="aerobic and alcoholic">aerobic respiration and alcoholic fermentation</button><button class="opt" data-v="lactic only">lactic acid fermentation only</button><button class="opt" data-v="none">none of them</button></div></div>
+</section>
+
+<!-- ===================================================================== PART 3 -->
+<section class="block" id="p3" data-part="p3">
+  <div class="secthead"><span class="num" style="background:var(--energy)">3</span><h2>The 10% rule of energy transfer</h2></div>
+  <div class="grid2">
+    <div>
+      <p class="lede">The <b>10% rule</b> states that only about <b>10%</b> of the energy stored in one <b>trophic level</b> is transferred to the next trophic level, while about <b>90% is lost</b>.</p>
+      <p>A <b>trophic level</b> is the feeding position that an organism occupies in a food chain or food web. It shows how energy and nutrients move through an ecosystem.</p>
+      <p><b>Energy transferred = previous trophic level energy × 0.10</b></p>
+      <p>Energy is lost because organisms use energy for <b>respiration</b>, release <b>heat</b>, <b>excrete waste</b>, have <b>uneaten parts</b>, and are <b>not completely digested</b>.</p>
+    </div>
+    <div class="card" style="margin:0">
+      <p class="sub">Food chain: Grass → Grasshopper → Frog → Snake → Hawk</p>
+      <img src="assets/doc-pyramid.jpg" alt="Energy pyramid from the class notes" style="float:right;width:120px;margin:0 0 6px 10px;border-radius:8px">
+      <table class="data"><tr><th>Trophic level</th><th>Energy available (kJ)</th></tr><tr><td>Grass (Producer)</td><td>10,000</td></tr><tr><td>Grasshopper (Primary consumer)</td><td>1,000</td></tr><tr><td>Frog (Secondary consumer)</td><td>100</td></tr><tr><td>Snake (Tertiary consumer)</td><td>10</td></tr><tr><td>Hawk (Quaternary consumer)</td><td>1</td></tr></table>
+    </div>
+  </div>
+  <div class="card flush">
+    <div class="stage tall" id="s3" style="aspect-ratio:16/8;height:auto"><span class="hint">Drag to turn · red sparks = energy lost as heat, respiration and waste</span><div class="banner" id="s3b">Energy pyramid</div></div>
+    <div class="ctrl">
+      <label style="display:flex;gap:8px;align-items:center;font-weight:800">Producer energy <input type="range" id="s3e" min="1000" max="100000" step="1000" value="10000" style="width:200px"></label><span class="chip" id="s3ev" style="font-weight:800">10,000 kJ</span>
+      <label style="display:flex;gap:8px;align-items:center;font-weight:800">Transfer <input type="range" id="s3p" min="5" max="20" step="1" value="10" style="width:120px"></label><span class="chip" id="s3pv" style="font-weight:800">10%</span>
+    </div>
+  </div>
+  <div class="qx" data-q="e1"><span class="qn">3.1</span>Complete the energy pyramid.
+    <table class="data ex-table" style="margin-top:8px"><tr><th>Trophic level</th><th>Energy (kJ)</th></tr><tr><td>Producers</td><td>50,000</td></tr>
+      <tr><td>Primary consumers</td><td><input inputmode="numeric" size="9" aria-label="primary consumers"></td></tr><tr><td>Secondary consumers</td><td><input inputmode="numeric" size="9" aria-label="secondary consumers"></td></tr><tr><td>Tertiary consumers</td><td><input inputmode="numeric" size="9" aria-label="tertiary consumers"></td></tr></table></div>
+  <div class="qx" data-q="e2"><span class="qn">3.2</span>A grassland ecosystem contains <b>80,000 kJ</b> of energy in producers. Calculate the energy available to:
+    <div class="calc-row">a. Primary consumers<input inputmode="numeric" aria-label="a"></div><div class="calc-row">b. Secondary consumers<input inputmode="numeric" aria-label="b"></div><div class="calc-row">c. Tertiary consumers<input inputmode="numeric" aria-label="c"></div></div>
+  <div class="qx" data-q="e3"><span class="qn">3.3</span>Fill in the missing value. Primary consumers 700 kJ · secondary 70 kJ · tertiary 7 kJ. Producers = ?
+    <div style="margin-top:8px"><input inputmode="numeric" size="9" aria-label="producers"><span class="unit">kJ</span></div></div>
+  <div class="qx" data-q="e4"><span class="qn">3.4</span>Only 10% of energy is transferred between trophic levels. Give <b>three reasons</b> why 90% of the energy is lost.
+    <div class="calc-row" style="max-width:none;grid-template-columns:30px 1fr">1<input type="text" maxlength="200" aria-label="reason 1"></div><div class="calc-row" style="max-width:none;grid-template-columns:30px 1fr">2<input type="text" maxlength="200" aria-label="reason 2"></div><div class="calc-row" style="max-width:none;grid-template-columns:30px 1fr">3<input type="text" maxlength="200" aria-label="reason 3"></div></div>
+  <div class="qx" data-q="e5"><span class="qn">3.5</span>Simulation: set the producer energy to <b>30,000 kJ</b> with 10% transfer. How much energy reaches the <b>tertiary consumers</b> (snake)?
+    <div style="margin-top:8px"><input inputmode="numeric" size="9" aria-label="snake energy"><span class="unit">kJ</span></div></div>
+  <div class="qx" data-q="e6"><span class="qn">3.6</span>Why are there far fewer hawks than grasshoppers in an ecosystem?
+    <div class="opts2"><button class="opt" data-v="less energy">less energy is available at higher trophic levels</button><button class="opt" data-v="hawks bigger">hawks are bigger</button><button class="opt" data-v="hawks lay eggs">hawks lay fewer eggs</button><button class="opt" data-v="more energy">more energy is available at the top</button></div></div>
+  <div class="qx" data-q="e7"><span class="qn">3.7</span>Use the simulation: change the producer energy and the transfer percentage. Explain why most food chains contain only 4–5 trophic levels.
+    <textarea maxlength="800"></textarea></div>
+</section>
+
+<!-- ===================================================================== PART 4 -->
+<section class="block" id="p4" data-part="p4">
+  <div class="secthead"><span class="num" style="background:var(--photo)">4</span><h2>The carbon cycle: where it all comes together</h2></div>
+  <div class="grid2" style="align-items:center">
+    <div><p class="lede">The <b>carbon cycle</b> is the continuous movement of carbon between the atmosphere, living organisms, water bodies, soil and rocks. Carbon is recycled through biological, chemical and geological processes, making it available for life on Earth.</p>
+    <p><b>Why it matters:</b> it recycles the carbon needed for life, maintains atmospheric CO₂ levels, supports photosynthesis and food production, and helps regulate Earth's climate.</p></div>
+    <figure style="margin:0"><img src="assets/doc-carbon-cycle.jpg" alt="Carbon cycle diagram from the class notes" style="width:100%;max-width:420px;display:block;margin:auto;border-radius:12px"><figcaption class="caption" style="text-align:center">From your class notes. Now explore it in 3D below.</figcaption></figure>
+  </div>
+  <div class="card flush">
+    <div class="stage tall" id="s4" style="aspect-ratio:16/9;height:auto"><span class="hint">Drag to turn · tap an arrow or an object to learn the process</span><div class="banner" id="s4b">Black spheres = carbon atoms on the move</div></div>
+    <div class="ctrl"><button class="btn ghost" id="s4all">Show all processes</button><button class="btn gold" id="h42">🎯 Hunt for 4.2</button><button class="btn gold" id="h43">🎯 Hunt for 4.3</button></div>
+    <div class="infopanel" id="s4i" style="margin:0 14px 14px">Tap any arrow, the trees, the cow, the mushrooms, the factory, the ocean or the fossil fuels.</div>
+  </div>
+
+  <div class="qx" data-q="c1"><span class="qn">4.1</span>Identify the process. State which carbon cycle process is occurring.
+    <div class="calc-row" style="max-width:none;grid-template-columns:1fr 230px">a. A tree absorbs CO₂ from the atmosphere to make glucose.<select><option value="">choose…</option><option>photosynthesis</option><option>respiration</option><option>decomposition</option><option>combustion</option><option>ocean exchange</option></select></div>
+    <div class="calc-row" style="max-width:none;grid-template-columns:1fr 230px">b. A deer releases CO₂ while breaking down food for energy.<select><option value="">choose…</option><option>photosynthesis</option><option>respiration</option><option>decomposition</option><option>combustion</option><option>ocean exchange</option></select></div>
+    <div class="calc-row" style="max-width:none;grid-template-columns:1fr 230px">c. Dead leaves are broken down by fungi in the soil.<select><option value="">choose…</option><option>photosynthesis</option><option>respiration</option><option>decomposition</option><option>combustion</option><option>ocean exchange</option></select></div>
+    <div class="calc-row" style="max-width:none;grid-template-columns:1fr 230px">d. A factory burns coal to produce electricity.<select><option value="">choose…</option><option>photosynthesis</option><option>respiration</option><option>decomposition</option><option>combustion</option><option>ocean exchange</option></select></div>
+    <div class="calc-row" style="max-width:none;grid-template-columns:1fr 230px">e. Carbon dioxide moves from the atmosphere into the ocean.<select><option value="">choose…</option><option>photosynthesis</option><option>respiration</option><option>decomposition</option><option>combustion</option><option>ocean exchange</option></select></div></div>
+  <div class="qx" data-q="c2"><span class="qn">4.2</span>3D hunt: press <b>🎯 Hunt for 4.2</b>, then tap the process that releases carbon that was stored underground for <b>millions of years</b>. &nbsp;Your choice: <span class="pickval">–</span></div>
+  <div class="qx" data-q="c3"><span class="qn">4.3</span>3D hunt: press <b>🎯 Hunt for 4.3</b>, then tap the process by which <b>living things remove CO₂</b> from the atmosphere. &nbsp;Your choice: <span class="pickval">–</span></div>
+
+  <div class="card">
+    <p class="sub">Carbon budget simulator (model)</p>
+    <p>Change how much fossil fuel the world burns and how much forest we keep, then run 50 years. The ocean absorbs part of the CO₂ every year.</p>
+    <div class="ctrl" style="padding:0">
+      <label style="display:flex;gap:8px;align-items:center;font-weight:800">Fossil fuel burning <input type="range" id="bb" min="0" max="12" step="1" value="10" style="width:160px"></label><span class="chip" id="bbv" style="font-weight:800">10 Gt C / year</span>
+      <label style="display:flex;gap:8px;align-items:center;font-weight:800">Forest cover <input type="range" id="bf" min="0" max="100" step="5" value="60" style="width:140px"></label><span class="chip" id="bfv" style="font-weight:800">60%</span>
+      <button class="btn gold" id="brun">▶ Run 50 years</button>
+    </div>
+    <canvas class="chart" id="bch" width="1000" height="360" style="margin-top:10px"></canvas>
+    <p class="caption" id="bout">Atmospheric CO₂ today: about 420 ppm.</p>
+  </div>
+  <div class="qx" data-q="c4"><span class="qn">4.4</span>Set fossil fuel burning to <b>12</b> and forest cover to <b>20%</b>, then run. What happens to atmospheric CO₂?
+    <div class="opts2"><button class="opt" data-v="rises">it rises quickly</button><button class="opt" data-v="falls">it falls</button><button class="opt" data-v="stable">it stays stable</button></div></div>
+  <div class="qx" data-q="c5"><span class="qn">4.5</span>Experiment with the sliders. Which change slows the rise in CO₂ the most?
+    <div class="opts2"><button class="opt" data-v="less burning more forest">burn less fossil fuel and keep more forest</button><button class="opt" data-v="more burning more forest">burn more fossil fuel and plant more forest</button><button class="opt" data-v="cut forest">cut forests to make farmland</button></div></div>
+  <div class="qx" data-q="c6"><span class="qn">4.6</span>Bring it all together: trace one carbon atom from the <b>grass</b> → a <b>grasshopper</b> → the <b>atmosphere</b> → back into <b>grass</b>. Name at least three processes in the right order.
+    <textarea maxlength="800"></textarea></div>
+  <div class="qx" data-q="c7"><span class="qn">4.7</span>Suggest two actions people can take to reduce atmospheric CO₂. Explain each one using the carbon cycle.
+    <textarea maxlength="800"></textarea></div>
+</section>
+
+<!-- ===================================================================== EXIT -->
+<section class="block" id="p5" data-part="p5">
+  <div class="secthead"><span class="num" style="background:var(--navy,#0A4F8F)">✓</span><h2>Exit ticket</h2></div>
+  <div class="qx" data-q="x1"><span class="qn">5.1</span>How confident do you feel about today's lesson?
+    <div class="opts2"><button class="opt" data-v="1">1 · lost</button><button class="opt" data-v="2">2</button><button class="opt" data-v="3">3 · okay</button><button class="opt" data-v="4">4</button><button class="opt" data-v="5">5 · I could teach it</button></div></div>
+  <div class="qx" data-q="x2"><span class="qn">5.2</span>One question you still have for your teacher:
+    <textarea maxlength="800"></textarea></div>
+  <div class="row" style="justify-content:center;margin:18px 0"><button class="btn gold big" id="finish">🏁 Submit my sheet</button><button class="btn ghost big" id="dlmine">⬇ Download my answers</button></div>
+</section>
+
+<img class="footimg" src="assets/his-footer.png" alt="Aramoun, Ras El-Zeytoun · Mobile +961 70 817 217 · info@his.edu.lb · www.his.edu.lb">
+</main>
+
+<script>
+document.getElementById('finish').onclick = () => window.LIVE && LIVE.finish();
+document.getElementById('dlmine').onclick = () => window.LIVE && LIVE.download();
+</script>
+<script type="module">
+import { stage, THREE, pill, mitochondrion, burst } from './assets/scene3d.js';
+import { flask, pyramid, carbonScene, PROC } from './assets/eco3d.js';
+const $ = s => document.querySelector(s);
+
+/* ---------------- S1 respiration ---------------- */
+const S1 = stage($('#s1'), { pos: [0, 2.5, 13], minD: 6, maxD: 26 });
+if (S1) {
+  const m = mitochondrion({ length: 4.6, radius: 2 }); S1.scene.add(m.group);
+  const LV = { 1: ['Resting', .6], 2: ['Walking', 1.4], 3: ['Sprinting', 3] };
+  let rate = .6, acc = 0, cnt = { glu: 0, o2: 0, co2: 0, atp: 0 }; const mols = [];
+  const mk = (txt, col, from, to, life) => { const p = pill(txt, col, .5); p.position.copy(from); S1.scene.add(p); mols.push({ p, from: from.clone(), to: to.clone(), t: 0, life }); };
+  const V = (x, y, z) => new THREE.Vector3(x, y, z);
+  function cycle() {
+    mk('C₆H₁₂O₆', '#B45309', V(-10, 1.2, 0), V(-1, .2, 0), 2.2);
+    for (let i = 0; i < 2; i++) mk('O₂', '#0284C7', V(-10, -1.4 + i * .6, 1), V(-.5, -.3, .4), 2.4 + i * .2);
+    setTimeout(() => { for (let i = 0; i < 2; i++) { mk('CO₂', '#475569', V(1, .4 + i * .5, 0), V(10, 2 + i * .5, -.5), 2.4); } mk('H₂O', '#0EA5E9', V(1, -.6, .3), V(9.5, -1.6, .5), 2.4); mk('ATP', '#CA8A04', V(0, .2, .6), V(1.5, 3.4, 2), 1.8);
+      cnt.glu++; cnt.o2 += 6; cnt.co2 += 6; cnt.atp += 36; paint(); }, 1200 / Math.max(rate, .6));
+  }
+  function paint() { $('#r_glu').textContent = cnt.glu; $('#r_o2').textContent = cnt.o2; $('#r_co2').textContent = cnt.co2; $('#r_c').textContent = cnt.co2; $('#r_atp').textContent = cnt.atp; }
+  $('#s1act').oninput = e => { const l = LV[e.target.value]; rate = l[1]; $('#s1lvl').textContent = l[0] + ` · ${Math.round(rate * 6 * 10) / 10} CO₂ per second`; };
+  $('#s1act').oninput({ target: $('#s1act') });
+  $('#s1reset').onclick = () => { cnt = { glu: 0, o2: 0, co2: 0, atp: 0 }; paint(); };
+  S1.tick((dt) => { acc += dt * rate; if (acc > 1.6) { acc = 0; cycle(); }
+    for (let i = mols.length - 1; i >= 0; i--) { const o = mols[i]; o.t += dt / o.life; o.p.position.lerpVectors(o.from, o.to, Math.min(1, o.t)); if (o.t >= 1) { S1.scene.remove(o.p); mols.splice(i, 1); } } });
+}
+
+/* ---------------- S2 fermentation ---------------- */
+const S2 = stage($('#s2'), { pos: [0, 4.6, 13.5], target: [0, 3.1, 0], minD: 6, maxD: 24 });
+const rateAt = T => T >= 60 ? 0 : T <= 2 ? 0 : Math.exp(-Math.pow((T - 37) / 12, 2)) * (T > 45 ? Math.max(0, (60 - T) / 15) : 1);
+if (S2) {
+  const F = flask(); S2.scene.add(F.group);
+  let T = 25, running = false, el = 0; const rows = JSON.parse(localStorage.getItem('eco.s2rows') || '{}');
+  const paintTab = () => { $('#s2tab').innerHTML = '<tr><th>Temperature (°C)</th><th>Balloon circumference after 20 min (cm)</th></tr>' + Object.keys(rows).map(Number).sort((a, b) => a - b).map(t => `<tr><td>${t}</td><td>${rows[t]}</td></tr>`).join(''); };
+  paintTab();
+  $('#s2t').oninput = e => { T = +e.target.value; $('#s2tv').textContent = T + ' °C'; if (!running) { F.resetBalloon(); F.setRate(rateAt(T) * .4); } };
+  $('#s2run').onclick = () => { if (running) return; running = true; el = 0; F.resetBalloon(); $('#s2b').textContent = `Running at ${T} °C…`; };
+  $('#s2clr').onclick = () => { Object.keys(rows).forEach(k => delete rows[k]); localStorage.setItem('eco.s2rows', '{}'); paintTab(); };
+  F.setRate(rateAt(T) * .4);
+  S2.tick((dt, t) => {
+    if (running) { el += dt; const r = rateAt(T), circ = 18 + 22 * r * Math.min(1, el / 4); F.setRate(r); F.setBalloon(circ - 18); $('#s2b').textContent = `${T} °C · ${Math.round(el / 4 * 20)} min · balloon ${circ.toFixed(1)} cm`;
+      if (el >= 4) { running = false; const final = +(18 + 22 * r).toFixed(1); rows[T] = final; localStorage.setItem('eco.s2rows', JSON.stringify(rows)); paintTab(); $('#s2b').textContent = `${T} °C: balloon ${final} cm after 20 minutes. Try another temperature.`; } }
+    F.update(dt, t);
+  });
+}
+
+/* ---------------- S3 energy pyramid ---------------- */
+const S3 = stage($('#s3'), { pos: [7, 5.5, 13], target: [0, 2.4, 0], minD: 6, maxD: 30, autoRotate: true, autoRotateSpeed: .5 });
+if (S3) {
+  const P = pyramid(); S3.scene.add(P.group);
+  const upd = () => { const e0 = +$('#s3e').value, pc = +$('#s3p').value / 100; const E = [0, 1, 2, 3, 4].map(i => e0 * Math.pow(pc, i)); P.set(E);
+    $('#s3ev').textContent = e0.toLocaleString('en-US') + ' kJ'; $('#s3pv').textContent = Math.round(pc * 100) + '%';
+    $('#s3b').textContent = `Hawk receives ${E[4] >= 1 ? Math.round(E[4]).toLocaleString('en-US') : E[4].toFixed(3)} kJ · ${Math.round((1 - pc) * 100)}% lost at every step`; };
+  $('#s3e').oninput = upd; $('#s3p').oninput = upd; upd();
+  S3.tick(dt => P.update(dt));
+}
+
+/* ---------------- S4 carbon cycle ---------------- */
+const S4 = stage($('#s4'), { pos: [1.5, 8.5, 22], target: [0.5, 2.2, 0], minD: 7, maxD: 40 });
+if (S4) {
+  const C = carbonScene(); S4.scene.add(C.group);
+  let hunt = null; const bursts = [];
+  const info = k => { const p = PROC[k]; $('#s4i').innerHTML = `<b style="color:${p.col}">${p.name}.</b> ${p.text}`; C.highlight(k); $('#s4b').textContent = p.name; };
+  S4.onPick(() => C.clickables, (hit) => {
+    let o = hit.object; while (o && !o.userData.proc) o = o.parent; if (!o) return; const k = o.userData.proc;
+    info(k); bursts.push(burst(S4.scene, hit.point, PROC[k].col, .8));
+    if (hunt) { window.LIVE && LIVE.answer(hunt, k); const pv = document.querySelector(`[data-q="${hunt}"] .pickval`); if (pv) pv.textContent = PROC[k].name; $('#s4b').textContent = `Answer for ${hunt === 'c2' ? '4.2' : '4.3'} recorded: ${PROC[k].name}`; hunt = null; ['h42', 'h43'].forEach(id => $('#' + id).classList.remove('red')); }
+  });
+  $('#s4all').onclick = () => { C.highlight(null); $('#s4b').textContent = 'All seven processes'; };
+  [['h42', 'c2'], ['h43', 'c3']].forEach(([b, q]) => $('#' + b).onclick = () => { hunt = q; ['h42', 'h43'].forEach(id => $('#' + id).classList.toggle('red', id === b)); $('#s4b').textContent = `Hunt ${q === 'c2' ? '4.2' : '4.3'}: tap your answer in the scene`; });
+  S4.tick(dt => { C.update(dt); for (let i = bursts.length - 1; i >= 0; i--) if (!bursts[i].update(dt, S4.camera)) bursts.splice(i, 1); });
+}
+
+/* ---------------- carbon budget chart ---------------- */
+(function () {
+  const cv = $('#bch'), g = cv.getContext('2d'), W = cv.width, H = cv.height; let runs = [];
+  const sim = (burn, forest) => { const out = [420]; let c = 420; for (let y = 1; y <= 50; y++) { const net = burn + (100 - forest) / 100 * 1.5 - forest / 100 * 3.5 - 2.5; c = Math.max(280, c + net / 2.12); out.push(c); } return out; };
+  function draw() {
+    g.clearRect(0, 0, W, H); const L = 70, R = 20, T = 20, B = 50, x = i => L + (W - L - R) * i / 50, y = v => H - B - (H - T - B) * (v - 280) / (700 - 280);
+    g.strokeStyle = '#E2E8F0'; g.fillStyle = '#475569'; g.font = '600 18px system-ui'; g.lineWidth = 1;
+    for (let v = 300; v <= 700; v += 100) { g.beginPath(); g.moveTo(L, y(v)); g.lineTo(W - R, y(v)); g.stroke(); g.fillText(v, 18, y(v) + 6); }
+    for (let i = 0; i <= 50; i += 10) g.fillText(2026 + i, x(i) - 22, H - 18);
+    g.save(); g.translate(14, H / 2 + 60); g.rotate(-Math.PI / 2); g.fillText('CO₂ (ppm)', 0, 0); g.restore();
+    runs.forEach((r, k) => { g.strokeStyle = k === runs.length - 1 ? '#DC2626' : '#94A3B8'; g.lineWidth = k === runs.length - 1 ? 4 : 2; g.beginPath(); r.d.forEach((v, i) => i ? g.lineTo(x(i), y(v)) : g.moveTo(x(i), y(v))); g.stroke();
+      g.fillStyle = g.strokeStyle; g.fillText(`${r.b} Gt, ${r.f}% forest`, x(50) - 190, y(r.d[50]) - 8); });
+  }
+  const lab = () => { $('#bbv').textContent = $('#bb').value + ' Gt C / year'; $('#bfv').textContent = $('#bf').value + '%'; };
+  $('#bb').oninput = lab; $('#bf').oninput = lab;
+  $('#brun').onclick = () => { const b = +$('#bb').value, f = +$('#bf').value, d = sim(b, f); runs.push({ b, f, d }); if (runs.length > 4) runs.shift(); draw();
+    const ch = d[50] - d[0]; $('#bout').textContent = `After 50 years: about ${Math.round(d[50])} ppm (${ch >= 0 ? '+' : ''}${Math.round(ch)} ppm). ${ch > 40 ? 'CO₂ keeps rising: more carbon goes into the air than plants and oceans can take out.' : ch < -5 ? 'CO₂ falls: plants and oceans take out more carbon than we add.' : 'CO₂ is almost stable: carbon in ≈ carbon out.'}`; };
+  draw();
+})();
+</script>
+</body>
+</html>
